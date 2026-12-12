@@ -4,34 +4,16 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
-use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        $products = Product::latest()->get();
-
-        return view('frontend.products.index', compact('products'));
+        return view('frontend.products.index');
     }
 
-    public function search(Request $request)
-    {
-        $query = trim($request->get('q', ''));
-
-        $products = Product::when($query, fn ($q) => $q->where('heading', 'like', "%{$query}%")
-            ->orWhere('description', 'like', "%{$query}%"))
-            ->latest()->get();
-
-        return response()->json($products->map(fn ($p) => [
-            'heading' => $p->heading,
-            'description' => \Str::limit(strip_tags($p->description), 120),
-            'image' => asset($p->image),
-            'url' => route('products.show_detail', $p),
-        ]));
-    }
-
-    public function show(Product $product)
+    public function show(Product $product): View
     {
         return view('frontend.products.show', compact('product'));
     }

@@ -27,15 +27,12 @@ Route::get('translate', [TranslationLandingController::class, 'index'])->name('t
 Route::post('translate', [TranslationLandingController::class, 'store'])->name('translate.store');
 
 Route::get('projects', [ProjectController::class, 'index'])->name('projects.all');
-Route::get('projects/search', [ProjectController::class, 'search'])->name('projects.search');
 Route::get('projects/{project:slug}', [ProjectController::class, 'show'])->name('projects.show_detail');
 
 Route::get('blogs', [BlogController::class, 'index'])->name('blogs.all');
-Route::get('blogs/search', [BlogController::class, 'search'])->name('blogs.search');
 Route::get('blogs/{blog:slug}', [BlogController::class, 'show'])->name('blogs.show_detail');
 
 Route::get('products', [ProductController::class, 'index'])->name('products.all');
-Route::get('products/search', [ProductController::class, 'search'])->name('products.search');
 Route::get('products/{product:slug}', [ProductController::class, 'show'])->name('products.show_detail');
 Route::get('pages/{page:slug}', [PageController::class, 'show'])->name('pages.show_detail');
 

@@ -2,38 +2,31 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Actions\Frontend\StoreContactSubmission;
 use App\Http\Controllers\Controller;
-use App\Mail\ContactSubmissionNotification;
-use App\Models\Email;
-use App\Models\Setting;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 
 class ContactController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         return view('frontend.contact.index');
     }
 
-    public function store(Request $request)
+    public function store(Request $request, StoreContactSubmission $submission): RedirectResponse
     {
         $validated = $request->validate([
-            'full_name' => 'required|string',
-            'company_name' => 'required|string',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:255',
-            'details' => 'required|string',
+            'full_name' => ['required', 'string', 'max:255'],
+            'company_name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:255', Rule::regex('/^[0-9+ -]+$/')],
+            'details' => ['required', 'string'],
         ]);
 
-        $email = Email::create($validated);
-
-        $recipientEmail = Setting::where('key', 'contact_email')->value('value')
-            ?: config('mail.to_address');
-
-        if ($recipientEmail) {
-            Mail::to($recipientEmail)->queue(new ContactSubmissionNotification($email));
-        }
+        $submission->handle($validated);
 
         return redirect()->back()->with('success', 'הודעתך נשלחה בהצלחה!');
     }

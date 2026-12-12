@@ -22,6 +22,7 @@
     <link rel="canonical" href="{{ url()->current() }}">
     @include('frontend.layouts.style')
     @yield('style')
+    @livewireStyles
 
     @hasSection('meta')
         @yield('meta')
@@ -77,7 +78,6 @@
     @include('frontend.layouts.script')
     @yield('script')
     @livewireScripts
-    <script src="{{ asset('frontend/js/navigation.js') }}" data-navigate-once></script>
 
 
 </body>

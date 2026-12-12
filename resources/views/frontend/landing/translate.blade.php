@@ -57,6 +57,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/translate-landing.css') }}">
+    @livewireStyles
 </head>
 
 <body class="translate-landing">
@@ -261,85 +262,7 @@
                     </div>
                 </div>
 
-                @if (session('success'))
-                    <div class="lead-success" role="status">
-                        <span class="lead-success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                        <h2>הבקשה נשלחה!</h2>
-                        <p>{{ session('success') }}</p>
-                        <a href="{{ route('translate.index') }}" class="btn btn-ghost">שליחת בקשה נוספת</a>
-                    </div>
-                @else
-                    <form action="{{ route('translate.store') }}" method="post" id="leadForm" class="lead-form" novalidate>
-                        @csrf
-
-                        @if ($errors->any())
-                            <div class="form-alert" role="alert">
-                                אנא השלימו את כל השדות המסומנים כדי שנוכל לשלוח את הבקשה.
-                            </div>
-                        @endif
-
-                        <div class="field">
-                            <label for="full_name">שם מלא</label>
-                            <input type="text" id="full_name" name="full_name" required
-                                value="{{ old('full_name') }}"
-                                class="@error('full_name') is-invalid @enderror">
-                            @error('full_name')
-                                <p class="field-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="field">
-                            <label for="company_name">חברה / ארגון</label>
-                            <input type="text" id="company_name" name="company_name"
-                                value="{{ old('company_name') }}"
-                                class="@error('company_name') is-invalid @enderror">
-                            @error('company_name')
-                                <p class="field-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="field">
-                            <label for="email">אימייל</label>
-                            <input type="email" id="email" name="email" required
-                                value="{{ old('email') }}"
-                                class="@error('email') is-invalid @enderror">
-                            @error('email')
-                                <p class="field-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="field">
-                            <label for="phone">טלפון</label>
-                            <input type="tel" id="phone" name="phone" required
-                                value="{{ old('phone') }}"
-                                class="@error('phone') is-invalid @enderror">
-                            @error('phone')
-                                <p class="field-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="field">
-                            <label for="need_type">סוג הצורך</label>
-                            <select id="need_type" name="need_type" required
-                                class="@error('need_type') is-invalid @enderror">
-                                @foreach ($needTypes as $needType)
-                                    <option value="{{ $needType }}" @selected(old('need_type', $needTypes[0]) === $needType)>
-                                        {{ $needType }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('need_type')
-                                <p class="field-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <div class="field">
-                            <label for="message">פרטים נוספים (אופציונלי)</label>
-                            <textarea id="message" name="message" placeholder="מספר משתתפים, שפות נדרשות, תאריך משוער..."
-                                class="@error('message') is-invalid @enderror">{{ old('message') }}</textarea>
-                            @error('message')
-                                <p class="field-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                        <button type="submit" class="submit-btn">שליחת בקשה</button>
-                        <p class="form-note">נחזור אליכם בתוך יום עסקים אחד</p>
-                    </form>
-                @endif
+                <livewire:frontend.translation-inquiry-form />
             </div>
         </div>
     </section>
@@ -380,48 +303,8 @@
         </div>
     </footer>
 
-    <script>
-        (function () {
-            var form = document.getElementById('leadForm');
-
-            if (!form) return;
-
-            form.querySelectorAll('input, select, textarea').forEach(function (field) {
-                field.addEventListener('input', function () {
-                    field.classList.remove('is-invalid');
-                });
-            });
-
-            form.addEventListener('submit', function (event) {
-                var firstInvalid = null;
-                var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-                form.querySelectorAll('[required]').forEach(function (field) {
-                    var value = field.value.trim();
-                    var valid = value !== '';
-
-                    if (valid && field.type === 'email') {
-                        valid = emailPattern.test(value);
-                    }
-
-                    if (!valid) {
-                        field.classList.add('is-invalid');
-                        firstInvalid = firstInvalid || field;
-                    }
-                });
-
-                if (firstInvalid) {
-                    event.preventDefault();
-                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    firstInvalid.focus({ preventScroll: true });
-                }
-            });
-        })();
-    </script>
-
     @include('frontend.includes.success-toast')
     @livewireScripts
-    <script src="{{ asset('frontend/js/navigation.js') }}" data-navigate-once></script>
 </body>
 
 </html>

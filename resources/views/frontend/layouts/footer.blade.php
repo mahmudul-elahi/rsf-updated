@@ -14,7 +14,7 @@
                    <ul class="list-unstyled">
                        @forelse ($footerMenus as $footerMenu)
                            <li><a href="{{ $footerMenu->url }}"
-                                   @if (!preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($footerMenu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>{{ $footerMenu->name }}</a></li>
+                                   @if ($footerMenu->url !== '#' && !str_starts_with($footerMenu->url, '#') && !preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($footerMenu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>{{ $footerMenu->name }}</a></li>
                        @empty
                            <li><a href="{{ route('home') }}" wire:navigate>דף הבית</a></li>
                            <li><a href="{{ route('products.all') }}" wire:navigate>מוצרים</a></li>

@@ -183,7 +183,7 @@
 
             @if ($accessibilities->hasPages())
                 <div class="d-flex justify-content-center mt-5">
-                    {{ $accessibilities->links() }}
+                    {{ $accessibilities->links('frontend.pagination.bootstrap-five') }}
                 </div>
             @endif
         </div>

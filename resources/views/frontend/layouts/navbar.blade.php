@@ -34,7 +34,7 @@
                                     <li>
                                         <a class="dropdown-item {{ request()->url() == $child->url ? 'active' : '' }}"
                                             href="{{ $child->url }}"
-                                            @if (!preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($child->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>
+                                            @if ($child->url !== '#' && !str_starts_with($child->url, '#') && !preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($child->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>
                                             {{ $child->name }}
                                         </a>
                                     </li>
@@ -45,7 +45,7 @@
                         <li class="nav-item">
                             <a class="nav-link {{ request()->url() == $menu->url ? 'active' : '' }}"
                                 href="{{ $menu->url }}"
-                                @if (!preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($menu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>
+                                @if ($menu->url !== '#' && !str_starts_with($menu->url, '#') && !preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($menu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>
                                 {{ $menu->name }}
                             </a>
                         </li>
