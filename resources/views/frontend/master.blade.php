@@ -76,6 +76,8 @@
 
     @include('frontend.layouts.script')
     @yield('script')
+    @livewireScripts
+    <script src="{{ asset('frontend/js/navigation.js') }}" data-navigate-once></script>
 
 
 </body>

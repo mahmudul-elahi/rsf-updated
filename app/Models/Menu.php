@@ -36,11 +36,7 @@ class Menu extends Model
 
     public function getUrlAttribute($value): string
     {
-        if (filled($value)) {
-            return $value;
-        }
-
-        return match ($this->type) {
+        $resolvedUrl = match ($this->type) {
             'page' => $this->resolveLinkedUrl(Page::class, 'pages.show_detail', 'page'),
             'product' => $this->resolveLinkedUrl(Product::class, 'products.show_detail', 'product'),
             'project' => $this->resolveLinkedUrl(Project::class, 'projects.show_detail', 'project'),
@@ -51,8 +47,14 @@ class Menu extends Model
             'blogs' => route('blogs.all'),
             'contact' => route('contact.index'),
             'accessibility' => route('accessibility.index'),
-            default => '#',
+            default => null,
         };
+
+        if ($resolvedUrl !== null) {
+            return $resolvedUrl;
+        }
+
+        return filled($value) ? $value : '#';
     }
 
     protected static array $slugCache = [];

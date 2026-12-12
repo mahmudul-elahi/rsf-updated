@@ -13,15 +13,16 @@
                    <h4>מפת אתר</h4>
                    <ul class="list-unstyled">
                        @forelse ($footerMenus as $footerMenu)
-                           <li><a href="{{ $footerMenu->url }}">{{ $footerMenu->name }}</a></li>
+                           <li><a href="{{ $footerMenu->url }}"
+                                   @if (!preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($footerMenu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>{{ $footerMenu->name }}</a></li>
                        @empty
-                           <li><a href="{{ route('home') }}">דף הבית</a></li>
-                           <li><a href="{{ route('products.all') }}">מוצרים</a></li>
-                           <li><a href="{{ route('projects.all') }}">פרויקטים</a></li>
-                           <li><a href="{{ route('accessibility.index') }}">נגישות</a></li>
+                           <li><a href="{{ route('home') }}" wire:navigate>דף הבית</a></li>
+                           <li><a href="{{ route('products.all') }}" wire:navigate>מוצרים</a></li>
+                           <li><a href="{{ route('projects.all') }}" wire:navigate>פרויקטים</a></li>
+                           <li><a href="{{ route('accessibility.index') }}" wire:navigate>נגישות</a></li>
                            @foreach ($pages as $page)
                                <li>
-                                   <a href="{{ route('pages.show_detail', $page) }}">
+                                   <a href="{{ route('pages.show_detail', $page) }}" wire:navigate>
                                        {{ $page->title }}
                                    </a>
                                </li>

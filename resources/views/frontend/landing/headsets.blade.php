@@ -101,7 +101,7 @@
                             <span class="headset-success-icon">✓</span>
                             <h2>הבקשה נשלחה!</h2>
                             <p>{{ session('success') }}</p>
-                            <a href="{{ route('headsets.index') }}" class="button button-outline-primary">
+                            <a href="{{ route('headsets.index') }}" class="button button-outline-primary" wire:navigate>
                                 שליחת בקשה נוספת
                             </a>
                         </div>
@@ -246,7 +246,7 @@
                                             name="privacy" id="headset_privacy" value="1"
                                             {{ old('privacy') ? 'checked' : '' }}>
                                         <label class="form-check-label" for="headset_privacy">
-                                            אני מאשר/ת את <a href="{{ route('contact.index') }}">מדיניות הפרטיות</a>
+                                            אני מאשר/ת את <a href="{{ route('contact.index') }}" wire:navigate>מדיניות הפרטיות</a>
                                             ואת עיבוד המידע שמסרתי לצורך יצירת קשר ומתן שירות.
                                         </label>
                                     </div>

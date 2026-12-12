@@ -24,8 +24,8 @@
                         <h1>{{ $settings['site_name'] ?? 'RSF ISRAEL AV LTD' }}</h1>
                         <p>החברה מתמחה במתן פתרונות טכנולוגיים ושירותי תוכן להעשרת חווית הביקור במוזיאונים, באתרי תיירות ובמרכזי מבקרים ברחבי העולם.</p>
                         <div class="hero-actions">
-                            <a class="button button-primary hero-btn-primary" href="{{ route('products.all') }}">צפייה במוצרים</a>
-                            <a class="hero-btn-secondary" href="{{ route('contact.index') }}">צור קשר</a>
+                            <a class="button button-primary hero-btn-primary" href="{{ route('products.all') }}" wire:navigate>צפייה במוצרים</a>
+                            <a class="hero-btn-secondary" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
                         </div>
                         <div class="hero-stats">
                             <div class="hero-stat">
@@ -60,7 +60,7 @@
             <div class="row g-4">
                 <div class="col-md-6">
                     <div class="item item-1">
-                        <a href="{{ route('accessibility.index') }}" class="full-href">
+                        <a href="{{ route('accessibility.index') }}" class="full-href" wire:navigate>
                             <div class="d-flex align-items-center justify-content-between w-100">
                                 <h4>נגישות לאנשים עם <br>מוגבלות</h4>
 
@@ -75,7 +75,7 @@
                 <div class="col-md-6">
                     <div class="d-flex flex-column justify-content-between h-100 w-100">
                         <div class="item item-2">
-                            <a href="{{ route('products.all') }}" class="full-href">
+                            <a href="{{ route('products.all') }}" class="full-href" wire:navigate>
                                 <div class="d-flex align-items-end justify-content-between w-100">
                                     <h4>מוצרים</h4>
 
@@ -88,7 +88,7 @@
 
 
                         <div class="item item-3">
-                            <a href="{{ isset($rentalPage) && $rentalPage ? route('pages.show_detail', $rentalPage) : '#' }}" class="full-href">
+                            <a href="{{ isset($rentalPage) && $rentalPage ? route('pages.show_detail', $rentalPage) : '#' }}" class="full-href" @if (isset($rentalPage) && $rentalPage) wire:navigate @endif>
                                 <div class="d-flex align-items-end justify-content-between w-100">
                                     <h4>השכרת מערכות</h4>
 
@@ -111,7 +111,7 @@
         <div class="container">
             <div class="product-heading">
                 <h2>מוצרים</h2>
-                <a class="view-all-button" href="{{ route('products.all') }}">צפה בהכל</a>
+                <a class="view-all-button" href="{{ route('products.all') }}" wire:navigate>צפה בהכל</a>
             </div>
 
 
@@ -125,7 +125,7 @@
                             </p>
 
                             <div class="text-center text-md-start">
-                                <a href="{{ route('products.show_detail', $product) }}" class="product-button">
+                                <a href="{{ route('products.show_detail', $product) }}" class="product-button" wire:navigate>
                                     <div class="product-details">פרטי מוצר</div>
                                     <div class="product-icon">
                                         <i class="bi bi-arrow-left-short"></i>

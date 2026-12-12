@@ -145,7 +145,7 @@
                     <nav aria-label="breadcrumb" class="mt-2">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item">
-                                <a href="{{ route('home') }}"><i class="bi bi-house-door-fill"></i></a>
+                                <a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a>
                             </li>
                             <li class="breadcrumb-item active" aria-current="page">נגישות</li>
                         </ol>
@@ -169,7 +169,7 @@
                                         {!! Str::limit(strip_tags($item->description), 120) !!}
                                     </p>
                                 @endif
-                                <a href="{{ route('accessibility.show_detail', $item) }}" class="accessibility-card-link">
+                                <a href="{{ route('accessibility.show_detail', $item) }}" class="accessibility-card-link" wire:navigate>
                                     קרא עוד
                                     <i class="bi bi-arrow-left-short fs-5"></i>
                                 </a>

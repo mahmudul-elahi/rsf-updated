@@ -24,7 +24,7 @@
                     <h2>הפרויקטים שלנו</h2>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{ route('home') }}"><i class="bi bi-house-door-fill"></i></a>
+                            <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a>
                             </li>
                             <li class="breadcrumb-item active" aria-current="page">פרויקט</li>
                         </ol>
@@ -55,7 +55,7 @@
                             </p>
 
                             <div class="text-center text-md-start">
-                                <a href="{{ route('projects.show_detail', $project) }}" class="product-button">
+                                <a href="{{ route('projects.show_detail', $project) }}" class="product-button" wire:navigate>
                                     <div class="product-details">פרטי הפרויקט</div>
                                     <div class="product-icon"><i class="bi bi-arrow-left-short"></i></div>
                                 </a>
@@ -101,7 +101,7 @@
                     <h2>${p.title}</h2>
                     <p>${p.description}</p>
                     <div class="text-center text-md-start">
-                        <a href="${p.url}" class="product-button">
+                        <a href="${p.url}" class="product-button" wire:navigate>
                             <div class="product-details">פרטי הפרויקט</div>
                             <div class="product-icon"><i class="bi bi-arrow-left-short"></i></div>
                         </a>

@@ -25,8 +25,8 @@
 
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}"><i class="bi bi-house-door-fill"></i></a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('accessibility.index') }}">נגישות</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('accessibility.index') }}" wire:navigate>נגישות</a></li>
                     <li class="breadcrumb-item active" aria-current="page">{{ $accessibility->heading }}</li>
                 </ol>
             </nav>

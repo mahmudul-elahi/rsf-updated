@@ -1,10 +1,10 @@
-<script src="{{ asset('frontend/lib/jquery/jquery-1.7.min.js') }}"></script>
-<script src="{{ asset('frontend/lib/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-<script src="{{ asset('frontend/js/script.js') }}"></script>
+<script src="{{ asset('frontend/lib/jquery/jquery-1.7.min.js') }}" data-navigate-once></script>
+<script src="{{ asset('frontend/lib/bootstrap/js/bootstrap.bundle.min.js') }}" data-navigate-once></script>
+<script src="{{ asset('frontend/js/script.js') }}" data-navigate-once></script>
 
-<script src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js" data-navigate-once></script>
 
-<script>
+<script data-navigate-once>
     const lenis = new Lenis();
 
     function raf(time) {

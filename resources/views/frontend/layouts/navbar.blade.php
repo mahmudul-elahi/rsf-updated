@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-md" id="navbar">
     <div class="container">
         <div class="d-flex align-items-center gap-3">
-            <a class="navbar-brand" href="{{ route('home') }}">
+            <a class="navbar-brand" href="{{ route('home') }}" wire:navigate>
                 @isset($settings['site_logo'])
                     <img src="{{ asset($settings['site_logo']) }}" alt="לוגו">
                 @else
@@ -33,7 +33,8 @@
                                 @foreach ($menu->children as $child)
                                     <li>
                                         <a class="dropdown-item {{ request()->url() == $child->url ? 'active' : '' }}"
-                                            href="{{ $child->url }}">
+                                            href="{{ $child->url }}"
+                                            @if (!preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($child->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>
                                             {{ $child->name }}
                                         </a>
                                     </li>
@@ -43,33 +44,34 @@
                     @else
                         <li class="nav-item">
                             <a class="nav-link {{ request()->url() == $menu->url ? 'active' : '' }}"
-                                href="{{ $menu->url }}">
+                                href="{{ $menu->url }}"
+                                @if (!preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($menu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>
                                 {{ $menu->name }}
                             </a>
                         </li>
                     @endif
                 @empty
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}">דף הבית</a>
+                        <a class="nav-link" href="{{ route('home') }}" wire:navigate>דף הבית</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('products.all') }}">מוצרים</a>
+                        <a class="nav-link" href="{{ route('products.all') }}" wire:navigate>מוצרים</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('projects.all') }}">פרויקטים</a>
+                        <a class="nav-link" href="{{ route('projects.all') }}" wire:navigate>פרויקטים</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('accessibility.index') }}">נגישות</a>
+                        <a class="nav-link" href="{{ route('accessibility.index') }}" wire:navigate>נגישות</a>
                     </li>
                     @foreach ($pages as $page)
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('pages.show_detail', $page) }}">{{ $page->title }}</a>
+                            <a class="nav-link" href="{{ route('pages.show_detail', $page) }}" wire:navigate>{{ $page->title }}</a>
                         </li>
                     @endforeach
                 @endforelse
 
                 <li class="nav-item">
-                    <a class="nav-link last-button" href="{{ route('contact.index') }}">צור קשר</a>
+                    <a class="nav-link last-button" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
                 </li>
             </ul>
         </div>

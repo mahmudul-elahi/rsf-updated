@@ -63,7 +63,7 @@
 
     <nav class="nav">
         <div class="nav-inner">
-            <a class="logo" href="{{ url('/') }}" aria-label="{{ $siteName }}">
+            <a class="logo" href="{{ url('/') }}" aria-label="{{ $siteName }}" wire:navigate>
                 <img src="{{ asset($logoPath) }}" alt="{{ $siteName }}">
             </a>
             <a href="#lead" class="nav-cta">בקשת הצעת מחיר</a>
@@ -373,7 +373,7 @@
                 </div>
             @endif
 
-            <a href="{{ url('/') }}">{{ $homeHost }}</a>
+            <a href="{{ url('/') }}" wire:navigate>{{ $homeHost }}</a>
         </div>
         <div class="foot-powered" style="text-align:center; margin-top:1rem; font-size:.8rem; opacity:.7;">
             Powered by Nubart
@@ -420,6 +420,8 @@
     </script>
 
     @include('frontend.includes.success-toast')
+    @livewireScripts
+    <script src="{{ asset('frontend/js/navigation.js') }}" data-navigate-once></script>
 </body>
 
 </html>

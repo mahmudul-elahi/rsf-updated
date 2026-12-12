@@ -24,7 +24,7 @@
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item">
-                                <a href="{{ route('home') }}"><i class="bi bi-house-door-fill"></i></a>
+                                <a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a>
                             </li>
                             <li class="breadcrumb-item active" aria-current="page">מוצרים</li>
                         </ol>
@@ -52,7 +52,7 @@
                             <p>{{ Str::limit(strip_tags($product->description), 150) }}</p>
 
                             <div class="text-center text-md-start">
-                                <a href="{{ route('products.show_detail', $product) }}" class="product-button">
+                                <a href="{{ route('products.show_detail', $product) }}" class="product-button" wire:navigate>
                                     <div class="product-details">פרטי מוצר</div>
                                     <div class="product-icon">
                                         <i class="bi bi-arrow-left-short"></i>
@@ -96,7 +96,7 @@
                     <h2>${p.heading}</h2>
                     <p>${p.description}</p>
                     <div class="text-center text-md-start">
-                        <a href="${p.url}" class="product-button">
+                        <a href="${p.url}" class="product-button" wire:navigate>
                             <div class="product-details">פרטי מוצר</div>
                             <div class="product-icon"><i class="bi bi-arrow-left-short"></i></div>
                         </a>

@@ -116,7 +116,7 @@
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item">
-                                <a href="{{ route('home') }}"><i class="bi bi-house-door-fill"></i></a>
+                                <a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a>
                             </li>
                             <li class="breadcrumb-item active" aria-current="page">בלוג</li>
                         </ol>
@@ -146,7 +146,7 @@
                                     </div>
                                     <h3 class="blog-card-title">{{ Str::limit($blog->heading, 60) }}</h3>
                                     <p class="blog-card-excerpt">{!! Str::limit(strip_tags($blog->description), 120) !!}</p>
-                                    <a href="{{ route('blogs.show_detail', $blog) }}" class="blog-read-btn">
+                                    <a href="{{ route('blogs.show_detail', $blog) }}" class="blog-read-btn" wire:navigate>
                                         קרא את המאמר
                                     </a>
                                 </div>
@@ -186,7 +186,7 @@
                     </div>
                     <h3 class="blog-card-title">${b.heading}</h3>
                     <p class="blog-card-excerpt">${b.description}</p>
-                    <a href="${b.url}" class="blog-read-btn">קרא את המאמר</a>
+            <a href="${b.url}" class="blog-read-btn" wire:navigate>קרא את המאמר</a>
                 </div>
             </div>
         </div>`;
