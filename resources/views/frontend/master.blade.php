@@ -45,13 +45,13 @@
     <meta name="theme-color" content="#164778">
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "Organization",
+        "@@context": "https://schema.org",
+        "@@type": "Organization",
         "name": "{{ $settings['site_name'] ?? 'RSF' }}",
         "url": "{{ url('/') }}",
         "logo": "{{ asset($settings['site_logo'] ?? '') }}"@if(!empty($settings['contact_phone'])),
         "contactPoint": {
-            "@type": "ContactPoint",
+            "@@type": "ContactPoint",
             "telephone": "{{ $settings['contact_phone'] }}",
             "contactType": "customer service"
         }@endif
