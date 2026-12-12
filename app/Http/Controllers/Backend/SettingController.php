@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers\Backend;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\UpdateSettingRequest;
+use App\Models\Setting;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class SettingController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $settings = Setting::pluck('value', 'key')->toArray();
+
+        return view('backend.settings.index', compact('settings'));
+    }
+
+    public function update(UpdateSettingRequest $request)
+    {
+        DB::transaction(function () use ($request) {
+
+            $inputs = $request->validated();
+
+            foreach ($inputs as $key => $value) {
+
+                $setting = Setting::where('key', $key)->first();
+
+                if ($request->hasFile($key)) {
+
+                    if ($setting && $setting->value) {
+                        $oldPath = Str::after($setting->value, 'storage/');
+                        if (Storage::disk('public')->exists($oldPath)) {
+                            Storage::disk('public')->delete($oldPath);
+                        }
+                    }
+
+                    $path = $request->file($key)->store('settings', 'public');
+
+                    Setting::updateOrCreate(
+                        ['key' => $key],
+                        ['value' => 'storage/'.$path]
+                    );
+
+                    continue;
+                }
+
+                if ($key === 'maintenance_mode') {
+                    $value = $request->maintenance_mode ? 'true' : 'false';
+                }
+
+                Setting::updateOrCreate(
+                    ['key' => $key],
+                    ['value' => $value]
+                );
+            }
+
+            if (! $request->has('maintenance_mode')) {
+                Setting::updateOrCreate(
+                    ['key' => 'maintenance_mode'],
+                    ['value' => 'false']
+                );
+            }
+        });
+
+        Cache::forget('frontend_settings');
+
+        return back()->with('success', 'Settings updated successfully.');
+    }
+}

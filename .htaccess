@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to hidden files and directories (like .env, .git)
+    RewriteRule ^\.(.*)$ - [F,L]
+
+    # Block access to composer/package manifests and sensitive configs
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|\.env.*|phpunit\.xml)$ - [F,L]
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ /public/$1 [L,QSA]
+</IfModule>

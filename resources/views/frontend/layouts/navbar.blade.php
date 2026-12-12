@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-md" id="navbar">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3">
+            <a class="navbar-brand" href="{{ route('home') }}">
+                @isset($settings['site_logo'])
+                    <img src="{{ asset($settings['site_logo']) }}" alt="לוגו">
+                @else
+                    {{ $settings['site_name'] ?? 'RSF' }}
+                @endisset
+            </a>
+            <button id="theme-toggle" class="btn btn-sm theme-toggle-btn" aria-label="החלף מצב תצוגה" title="החלף מצב תצוגה">
+                <i class="fa-solid fa-moon theme-icon-dark"></i>
+                <i class="fa-solid fa-sun theme-icon-light d-none"></i>
+            </button>
+        </div>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapsibleNavId" aria-controls="collapsibleNavId" aria-expanded="false"
+            aria-label="תפריט ניווט">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavId">
+            <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                @forelse($menus as $menu)
+                    @if ($menu->children->count() > 0)
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ request()->url() == $menu->url ? 'active' : '' }}"
+                                href="#" id="dropdown{{ $menu->id }}" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                {{ $menu->name }}
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="dropdown{{ $menu->id }}">
+                                @foreach ($menu->children as $child)
+                                    <li>
+                                        <a class="dropdown-item {{ request()->url() == $child->url ? 'active' : '' }}"
+                                            href="{{ $child->url }}">
+                                            {{ $child->name }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->url() == $menu->url ? 'active' : '' }}"
+                                href="{{ $menu->url }}">
+                                {{ $menu->name }}
+                            </a>
+                        </li>
+                    @endif
+                @empty
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('home') }}">דף הבית</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('products.all') }}">מוצרים</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('projects.all') }}">פרויקטים</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('accessibility.index') }}">נגישות</a>
+                    </li>
+                    @foreach ($pages as $page)
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('pages.show_detail', $page) }}">{{ $page->title }}</a>
+                        </li>
+                    @endforeach
+                @endforelse
+
+                <li class="nav-item">
+                    <a class="nav-link last-button" href="{{ route('contact.index') }}">צור קשר</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
