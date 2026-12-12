@@ -20,3 +20,11 @@ yarn-error.log
 /.vscode
 /.zed
 .env.pre-sail
+
+# Local AI agent configuration and instructions
+/.agents/
+/.claude/
+/.codex/
+/.mcp.json
+/AGENTS.md
+/boost.json
