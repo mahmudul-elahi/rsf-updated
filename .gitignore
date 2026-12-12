@@ -21,6 +21,9 @@ yarn-error.log
 /.zed
 .env.pre-sail
 
+# Local website fix checklist
+/docs/RSF-Website-Fix-Steps.md
+
 # Local AI agent configuration and instructions
 /.agents/
 /.claude/
