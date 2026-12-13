@@ -1,0 +1,80 @@
+<?php
+
+namespace App\View;
+
+use App\Models\Blog;
+use App\Models\Page;
+use App\Models\Product;
+use Illuminate\Support\Str;
+
+/**
+ * A link to a product, article, or page that is stored as a key such as "product:3".
+ */
+class ContentLink
+{
+    private const TYPES = [
+        'product' => [Product::class, 'heading', 'products.show_detail', 'Products'],
+        'blog' => [Blog::class, 'heading', 'blogs.show_detail', 'Articles'],
+        'page' => [Page::class, 'title', 'pages.show_detail', 'Pages'],
+    ];
+
+    /**
+     * Items that were deleted since are left out.
+     *
+     * @param  array<int, string>  $keys
+     * @return array<int, array{title: string, url: string, image: string|null}>
+     */
+    public static function resolve(array $keys): array
+    {
+        $items = collect($keys)
+            ->groupBy(fn (string $key): string => Str::before($key, ':'))
+            ->only(array_keys(self::TYPES))
+            ->flatMap(function ($keys, string $type): array {
+                [$model, $title, $route] = self::TYPES[$type];
+
+                return $model::findMany($keys->map(fn (string $key): string => Str::after($key, ':')))
+                    ->mapWithKeys(fn ($item): array => ["{$type}:{$item->id}" => [
+                        'title' => $item->{$title},
+                        'url' => route($route, $item),
+                        'image' => $item->image,
+                    ]])
+                    ->all();
+            });
+
+        return collect($keys)->map(fn (string $key): ?array => $items->get($key))->filter()->values()->all();
+    }
+
+    /**
+     * Choices for an admin select, grouped by type. Pages that redirect are not offered, so
+     * redirects cannot form a loop.
+     *
+     * @param  array<int, string>  $types
+     * @return array<string, array<string, string>>
+     */
+    public static function options(array $types, ?Page $except = null): array
+    {
+        $options = [];
+
+        foreach ($types as $type) {
+            [$model, $title, , $label] = self::TYPES[$type];
+
+            $options[$label] = $model::query()
+                ->when($type === 'page', fn ($query) => $query->whereNull('redirect_to')->whereKeyNot($except?->id))
+                ->latest()
+                ->get(['id', $title])
+                ->mapWithKeys(fn ($item): array => ["{$type}:{$item->id}" => $item->{$title}])
+                ->all();
+        }
+
+        return $options;
+    }
+
+    /**
+     * @param  array<int, string>  $types
+     * @return array<int, string>
+     */
+    public static function keys(array $types, ?Page $except = null): array
+    {
+        return array_keys(array_merge(...array_values(self::options($types, $except))));
+    }
+}

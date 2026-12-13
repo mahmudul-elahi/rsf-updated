@@ -9,12 +9,18 @@ use App\Models\Client;
 use App\Models\Page;
 use App\Models\Project;
 use App\Models\TeamMember;
+use App\View\ContentLink;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PageController extends Controller
 {
-    public function show(Page $page): View
+    public function show(Page $page): View|RedirectResponse
     {
+        if ($page->redirect_to && $target = ContentLink::resolve([$page->redirect_to])) {
+            return redirect($target[0]['url'], 301);
+        }
+
         if ($page->schema_type === PageSchemaType::ABOUT) {
             $organizations = Client::ordered()->get()->groupBy(fn (Client $client): string => $client->type->value);
 
@@ -27,6 +33,9 @@ class PageController extends Controller
             ]);
         }
 
-        return view('frontend.pages.show', compact('page'));
+        return view('frontend.pages.show', [
+            'page' => $page,
+            'relatedItems' => ContentLink::resolve($page->related_items ?? []),
+        ]);
     }
 }

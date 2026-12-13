@@ -35,7 +35,7 @@ class FrontendComposer
                     return collect();
                 }
 
-                return Page::select('id', 'title', 'slug')->get();
+                return Page::whereNull('redirect_to')->select('id', 'title', 'slug')->get();
             });
         }
 

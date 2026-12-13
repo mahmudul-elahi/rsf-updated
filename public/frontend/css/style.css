@@ -799,14 +799,6 @@ body {
     padding: 40px;
 }
 
-.contact-form-section.left h2 {
-    padding-bottom: 0;
-    color: var(--color-heading);
-    font-weight: 700;
-    font-size: var(--fs-h2);
-    line-height: 1.35;
-}
-
 .contact-form-section > h2 {
     color: var(--color-heading);
     font-weight: 700;
@@ -1191,32 +1183,6 @@ body {
     line-height: 1.3;
 }
 
-.section-contact-bottom-right {
-    background: url(../img/product-bg.png) no-repeat center/cover;
-}
-
-.section-contact-bottom-right {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 32px;
-}
-
-.section-contact-bottom-right h2 {
-    color: var(--color-heading);
-    text-align: center;
-    font-weight: 700;
-    font-size: var(--fs-h2);
-    line-height: 1.25;
-}
-
-.section-contact-bottom-right .c-icon-lg {
-    height: 68px;
-    width: 68px;
-    font-size: 28px;
-}
-
 /* ******************************
     Contact-Bottom-Details-End
 ********************************/
@@ -1364,7 +1330,6 @@ body,
 .details,
 .system-rantal,
 .product-details-page,
-.section-contact-bottom-right,
 .contact-popup-modal .modal-content,
 #cookieConsent .card,
 .product-search input,
@@ -1478,7 +1443,6 @@ body,
     border-color: #30363d !important;
 }
 
-[data-bs-theme="dark"] .contact-form-section.left h2,
 [data-bs-theme="dark"] .contact-form-section > h2 {
     color: #90caf9 !important;
 }
@@ -1589,17 +1553,8 @@ body,
 }
 
 /* --- Contact Bottom Section --- */
-[data-bs-theme="dark"] .section-contact-bottom-right {
-    background: #161b22 !important;
-    background-image: none !important;
-}
-
 [data-bs-theme="dark"] .section-contact-bottom-left .c-detail p {
     color: #c9d1d9 !important;
-}
-
-[data-bs-theme="dark"] .section-contact-bottom-right h2 {
-    color: #90caf9 !important;
 }
 
 /* --- Modal --- */
@@ -3305,5 +3260,123 @@ input[dir="ltr"] {
     .team-grid,
     .about-projects {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ******************************
+    Service Pages and Contact Details
+********************************/
+.service-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 56px;
+}
+
+.service-layout aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.related-item {
+    overflow: hidden;
+    border: 1px solid var(--Stroke);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.related-item img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    padding: 16px;
+    object-fit: contain;
+}
+
+.related-item span {
+    display: block;
+    padding: 14px 20px;
+    border-top: 1px solid var(--Stroke);
+    color: var(--color-heading);
+    font-size: var(--fs-body);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.related-item:is(:hover, :focus-visible) {
+    border-color: var(--Primary-main);
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+    margin-top: 24px;
+    padding: 24px 28px;
+    border: 1px solid var(--Stroke);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--color-heading);
+    font-size: var(--fs-body);
+    font-weight: 600;
+}
+
+.contact-actions i {
+    color: var(--Primary-main);
+}
+
+.contact-details-box {
+    padding: 40px;
+    border-radius: 24px;
+}
+
+.contact-details-box ul li {
+    margin-bottom: 32px;
+}
+
+.contact-details-box h2 {
+    margin: 40px 0 20px;
+    color: #fff !important;
+    font-size: var(--fs-h3);
+    font-weight: 700;
+}
+
+[data-bs-theme="dark"] :is(.related-item, .contact-actions) {
+    border-color: #30363d;
+    background: #161b22;
+    color: #c9d1d9;
+}
+
+[data-bs-theme="dark"] .related-item span {
+    border-color: #30363d;
+    color: #90caf9;
+}
+
+/* Product photos have a white background */
+[data-bs-theme="dark"] .related-item img {
+    background: #fff;
+}
+
+@media (max-width: 991.98px) {
+    .service-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .service-layout aside {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .service-layout aside {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-details-box,
+    .contact-actions {
+        padding: 24px 20px;
     }
 }

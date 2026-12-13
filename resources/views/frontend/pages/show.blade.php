@@ -39,9 +39,30 @@
                 </ol>
             </nav>
 
-            @if (filled($page->content))
-                <x-frontend.rich-content :html="$page->content" />
-            @endif
+            <div @class(['service-layout' => $relatedItems !== []])>
+                <div>
+                    @if (filled($page->content))
+                        <x-frontend.rich-content :html="$page->content" />
+                    @endif
+
+                    @if ($page->show_contact)
+                        <x-frontend.contact-actions :settings="$settings ?? []" />
+                    @endif
+                </div>
+
+                @if ($relatedItems !== [])
+                    <aside aria-label="מוצרים ומאמרים קשורים">
+                        @foreach ($relatedItems as $item)
+                            <a href="{{ $item['url'] }}" class="related-item" wire:navigate>
+                                @if ($item['image'])
+                                    <img src="{{ asset($item['image']) }}" alt="" loading="lazy">
+                                @endif
+                                <span>{{ $item['title'] }} <i class="bi bi-arrow-left-short" aria-hidden="true"></i></span>
+                            </a>
+                        @endforeach
+                    </aside>
+                @endif
+            </div>
 
             @if ($questionGroups->count() > 1)
                 <nav class="faq-topics" aria-label="נושאי השאלות">

@@ -27,6 +27,11 @@ class PageController extends Controller
     {
         $data = $request->validated();
         $data['content'] ??= '';
+
+        if (isset($data['related_items'])) {
+            $data['related_items'] = array_values(array_unique(array_filter($data['related_items'])));
+        }
+
         $data['faq'] = $request->questions();
         $data['slug'] = $this->generateUniqueSlug($request->title);
 
@@ -59,6 +64,10 @@ class PageController extends Controller
     {
         $data = $request->validated();
         $data['content'] ??= '';
+
+        if (isset($data['related_items'])) {
+            $data['related_items'] = array_values(array_unique(array_filter($data['related_items'])));
+        }
 
         if ($request->has('faq')) {
             $data['faq'] = $request->questions();

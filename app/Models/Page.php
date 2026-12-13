@@ -11,17 +11,22 @@ use Spatie\Tags\HasTags;
 
 class Page extends Model
 {
+    public const RELATED_ITEMS_COUNT = 4;
+
     use HasFactory, HasTags;
 
     protected $fillable = [
         'title',
         'content',
         'faq',
+        'related_items',
+        'show_contact',
         'image',
         'meta_title',
         'meta_description',
         'schema_type',
         'slug',
+        'redirect_to',
     ];
 
     protected $attributes = [
@@ -35,6 +40,8 @@ class Page extends Model
     {
         return [
             'faq' => 'array',
+            'related_items' => 'array',
+            'show_contact' => 'boolean',
             'schema_type' => PageSchemaType::class,
         ];
     }

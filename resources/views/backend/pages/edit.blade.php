@@ -46,6 +46,8 @@
                 @enderror
             </div>
 
+            @include('backend.pages.fields', ['page' => $page])
+
             @include('backend.includes.questions', [
                 'items' => $page->faq,
                 'hint' => 'Questions with the same topic are shown together. Topics follow the order of the rows.',

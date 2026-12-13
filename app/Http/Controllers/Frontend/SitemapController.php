@@ -40,7 +40,7 @@ class SitemapController extends Controller
             $sitemap->add(Url::create("/products/{$product->slug}")->setPriority(0.7)->setLastModificationDate($product->updated_at));
         }
 
-        foreach (Page::select(['slug', 'updated_at'])->cursor() as $page) {
+        foreach (Page::whereNull('redirect_to')->select(['slug', 'updated_at'])->cursor() as $page) {
             $sitemap->add(Url::create("/pages/{$page->slug}")->setPriority(0.7)->setLastModificationDate($page->updated_at));
         }
 

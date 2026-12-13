@@ -9,7 +9,7 @@ class HeadingOutline
     private const HEADING_PATTERN = '/<h([1-6])\b([^>]*)>(.*?)<\/h\1\s*>/isu';
 
     /**
-     * Fit editor headings under the page's H1: drop empty headings and make the highest
+     * Fit editor headings under the page's H1: drop empty headings, paragraphs, and list items, and make the highest
      * heading an H2, along with any heading that comes before it. Moved headings keep the look of the level chosen in the editor
      * through a "rich-heading-N" class.
      */
@@ -21,6 +21,7 @@ class HeadingOutline
             fn (array $heading): string => self::isEmpty($heading[3]) ? '' : $heading[0],
             $html,
         ) ?? $html;
+        $html = preg_replace('/<(p|li)\b[^>]*>(?:\s|&nbsp;|\x{00A0}|<br\s*\/?>)*<\/\1\s*>/iu', '', $html) ?? $html;
 
         if (! preg_match_all(self::HEADING_PATTERN, $html, $headings)) {
             return $html;
