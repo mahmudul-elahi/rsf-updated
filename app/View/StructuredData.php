@@ -183,6 +183,23 @@ class StructuredData
     }
 
     /**
+     * Describe a block of questions shown inside a page that has another main subject.
+     *
+     * @param  array<int, array{question: string, answer: string}>  $items
+     * @return array<string, mixed>
+     */
+    public static function faq(array $items): array
+    {
+        return [
+            '@type' => 'FAQPage',
+            '@id' => url()->current().'#faq',
+            'inLanguage' => 'he',
+            'isPartOf' => ['@id' => self::websiteId()],
+            'mainEntity' => array_map(fn (array $item): array => self::question($item['question'], $item['answer']), array_values($items)),
+        ];
+    }
+
+    /**
      * @param  array<int, array{0: string, 1: string}>  $items  Name and URL of each level below the homepage
      * @return array<string, mixed>
      */
@@ -249,13 +266,21 @@ class StructuredData
         return collect($answers)
             ->map(fn (string $answer): string => Excerpt::fromHtml($answer, PHP_INT_MAX))
             ->filter()
-            ->map(fn (string $answer, string $question): array => [
-                '@type' => 'Question',
-                'name' => $question,
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
-            ])
+            ->map(fn (string $answer, string $question): array => self::question($question, $answer))
             ->values()
             ->all();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function question(string $question, string $answer): array
+    {
+        return [
+            '@type' => 'Question',
+            'name' => $question,
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
+        ];
     }
 
     /**

@@ -1,7 +1,6 @@
 <?php
 
 use App\Actions\Frontend\StoreContactSubmission;
-use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -14,6 +13,8 @@ new class extends Component
     public string $dir = 'rtl';
 
     public string $title = 'קבלו ייעוץ חינם!';
+
+    public string $intro = '';
 
     public string $submitText = 'שלח בקשת התקשרות';
 
@@ -57,6 +58,7 @@ new class extends Component
         string $modalId = 'contactPrivacyModal',
         string $dir = 'rtl',
         string $title = 'קבלו ייעוץ חינם!',
+        string $intro = '',
         string $submitText = 'שלח בקשת התקשרות',
         string $fullNameLabel = 'שם מלא',
         string $fullNamePlaceholder = 'למשל: ישראל ישראלי',
@@ -73,6 +75,7 @@ new class extends Component
         $this->modalId = $modalId;
         $this->dir = $dir;
         $this->title = $title;
+        $this->intro = $intro;
         $this->submitText = $submitText;
         $this->fullNameLabel = $fullNameLabel;
         $this->fullNamePlaceholder = $fullNamePlaceholder;
@@ -115,19 +118,19 @@ new class extends Component
      */
     protected function rules(): array
     {
-        return [
-            'full_name' => ['required', 'string', 'max:255'],
-            'company_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:255', Rule::regex('/^[0-9+ -]+$/')],
-            'details' => ['required', 'string'],
-        ];
+        return StoreContactSubmission::rules();
     }
 };
 ?>
 
+@php($fields = array_keys($this->rules()))
+
 <div class="contact-form-section" dir="{{ $dir }}">
     <h2>{{ $title }}</h2>
+
+    @if ($intro !== '')
+        <p class="contact-form-intro">{{ $intro }}</p>
+    @endif
 
     @if ($success)
         <div class="alert alert-info mb-4" role="status">{{ $success }}</div>
@@ -142,6 +145,7 @@ new class extends Component
                 ['email', $emailLabel, $emailPlaceholder, 'email'],
                 ['phone', $phoneLabel, $phonePlaceholder, 'tel'],
             ] as [$field, $label, $placeholder, $type])
+                @continue(! in_array($field, $fields, true))
                 <div class="col-md-6" wire:key="contact-field-{{ $field }}">
                     <div class="mb-3">
                         <label for="{{ $formId }}_{{ $field }}" class="form-label">{{ $label }}</label>
@@ -152,6 +156,7 @@ new class extends Component
                 </div>
             @endforeach
 
+            @if (in_array('details', $fields, true))
             <div class="col-md-12">
                 <div class="mb-3">
                     <label for="{{ $formId }}_details" class="form-label">{{ $detailsLabel }}</label>
@@ -160,6 +165,7 @@ new class extends Component
                     <div class="invalid-feedback">@error('details'){{ $message }}@else{{ $dir === 'rtl' ? 'נא להזין פרטים נוספים' : 'Please enter some details.' }}@enderror</div>
                 </div>
             </div>
+            @endif
 
             <div class="col-md-12">
                 <div class="mt-3">

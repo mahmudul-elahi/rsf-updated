@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class ContactController extends Controller
 {
@@ -18,13 +17,7 @@ class ContactController extends Controller
 
     public function store(Request $request, StoreContactSubmission $submission): RedirectResponse
     {
-        $validated = $request->validate([
-            'full_name' => ['required', 'string', 'max:255'],
-            'company_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:255', Rule::regex('/^[0-9+ -]+$/')],
-            'details' => ['required', 'string'],
-        ]);
+        $validated = $request->validate(StoreContactSubmission::rules());
 
         $submission->handle($validated);
 

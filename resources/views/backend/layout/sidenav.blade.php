@@ -86,6 +86,20 @@
                 </a>
             </li>
 
+            <li class="nav-item {{ request()->routeIs('homepage.*') ? 'active' : '' }}">
+                <a href="{{ route('homepage.edit') }}" class="nav-link">
+                    <span class="sidebar-icon"><i class="bi bi-house-door me-2"></i></span>
+                    <span class="sidebar-text">Homepage</span>
+                </a>
+            </li>
+
+            <li class="nav-item {{ request()->routeIs('clients.*') ? 'active' : '' }}">
+                <a href="{{ route('clients.index') }}" class="nav-link">
+                    <span class="sidebar-icon"><i class="bi bi-building me-2"></i></span>
+                    <span class="sidebar-text">Client Logos</span>
+                </a>
+            </li>
+
             <li class="nav-item {{ request()->routeIs('blogs.*') ? 'active' : '' }}">
                 <a href="{{ route('blogs.index') }}" class="nav-link">
                     <span class="sidebar-icon">

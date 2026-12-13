@@ -1,4 +1,5 @@
 @php
+    $homepage = \App\View\HomepageContent::from($settings ?? []);
     $eventItems = $eventProjects ?? App\Models\Project::latest()->take(2)->get();
 @endphp
 
@@ -32,6 +33,9 @@
                     'formId' => 'eventContactForm',
                     'modalId' => 'eventContactPrivacyModal',
                     'dir' => 'rtl',
+                    'title' => $homepage['contact_title'],
+                    'intro' => $homepage['contact_intro'],
+                    'submitText' => $homepage['contact_submit'],
                 ])
             </div>
 

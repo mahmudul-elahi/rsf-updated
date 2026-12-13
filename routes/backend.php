@@ -3,8 +3,10 @@
 use App\Enums\UserRole;
 use App\Http\Controllers\Backend\AccessibilityController;
 use App\Http\Controllers\Backend\BlogController;
+use App\Http\Controllers\Backend\ClientController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\EmailController;
+use App\Http\Controllers\Backend\HomepageController;
 use App\Http\Controllers\Backend\MenuController;
 use App\Http\Controllers\Backend\PageController;
 use App\Http\Controllers\Backend\ProductController;
@@ -21,6 +23,9 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::put('profile/email', [ProfileController::class, 'updateEmail'])->name('admin.profile.email');
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('admin.profile.password');
 
+    Route::get('homepage', [HomepageController::class, 'edit'])->name('homepage.edit');
+    Route::put('homepage', [HomepageController::class, 'update'])->name('homepage.update');
+    Route::resource('clients', ClientController::class)->except(['create', 'show', 'edit']);
     Route::resource('blogs', BlogController::class);
     Route::resource('projects', ProjectController::class);
     Route::resource('products', ProductController::class);

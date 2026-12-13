@@ -1,5 +1,9 @@
 @extends('frontend.master')
 
+@php
+    $homepage = \App\View\HomepageContent::from($settings ?? []);
+@endphp
+
 @section('structured-data')
     @include('frontend.includes.json-ld', ['nodes' => [
         \App\View\StructuredData::webPage(($settings['seo_title'] ?? null) ?: ($settings['site_name'] ?? 'RSF'), $settings['seo_description'] ?? null, extra: [
@@ -12,42 +16,82 @@
     <section class="hero" dir="rtl">
         <div class="bg">
             <div class="hero-overlay"></div>
-            <div class="container d-flex align-items-center h-100 position-relative">
-                <div class="row w-100">
-                    <div class="col-lg-6 col-md-8 col-12 ms-auto">
-                        <h1>{{ $settings['site_name'] ?? 'RSF ISRAEL AV LTD' }}</h1>
-                        <p>החברה מתמחה במתן פתרונות טכנולוגיים ושירותי תוכן להעשרת חווית הביקור במוזיאונים, באתרי תיירות ובמרכזי מבקרים ברחבי העולם.</p>
-                        <div class="hero-actions">
-                            <a class="button button-primary button-on-image" href="{{ route('products.all') }}" wire:navigate>צפייה במוצרים</a>
-                            <a class="button button-light" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
-                        </div>
-                        <div class="hero-stats">
-                            <div class="hero-stat">
-                                <span class="hero-stat-number">25</span>
-                                <span class="hero-stat-label">שנות ניסיון</span>
-                            </div>
-                            <div class="hero-stat-divider"></div>
-                            <div class="hero-stat">
-                                <span class="hero-stat-number">מיליוני</span>
-                                <span class="hero-stat-label">מבקרים</span>
-                            </div>
-                            <div class="hero-stat-divider"></div>
-                            <div class="hero-stat">
-                                <span class="hero-stat-number">אלפי</span>
-                                <span class="hero-stat-label">שעות תוכן</span>
-                            </div>
-                            <div class="hero-stat-divider"></div>
-                            <div class="hero-stat">
-                                <span class="hero-stat-number"><bdi dir="ltr">20+</bdi></span>
-                                <span class="hero-stat-label">שפות</span>
-                            </div>
-                        </div>
+            <div class="container position-relative">
+                <div class="hero-text">
+                    <h1>{{ $homepage['hero_title'] }}</h1>
+                    <p>{{ $homepage['hero_subtitle'] }}</p>
+                    <div class="hero-actions">
+                        <a class="button button-light" href="{{ route('contact.index') }}" wire:navigate>{{ $homepage['consultation_label'] }}</a>
+                        <a class="button button-ghost" href="{{ route('products.all') }}" wire:navigate>{{ $homepage['solutions_label'] }}</a>
                     </div>
                 </div>
             </div>
         </div>
+
+        @if ($homepage['statistics'] !== [])
+            <div class="stats-strip">
+                <dl class="container">
+                    @foreach ($homepage['statistics'] as $statistic)
+                        <div class="stat">
+                            <dt>{{ $statistic['label'] }}</dt>
+                            <dd><bdi @if (! preg_match('/\p{Hebrew}/u', $statistic['value'])) dir="ltr" @endif>{{ $statistic['value'] }}</bdi></dd>
+                        </div>
+                    @endforeach
+                </dl>
+            </div>
+        @endif
     </section>
 
+    <x-frontend.client-logos :title="$homepage['clients_title']" :clients="$clients" />
+
+    @if ($homepage['summary'] !== '' || $homepage['advantages'] !== [])
+        <section class="home-overview" dir="rtl">
+            <div class="container">
+                @if ($homepage['summary'] !== '')
+                    <p class="home-summary">{{ $homepage['summary'] }}</p>
+                @endif
+
+                @if ($homepage['advantages'] !== [])
+                    <h2>{{ $homepage['advantages_title'] }}</h2>
+                    <div class="advantages">
+                        @foreach ($homepage['advantages'] as $advantage)
+                            <div class="advantage">
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                                <h3>{{ $advantage['title'] }}</h3>
+                                <p>{{ $advantage['text'] ?? '' }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </section>
+    @endif
+
+    <section class="products products-home" dir="rtl">
+        <div class="container">
+            <div class="product-heading">
+                <h2>מוצרים</h2>
+                <a class="button button-primary" href="{{ route('products.all') }}" wire:navigate>צפה בהכל</a>
+            </div>
+
+            <div class="row g-4">
+                @forelse ($products as $product)
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <div class="product-card-image">
+                                <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" loading="lazy">
+                            </div>
+                            <h3>{{ $product->heading }}</h3>
+                            <p>{{ \App\View\Excerpt::fromHtml($product->description, 110) }}</p>
+                            <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" wire:navigate>פרטי מוצר <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-center text-muted">לא נמצאו מוצרים זמינים.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
 
     <section class="nav-iteam-list mb-0" dir="rtl">
         <div class="container">
@@ -100,45 +144,5 @@
         </div>
     </section>
 
-
-    <section class="products products-home" dir="rtl">
-        <div class="container">
-            <div class="product-heading">
-                <h2>מוצרים</h2>
-                <a class="button button-primary" href="{{ route('products.all') }}" wire:navigate>צפה בהכל</a>
-            </div>
-
-
-            @forelse ($products as $product)
-                <div class="products-item">
-                    <div class="row g-5 align-items-center">
-                        <div class="col-md-6 order-2 order-md-1">
-                            <h3>{{ Str::limit($product->heading, 18, '') }}</h3>
-                            <p>
-                                {{ \App\View\Excerpt::fromHtml($product->description, 150) }}
-                            </p>
-
-                            <div class="text-center text-md-start">
-                                <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" wire:navigate>פרטי מוצר <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 order-1 order-md-2">
-                            <div class="product-image">
-                                <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}"
-                                    title="{{ $product->heading }}">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @empty
-                <p class="text-center text-muted">לא נמצאו מוצרים זמינים.</p>
-            @endforelse
-
-
-
-
-
-        </div>
-    </section>
+    <x-frontend.faq :title="$homepage['faq_title']" :items="$homepage['faq']" />
 @endsection

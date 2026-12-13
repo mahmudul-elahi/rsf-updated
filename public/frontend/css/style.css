@@ -124,8 +124,15 @@ body {
     color: var(--color-heading);
 }
 
-.button-on-image {
+.button-ghost {
     border-color: #fff;
+    background: rgba(10, 20, 45, 0.45);
+    color: #fff;
+}
+
+.button-ghost:hover {
+    background: rgba(10, 20, 45, 0.7);
+    color: #fff;
 }
 
 .button-rounded {
@@ -493,9 +500,14 @@ body {
     margin-bottom: 36px;
     animation: heroFadeUp 0.7s ease 0.2s both;
     font-size: var(--fs-lead);
-    max-width: 620px;
+    max-width: 760px;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.95);
+}
+
+.hero-text {
+    width: 66.666%;
+    margin-inline-start: auto;
 }
 
 /* Buttons */
@@ -504,46 +516,47 @@ body {
     align-items: center;
     gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: 48px;
     animation: heroFadeUp 0.7s ease 0.3s both;
 }
 
-/* Stats row */
-.hero-stats {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    animation: heroFadeUp 0.7s ease 0.4s both;
+/* Statistics strip */
+.stats-strip {
+    background: var(--button-primary-hover);
+    padding-block: 36px;
 }
 
-.hero-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+.stats-strip dl {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    margin-block: 0;
 }
 
-.hero-stat-number {
+.stats-strip .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-inline: 12px;
+    text-align: center;
+}
+
+.stats-strip .stat + .stat {
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.stats-strip dd {
+    margin: 0;
     color: #fff;
-    font-weight: 700;
+    font-size: var(--fs-h2);
+    font-weight: 800;
     line-height: 1;
-    background: linear-gradient(135deg, #fff 40%, #00def5);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-size: var(--fs-lead);
 }
 
-.hero-stat-label {
-    font-weight: 400;
-    font-size: var(--fs-small);
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.hero-stat-divider {
-    width: 1px;
-    height: 36px;
-    background: rgba(255, 255, 255, 0.2);
-    flex-shrink: 0;
+.stats-strip dt {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: var(--fs-body);
+    font-weight: 500;
 }
 
 /* Fade-up animation */
@@ -2293,12 +2306,6 @@ body,
     color: #8b949e !important;
 }
 
-/* Homepage product headings use the largest size; the products page keeps its title largest */
-.products-home .products-item h3 {
-    font-size: var(--fs-h1);
-    line-height: 1.2;
-}
-
 .product-details-page h1 {
     color: var(--color-heading);
     font-size: var(--fs-h1);
@@ -2558,4 +2565,280 @@ input[dir="ltr"] {
     .product-details-page .rich-content h2 {
         margin-block: 40px 16px;
     }
+}
+
+/* ******************************
+    Homepage Sections
+********************************/
+.client-logos {
+    padding-block: 48px;
+    background: #fff;
+}
+
+.client-logos h2 {
+    margin-bottom: 28px;
+    color: var(--color-muted);
+    font-size: var(--fs-contact);
+    font-weight: 600;
+    text-align: center;
+}
+
+.client-logos ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 32px 56px;
+    margin: 0;
+    padding: 0;
+}
+
+.client-logos img {
+    display: block;
+    height: 56px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+}
+
+.home-overview {
+    padding-block: 80px;
+    background: var(--BG);
+}
+
+.home-summary {
+    max-width: 960px;
+    margin: 0 auto 64px;
+    color: var(--color-heading);
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.home-overview h2,
+.faq-section h2 {
+    margin-bottom: 36px;
+    color: var(--color-heading);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.advantage {
+    padding: 28px 24px;
+    border: 1px solid var(--Stroke);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.advantage i {
+    color: var(--Primary-main);
+    font-size: 32px;
+}
+
+.advantage h3 {
+    margin-block: 12px 8px;
+    color: var(--color-heading);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.advantage p {
+    margin: 0;
+    color: var(--color-body);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    border: 1px solid #d5e2f0;
+    border-top: 4px solid var(--Primary-main);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(32, 95, 164, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 12px 28px rgba(32, 95, 164, 0.16);
+    transform: translateY(-3px);
+}
+
+.product-card-image {
+    height: 220px;
+    margin-bottom: 20px;
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-card h3 {
+    margin: 0;
+    color: var(--color-heading);
+    font-size: clamp(24px, 2.3vw, 32px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.product-card p {
+    flex: 1;
+    margin-block: 12px 24px;
+    color: var(--color-body);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+}
+
+.faq-section {
+    padding-block: 80px;
+    background: var(--BG);
+}
+
+.faq-item {
+    max-width: 900px;
+    margin: 0 auto 12px;
+    border: 1px solid var(--Stroke);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    color: var(--Primary-main);
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary:focus-visible {
+    outline: 3px solid #7cc4ff;
+    border-radius: 12px;
+}
+
+.faq-item h3 {
+    margin: 0;
+    color: var(--color-heading);
+    font-size: var(--fs-contact);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.faq-item i {
+    transition: transform 0.2s;
+}
+
+.faq-item[open] i {
+    transform: rotate(180deg);
+}
+
+.faq-item p {
+    margin: 0;
+    padding: 0 24px 22px;
+    color: var(--color-body);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+}
+
+.contact-form-intro {
+    margin-bottom: 24px;
+    color: var(--color-body);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+}
+
+[data-bs-theme="dark"] .home-overview,
+[data-bs-theme="dark"] .faq-section {
+    background: #0f1117;
+}
+
+[data-bs-theme="dark"] .advantage,
+[data-bs-theme="dark"] .product-card,
+[data-bs-theme="dark"] .faq-item {
+    border-color: #30363d;
+    background: #161b22;
+}
+
+[data-bs-theme="dark"] .product-card {
+    border-top-color: var(--Primary-main);
+}
+
+[data-bs-theme="dark"] :is(.home-overview, .faq-section, .product-card) :is(h2, h3),
+[data-bs-theme="dark"] .home-summary {
+    color: #90caf9 !important;
+}
+
+@media (max-width: 991.98px) {
+    .hero-text {
+        width: 100%;
+    }
+
+    .stats-strip dl {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(6, 1fr);
+        row-gap: 24px;
+    }
+
+    .stats-strip .stat {
+        grid-column: span 2;
+    }
+
+    .stats-strip .stat:nth-child(4):nth-last-child(2),
+    .stats-strip .stat:nth-child(5):last-child {
+        grid-column: span 3;
+    }
+
+    .stats-strip .stat:nth-child(4) {
+        border-inline-start: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .home-overview,
+    .faq-section {
+        padding-block: 56px;
+    }
+
+    .home-summary {
+        margin-bottom: 40px;
+    }
+
+    .client-logos ul {
+        gap: 24px 32px;
+    }
+
+    .client-logos img {
+        height: 44px;
+        max-width: 120px;
+    }
+}
+
+/* Logos keep a white background in dark mode because most are drawn for one */
+[data-bs-theme="dark"] .client-logos h2 {
+    color: #5f6f80 !important;
+}
+
+[data-bs-theme="dark"] .contact-form-intro {
+    color: #adb5bd;
 }

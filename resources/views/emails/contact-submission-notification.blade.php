@@ -50,7 +50,7 @@
                                         style="font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; margin-bottom: 8px;">
                                         Company</div>
                                     <div style="font-size: 18px; line-height: 1.4; font-weight: 700; color: #0f172a;">
-                                        {{ $email->company_name }}</div>
+                                        {{ $email->company_name ?: '—' }}</div>
                                 </div>
                             </td>
                         </tr>
@@ -72,7 +72,7 @@
                                         style="font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; margin-bottom: 8px;">
                                         Phone Number</div>
                                     <div style="font-size: 16px; line-height: 1.6; font-weight: 700; color: #0f172a;">
-                                        {{ $email->phone }}</div>
+                                        {{ $email->phone ?: '—' }}</div>
                                 </div>
                             </td>
                         </tr>
@@ -86,7 +86,7 @@
                             style="font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; margin-bottom: 12px;">
                             Message Details</div>
                         <div style="font-size: 16px; line-height: 1.8; color: #1e293b; white-space: pre-line;">
-                            {{ $email->details }}</div>
+                            {{ $email->details ?: '—' }}</div>
                     </div>
                 </div>
 
