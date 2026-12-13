@@ -79,7 +79,7 @@
                     <div class="col-md-4">
                         <div class="product-card">
                             <div class="product-card-image">
-                                <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" loading="lazy">
+                                <img src="{{ asset($product->image) }}" {{ \App\View\ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
                             </div>
                             <h3>{{ $product->heading }}</h3>
                             <p>{{ $product->summary ?: \App\View\Excerpt::fromHtml($product->description, 110) }}</p>

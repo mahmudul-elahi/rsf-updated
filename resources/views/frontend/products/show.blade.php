@@ -42,7 +42,7 @@
 
             <div class="media-content">
                 <div class="product-details-image">
-                    <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" title="{{ $product->heading }}">
+                    <img src="{{ asset($product->image) }}" {{ \App\View\ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" title="{{ $product->heading }}">
                 </div>
 
                 <x-frontend.rich-content class="product-details-content" :html="$sections['intro']" />
@@ -57,14 +57,14 @@
 
                         @isset($gallery[$loop->index])
                             <div class="product-topic-image">
-                                <img src="{{ asset($gallery[$loop->index]) }}" alt="{{ $product->heading }}" loading="lazy">
+                                <img src="{{ asset($gallery[$loop->index]) }}" {{ \App\View\ImageSize::attributes($gallery[$loop->index]) }} alt="{{ $product->heading }}" loading="lazy">
                             </div>
                         @endisset
                     @endforeach
 
                     @foreach (array_slice($gallery, count($sections['topics'])) as $image)
                         <div class="product-topic-image">
-                            <img src="{{ asset($image) }}" alt="{{ $product->heading }}" loading="lazy">
+                            <img src="{{ asset($image) }}" {{ \App\View\ImageSize::attributes($image) }} alt="{{ $product->heading }}" loading="lazy">
                         </div>
                     @endforeach
                 </div>

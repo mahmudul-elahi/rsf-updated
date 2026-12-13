@@ -97,6 +97,12 @@ body.translate-landing {
     color: var(--amber);
 }
 
+/* Width and height attributes only reserve space; the size comes from the styles below */
+:where(img) {
+    width: auto;
+    height: auto;
+}
+
 .logo img {
     display: block;
     max-width: 150px;

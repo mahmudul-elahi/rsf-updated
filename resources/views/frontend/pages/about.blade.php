@@ -60,7 +60,7 @@
                     @foreach ($members as $member)
                         <div class="team-card">
                             @if ($member->photo)
-                                <img src="{{ asset($member->photo) }}" alt="{{ $member->name }}" loading="lazy">
+                                <img src="{{ asset($member->photo) }}" {{ \App\View\ImageSize::attributes($member->photo) }} alt="{{ $member->name }}" loading="lazy">
                             @endif
                             <h3>{{ $member->name }}</h3>
                             <p class="team-role">{{ $member->role }}</p>
@@ -82,7 +82,7 @@
                 <div class="about-projects">
                     @foreach ($featuredProjects as $project)
                         <a href="{{ route('projects.show_detail', $project) }}" class="about-project" wire:navigate>
-                            <img src="{{ asset($project->image) }}" alt="" loading="lazy">
+                            <img src="{{ asset($project->image) }}" {{ \App\View\ImageSize::attributes($project->image) }} alt="" loading="lazy">
                             <h3>{{ $project->title }}</h3>
                         </a>
                     @endforeach

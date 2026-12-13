@@ -36,11 +36,11 @@
                 <div class="col-lg-9 text-center">
                     <div class="headset-hero-products">
                         <figure class="headset-hero-product">
-                            <img src="{{ asset('frontend/img/image1.webp') }}" alt="אוזניות כפתור (In-Ear)">
+                            <img src="{{ asset('frontend/img/image1.webp') }}" {{ \App\View\ImageSize::attributes('frontend/img/image1.webp') }} alt="אוזניות כפתור (In-Ear)">
                             <figcaption>אוזניות כפתור</figcaption>
                         </figure>
                         <figure class="headset-hero-product">
-                            <img src="{{ asset('frontend/img/image2.webp') }}" alt="אוזניות קשת (On-Ear)">
+                            <img src="{{ asset('frontend/img/image2.webp') }}" {{ \App\View\ImageSize::attributes('frontend/img/image2.webp') }} alt="אוזניות קשת (On-Ear)">
                             <figcaption>אוזניות קשת</figcaption>
                         </figure>
                     </div>
@@ -81,7 +81,7 @@
                     <div class="col-lg-4 col-md-6">
                         <div class="headset-solution-card h-100">
                             @if (!empty($solution['image']))
-                                <img src="{{ $solution['image'] }}" alt="{{ $solution['title'] }}"
+                                <img src="{{ $solution['image'] }}" {{ \App\View\ImageSize::attributes($solution['image']) }} alt="{{ $solution['title'] }}"
                                     class="headset-solution-icon headset-solution-img" loading="lazy">
                             @else
                                 <span class="headset-solution-icon">{{ $solution['icon'] }}</span>

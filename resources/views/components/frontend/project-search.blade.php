@@ -64,7 +64,7 @@ new class extends Component
                     </div>
                     <div class="col-md-5 order-1 {{ $isEven ? 'order-md-1' : 'order-md-2' }}">
                         <div class="product-image mx-auto text-center">
-                            <img src="{{ asset($project->image) }}" alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy">
+                            <img src="{{ asset($project->image) }}" {{ \App\View\ImageSize::attributes($project->image) }} alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy">
                         </div>
                     </div>
                 </div>

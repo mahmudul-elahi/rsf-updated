@@ -30,7 +30,7 @@
         <div class="container">
             <div class="author-header">
                 @if ($author->photo)
-                    <img src="{{ asset($author->photo) }}" alt="{{ $author->name }}">
+                    <img src="{{ asset($author->photo) }}" {{ \App\View\ImageSize::attributes($author->photo) }} alt="{{ $author->name }}">
                 @endif
 
                 <div>

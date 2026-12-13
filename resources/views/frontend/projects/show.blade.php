@@ -44,7 +44,7 @@
 
             <div class="media-content">
                 <div class="project-details-image">
-                    <img src="{{ asset($project->image) }}" alt="{{ $project->title }}" title="{{ $project->title }}">
+                    <img src="{{ asset($project->image) }}" {{ \App\View\ImageSize::attributes($project->image) }} alt="{{ $project->title }}" title="{{ $project->title }}">
                 </div>
 
                 <x-frontend.rich-content class="project-details-content" :html="$project->description" />

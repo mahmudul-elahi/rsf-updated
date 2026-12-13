@@ -45,6 +45,12 @@
     padding: 0;
 }
 
+/* Width and height attributes only reserve space; the size comes from the styles below */
+:where(img) {
+    width: auto;
+    height: auto;
+}
+
 a {
     text-decoration: none;
     display: inline-block;
@@ -2812,12 +2818,22 @@ input[dir="ltr"] {
 }
 
 .products-group > h2 {
-    margin-bottom: 24px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #d5e2f0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
     color: var(--color-heading);
-    font-size: var(--fs-h3);
+    font-size: clamp(22px, 2vw, 28px);
     font-weight: 700;
+}
+
+.products-group > h2::before {
+    flex-shrink: 0;
+    width: 5px;
+    height: 1.2em;
+    border-radius: 5px;
+    background: var(--Primary-main);
+    content: "";
 }
 
 .products-group .products-item {

@@ -200,7 +200,7 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="accessibility-card">
                             @if ($item->image)
-                                <img src="{{ asset($item->image) }}" alt="{{ $item->heading }}" class="accessibility-card-image" loading="lazy">
+                                <img src="{{ asset($item->image) }}" {{ \App\View\ImageSize::attributes($item->image) }} alt="{{ $item->heading }}" class="accessibility-card-image" loading="lazy">
                             @else
                                 <div class="accessibility-card-image-placeholder"></div>
                             @endif

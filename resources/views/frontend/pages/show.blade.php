@@ -55,7 +55,7 @@
                         @foreach ($relatedItems as $item)
                             <a href="{{ $item['url'] }}" class="related-item" wire:navigate>
                                 @if ($item['image'])
-                                    <img src="{{ asset($item['image']) }}" alt="" loading="lazy">
+                                    <img src="{{ asset($item['image']) }}" {{ \App\View\ImageSize::attributes($item['image']) }} alt="" loading="lazy">
                                 @endif
                                 <span>{{ $item['title'] }} <i class="bi bi-arrow-left-short" aria-hidden="true"></i></span>
                             </a>

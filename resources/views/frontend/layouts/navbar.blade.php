@@ -3,7 +3,7 @@
         <div class="d-flex align-items-center gap-3">
             <a class="navbar-brand" href="{{ route('home') }}" wire:navigate>
                 @isset($settings['site_logo'])
-                    <img src="{{ asset($settings['site_logo']) }}" alt="לוגו">
+                    <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="לוגו">
                 @else
                     {{ $settings['site_name'] ?? 'RSF' }}
                 @endisset

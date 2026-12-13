@@ -54,7 +54,7 @@ new class extends Component
         @forelse ($this->blogs as $blog)
             <div class="col-md-6 col-lg-4" wire:key="blog-{{ $blog->id }}">
                 <div class="blog-card">
-                    <img src="{{ asset($blog->image) }}" alt="{{ $blog->heading }}" class="blog-card-image" loading="lazy">
+                    <img src="{{ asset($blog->image) }}" {{ \App\View\ImageSize::attributes($blog->image) }} alt="{{ $blog->heading }}" class="blog-card-image" loading="lazy">
                     <div class="blog-card-body">
                         <h3 class="blog-card-title">{{ Str::limit($blog->heading, 60) }}</h3>
                         <p class="blog-card-excerpt">{{ \App\View\Excerpt::fromHtml($blog->description, 120) }}</p>

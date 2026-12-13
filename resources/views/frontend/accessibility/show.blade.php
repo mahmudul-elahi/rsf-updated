@@ -37,7 +37,7 @@
 
             <div class="article-content">
                 <div class="product-details-image">
-                    <img src="{{ asset($accessibility->image) }}" alt="{{ $accessibility->heading }}" title="{{ $accessibility->heading }}">
+                    <img src="{{ asset($accessibility->image) }}" {{ \App\View\ImageSize::attributes($accessibility->image) }} alt="{{ $accessibility->heading }}" title="{{ $accessibility->heading }}">
                 </div>
 
                 <x-frontend.rich-content class="product-details-content" :html="$accessibility->description" />

@@ -43,7 +43,7 @@
 
             <div class="article-content">
                 <div class="product-details-image">
-                    <img src="{{ asset($blog->image) }}" alt="{{ $blog->heading }}" title="{{ $blog->heading }}">
+                    <img src="{{ asset($blog->image) }}" {{ \App\View\ImageSize::attributes($blog->image) }} alt="{{ $blog->heading }}" title="{{ $blog->heading }}">
                 </div>
 
                 <x-frontend.rich-content class="blog-details-content" :html="$blog->description" />

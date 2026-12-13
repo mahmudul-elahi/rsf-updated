@@ -93,7 +93,7 @@ new class extends Component
                                 </div>
                                 <div class="col-md-5 order-1 order-md-2">
                                     <div class="product-image mx-auto text-center">
-                                        <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" loading="lazy">
+                                        <img src="{{ asset($product->image) }}" {{ \App\View\ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
                                     </div>
                                 </div>
                             </div>

@@ -57,7 +57,7 @@
     <nav class="nav">
         <div class="nav-inner">
             <a class="logo" href="{{ url('/') }}" aria-label="{{ $siteName }}" wire:navigate>
-                <img src="{{ asset($logoPath) }}" alt="{{ $siteName }}">
+                <img src="{{ asset($logoPath) }}" {{ \App\View\ImageSize::attributes($logoPath) }} alt="{{ $siteName }}">
             </a>
             <a href="#lead" class="nav-cta">בקשת הצעת מחיר</a>
         </div>
@@ -109,15 +109,15 @@
             </div>
             <div class="proof-grid">
                 <div class="proof-card tall">
-                    <img src="{{ asset('frontend/img/landing/translate-proof.jpg') }}"
+                    <img src="{{ asset('frontend/img/landing/translate-proof.jpg') }}" {{ \App\View\ImageSize::attributes('frontend/img/landing/translate-proof.jpg') }}
                         alt="קהל באולם כנסים במהלך אירוע מקצועי" loading="lazy">
                 </div>
                 <div class="proof-pair">
                     <div class="proof-card">
-                        <img src="{{ asset('frontend/img/landing/44.jpeg') }}" alt="פתרונות אודיו לאירועים" loading="lazy">
+                        <img src="{{ asset('frontend/img/landing/44.jpeg') }}" {{ \App\View\ImageSize::attributes('frontend/img/landing/44.jpeg') }} alt="פתרונות אודיו לאירועים" loading="lazy">
                     </div>
                     <div class="proof-card">
-                        <img src="{{ asset('frontend/img/landing/45.jpeg') }}" alt="מערכת מולטימדיה לאירועים" loading="lazy">
+                        <img src="{{ asset('frontend/img/landing/45.jpeg') }}" {{ \App\View\ImageSize::attributes('frontend/img/landing/45.jpeg') }} alt="מערכת מולטימדיה לאירועים" loading="lazy">
                     </div>
                 </div>
             </div>
