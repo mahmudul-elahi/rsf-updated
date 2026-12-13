@@ -13,6 +13,10 @@
     }
 
     requestAnimationFrame(raf);
+
+    // A scroll that is still gliding would otherwise carry on and move the next page
+    document.addEventListener('livewire:navigating', () => lenis.stop());
+    document.addEventListener('livewire:navigated', () => lenis.start());
 </script>
 
 <script>
