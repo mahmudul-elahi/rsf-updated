@@ -56,12 +56,9 @@ new class extends Component
                 <div class="blog-card">
                     <img src="{{ asset($blog->image) }}" alt="{{ $blog->heading }}" class="blog-card-image" loading="lazy">
                     <div class="blog-card-body">
-                        <div class="blog-card-meta">
-                            <span class="badge-meta"><i class="bi bi-clock"></i> {{ $blog->created_at->locale('he')->diffForHumans() }}</span>
-                        </div>
                         <h3 class="blog-card-title">{{ Str::limit($blog->heading, 60) }}</h3>
                         <p class="blog-card-excerpt">{{ \App\View\Excerpt::fromHtml($blog->description, 120) }}</p>
-                        <a href="{{ route('blogs.show_detail', $blog) }}" class="button button-primary w-100" wire:navigate>קרא את המאמר</a>
+                        <a href="{{ route('blogs.show_detail', $blog) }}" class="button button-primary w-100" aria-label="לקריאת המאמר: {{ $blog->heading }}" wire:navigate>לקריאת המאמר</a>
                     </div>
                 </div>
             </div>

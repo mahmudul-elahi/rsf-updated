@@ -57,25 +57,6 @@
             flex: 1;
         }
 
-        .blog-card-meta {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .blog-card-meta .badge-meta {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 14px;
-            color: var(--heading-color);
-            background: var(--BG);
-            border: 1px solid var(--Stroke);
-            border-radius: 20px;
-            padding: 3px 10px;
-        }
-
         .blog-card-title {
             font-size: var(--fs-card-title);
             font-weight: 700;

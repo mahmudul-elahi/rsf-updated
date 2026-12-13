@@ -23,7 +23,7 @@
 @endsection
 
 @section('content')
-    <section class="product-details-page" dir="rtl">
+    <section class="product-details-page article-page" dir="rtl">
         <div class="container">
             <h1>{{ $accessibility->heading }}</h1>
 
@@ -35,7 +35,7 @@
                 </ol>
             </nav>
 
-            <div class="media-content">
+            <div class="article-content">
                 <div class="product-details-image">
                     <img src="{{ asset($accessibility->image) }}" alt="{{ $accessibility->heading }}" title="{{ $accessibility->heading }}">
                 </div>

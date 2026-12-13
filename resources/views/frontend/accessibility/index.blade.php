@@ -1,23 +1,24 @@
 @extends('frontend.master')
 
 @php
-    $description = 'מידע על הנגשת השירותים שלנו – אנחנו מחויבים לנגישות מלאה לכלל המשתמשים.';
+    $content = \App\View\AccessibilityContent::from($settings ?? []);
+    $description = Str::limit(implode(' ', $content['intro']), 160);
 @endphp
 
-@section('title', 'נגישות')
+@section('title', $content['title'])
 
 @section('keywords', 'נגישות במוזיאונים, הנגשת תכנים, פתרונות נגישות')
 
 @section('meta')
     @include('frontend.includes.seo', [
-        'seoTitle' => 'נגישות | '.($settings['site_name'] ?? 'RSF'),
+        'seoTitle' => $content['title'].' | '.($settings['site_name'] ?? 'RSF'),
         'seoDescription' => $description,
     ])
 @endsection
 
 @section('structured-data')
     @include('frontend.includes.json-ld', ['nodes' => [
-        \App\View\StructuredData::webPage('נגישות', $description, 'CollectionPage'),
+        \App\View\StructuredData::webPage($content['title'], $description, 'CollectionPage'),
         \App\View\StructuredData::breadcrumbs([['נגישות', url()->current()]]),
     ]])
 @endsection
@@ -48,6 +49,41 @@
 
     [data-bs-theme="dark"] .accessibility-section h1 {
         color: #90caf9;
+    }
+
+    .accessibility-intro {
+        max-width: 900px;
+        margin-bottom: 64px;
+    }
+
+    .accessibility-intro p {
+        margin-bottom: 12px;
+        color: var(--color-body);
+        font-size: var(--fs-lead);
+        line-height: 1.6;
+    }
+
+    .accessibility-intro .button {
+        margin-top: 12px;
+    }
+
+    .accessibility-solutions {
+        margin-bottom: 64px;
+        padding: 0;
+        background: transparent !important;
+    }
+
+    .accessibility-solutions h2,
+    .accessibility-articles-title {
+        margin-bottom: 28px;
+        color: var(--color-heading);
+        font-size: var(--fs-h2);
+        font-weight: 700;
+        text-align: start;
+    }
+
+    [data-bs-theme="dark"] .accessibility-articles-title {
+        color: #90caf9 !important;
     }
 
     .accessibility-card {
@@ -127,7 +163,7 @@
         <div class="container">
             <div class="section-top">
                 <div>
-                    <h1>נגישות</h1>
+                    <h1>{{ $content['title'] }}</h1>
                     <nav aria-label="breadcrumb" class="mt-2">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item">
@@ -139,13 +175,33 @@
                 </div>
             </div>
 
-            <h2 class="visually-hidden">פתרונות ופרויקטים בתחום הנגישות</h2>
+            <div class="accessibility-intro">
+                @foreach ($content['intro'] as $paragraph)
+                    <p>{{ $paragraph }}</p>
+                @endforeach
+                <a href="{{ route('contact.index') }}" class="button button-primary" wire:navigate>לתיאום ייעוץ בנושא נגישות</a>
+            </div>
+
+            <div class="home-overview accessibility-solutions">
+                <h2>הפתרונות שלנו</h2>
+                <div class="advantages">
+                    @foreach ($content['solutions'] as $solution)
+                        <div class="advantage">
+                            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                            <h3>{{ $solution['title'] }}</h3>
+                            <p>{{ $solution['text'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <h2 class="accessibility-articles-title">מאמרים ופרויקטים בתחום הנגישות</h2>
             <div class="row g-4">
                 @forelse ($accessibilities as $item)
                     <div class="col-md-6 col-lg-4">
                         <div class="accessibility-card">
                             @if ($item->image)
-                                <img src="{{ asset($item->image) }}" alt="{{ $item->heading }}" class="accessibility-card-image">
+                                <img src="{{ asset($item->image) }}" alt="{{ $item->heading }}" class="accessibility-card-image" loading="lazy">
                             @else
                                 <div class="accessibility-card-image-placeholder"></div>
                             @endif
@@ -156,8 +212,8 @@
                                         {{ \App\View\Excerpt::fromHtml($item->description, 120) }}
                                     </p>
                                 @endif
-                                <a href="{{ route('accessibility.show_detail', $item) }}" class="button button-primary accessibility-card-link" wire:navigate>
-                                    קרא עוד
+                                <a href="{{ route('accessibility.show_detail', $item) }}" class="button button-primary accessibility-card-link" aria-label="לקריאת המאמר: {{ $item->heading }}" wire:navigate>
+                                    לקריאת המאמר
                                     <i class="bi bi-arrow-left-short"></i>
                                 </a>
                             </div>

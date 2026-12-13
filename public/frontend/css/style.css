@@ -2317,6 +2317,28 @@ body,
     font-size: var(--fs-h2);
 }
 
+/* One centred column, with the whole image above the text */
+.article-page > .container > * {
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+.article-page .article-content > .product-details-image {
+    height: auto;
+    margin-block: 8px 40px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.article-page .article-content > .product-details-image img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 480px;
+    margin-inline: auto;
+}
+
 /* ******************************
     Phone, Email, and WhatsApp Links
 ********************************/

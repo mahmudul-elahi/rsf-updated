@@ -49,6 +49,22 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label" for="accessibility_title">Accessibility Page Title</label>
+                        <input type="text" name="accessibility_title" id="accessibility_title" dir="rtl" class="form-control" placeholder="The default text is used when empty" value="{{ $settings['accessibility_title'] ?? '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="accessibility_intro">Accessibility Page Introduction</label>
+                        <textarea name="accessibility_intro" id="accessibility_intro" rows="3" dir="rtl" class="form-control" placeholder="The default text is used when empty">{{ $settings['accessibility_intro'] ?? '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="accessibility_solutions">Accessibility Solutions</label>
+                        <textarea name="accessibility_solutions" id="accessibility_solutions" rows="4" dir="rtl" class="form-control" placeholder="The default text is used when empty">{{ $settings['accessibility_solutions'] ?? '' }}</textarea>
+                        <small class="form-text text-muted">One solution per line, with a colon between its name and description.</small>
+                    </div>
+
+                    <div class="mb-3">
                         <label class="form-label">Site Logo</label>
                         <input type="file" name="site_logo" class="dropify"
                             data-default-file="{{ isset($settings['site_logo']) ? asset($settings['site_logo']) : '' }}">

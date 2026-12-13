@@ -7,9 +7,12 @@ class ContactLinkifier
     /** Israeli phone numbers (local or +972), or email addresses. */
     private const CONTACT_PATTERN = '/(?<phone>(?<![\d\w+-])(?:\+?972[-\s]?|0)(?:5\d|7\d|[23489])[-\s]?\d{3}[-\s]?\d{4}(?![\d-]))|(?<email>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/u';
 
+    /** Invitations to get in touch, such as "contact us" or "tell us about". */
+    private const INVITATION_PATTERN = '/(?<!\p{L})(?:צרו (?:(?:איתנו|עמנו) )?קשר|ליצור (?:איתנו|עמנו) קשר|פנו אלינו|(?:אפשר|ניתן|מוזמנים) לפנות אלינו|כתבו לנו|דברו איתנו|בואו נדבר|ש?כדאי שנדבר|ספרו לנו(?= (?:על|מתי))|נשמח (?:לחשוב|לבחון) יחד|נשמח לשמוע)(?!\p{L})/u';
+
     /**
-     * Turn phone numbers and email addresses in editor HTML into left-to-right links,
-     * leaving tags, attributes, and existing links untouched.
+     * Turn phone numbers and email addresses in editor HTML into left-to-right links, and
+     * invitations to get in touch into links to the contact page, leaving tags, attributes, and existing links untouched.
      */
     public static function linkify(?string $html): string
     {
@@ -53,12 +56,14 @@ class ContactLinkifier
 
     private static function linkifyText(string $text): string
     {
-        return preg_replace_callback(self::CONTACT_PATTERN, function (array $match): string {
+        $text = preg_replace_callback(self::CONTACT_PATTERN, function (array $match): string {
             $isPhone = $match['phone'] !== '';
             $href = $isPhone ? self::phoneHref($match['phone']) : 'mailto:'.$match['email'];
             $label = $isPhone ? self::displayPhone($match['phone']) : $match['email'];
 
             return '<a href="'.$href.'" dir="ltr" class="contact-link">'.$label.'</a>';
         }, $text) ?? $text;
+
+        return preg_replace(self::INVITATION_PATTERN, '<a href="'.e(route('contact.index')).'" wire:navigate>$0</a>', $text) ?? $text;
     }
 }
