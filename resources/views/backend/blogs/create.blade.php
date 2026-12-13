@@ -69,6 +69,20 @@
                 @enderror
             </div>
 
+            <div class="mb-3">
+                <label for="author_id" class="form-label">Author</label>
+                <select name="author_id" id="author_id" class="form-select @error('author_id') is-invalid @enderror">
+                    <option value="">RSF (no named author)</option>
+                    @foreach ($authors as $author)
+                        <option value="{{ $author->id }}" @selected((string) old('author_id', $authors->first()?->id) === (string) $author->id)>{{ $author->name }}</option>
+                    @endforeach
+                </select>
+                <small class="form-text text-muted">The name is shown once the author's page is published under Team.</small>
+                @error('author_id')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
             @include('backend.includes.questions', [
                 'items' => [],
                 'hint' => 'Optional. Shown at the end of the article.',

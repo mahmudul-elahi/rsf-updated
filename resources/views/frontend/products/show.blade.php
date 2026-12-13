@@ -1,7 +1,7 @@
 @extends('frontend.master')
 
 @php
-    $sections = \App\View\ProductSections::from($product->description);
+    $sections = \App\View\ContentSections::from($product->description);
     $gallery = $product->gallery ?? [];
 @endphp
 

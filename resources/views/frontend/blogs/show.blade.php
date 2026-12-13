@@ -37,6 +37,10 @@
                 </ol>
             </nav>
 
+            @if ($author = $blog->publicAuthor())
+                <p class="article-author">מאת <a href="{{ route('authors.show', $author) }}" rel="author" wire:navigate>{{ $author->name }}</a></p>
+            @endif
+
             <div class="media-content">
                 <div class="product-details-image">
                     <img src="{{ asset($blog->image) }}" alt="{{ $blog->heading }}" title="{{ $blog->heading }}">

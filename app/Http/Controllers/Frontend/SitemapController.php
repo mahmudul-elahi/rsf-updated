@@ -8,6 +8,7 @@ use App\Models\Blog;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\Project;
+use App\Models\TeamMember;
 use Illuminate\Http\Response;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
@@ -45,6 +46,10 @@ class SitemapController extends Controller
 
         foreach (Accessibility::select(['slug', 'updated_at'])->cursor() as $accessibility) {
             $sitemap->add(Url::create("/accessibility/{$accessibility->slug}")->setPriority(0.7)->setLastModificationDate($accessibility->updated_at));
+        }
+
+        foreach (TeamMember::published()->withProfile()->select(['slug', 'updated_at'])->cursor() as $author) {
+            $sitemap->add(Url::create("/authors/{$author->slug}")->setPriority(0.6)->setLastModificationDate($author->updated_at));
         }
 
         return response($sitemap->render(), 200, [

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateBlogRequest extends FormRequest
 {
@@ -21,6 +22,7 @@ class UpdateBlogRequest extends FormRequest
     {
         return [
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'author_id' => ['nullable', Rule::exists('team_members', 'id')->where('has_profile', true)],
             'heading' => 'required|string|max:255',
             'description' => 'required|string',
             'client_website' => 'nullable|url|max:255',

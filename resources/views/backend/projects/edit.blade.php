@@ -102,6 +102,12 @@
                 @enderror
             </div>
 
+            <div class="form-check mb-3">
+                <input type="hidden" name="is_featured" value="0">
+                <input type="checkbox" class="form-check-input" name="is_featured" value="1" id="is_featured" @checked(old('is_featured', $project->is_featured))>
+                <label class="form-check-label" for="is_featured">Show under selected projects on the About page</label>
+            </div>
+
             <button type="submit" class="btn btn-primary">
                 <svg class="icon icon-xs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg">

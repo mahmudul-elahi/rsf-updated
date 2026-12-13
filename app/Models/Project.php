@@ -18,8 +18,19 @@ class Project extends Model
         'meta_title',
         'meta_description',
         'client_website',
+        'is_featured',
         'slug',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'is_featured' => 'boolean',
+        ];
+    }
 
     protected static function boot()
     {

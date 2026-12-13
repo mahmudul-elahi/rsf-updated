@@ -7,6 +7,7 @@ use App\Models\Blog;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\Project;
+use App\Models\TeamMember;
 use DOMDocument;
 use DOMElement;
 
@@ -148,7 +149,7 @@ class StructuredData
     }
 
     /**
-     * The company is the author until articles show a named author on the page.
+     * The company is the author while the article has no named author on the page.
      *
      * @return array<string, mixed>
      */
@@ -165,8 +166,33 @@ class StructuredData
             'keywords' => $blog->tags->pluck('name')->implode(', '),
             'inLanguage' => 'he',
             'mainEntityOfPage' => url()->current(),
-            'author' => ['@id' => self::organizationId()],
+            'author' => ($author = $blog->publicAuthor())
+                ? ['@type' => 'Person', '@id' => self::personId($author), 'name' => $author->name, 'url' => route('authors.show', $author)]
+                : ['@id' => self::organizationId()],
             'publisher' => ['@id' => self::organizationId()],
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function profilePage(TeamMember $member): array
+    {
+        return self::webPage($member->name, $member->summary, 'ProfilePage', [
+            'mainEntity' => self::filled([
+                '@type' => 'Person',
+                '@id' => self::personId($member),
+                'name' => $member->name,
+                'jobTitle' => $member->role,
+                'description' => $member->summary,
+                'image' => filled($member->photo) ? asset($member->photo) : null,
+                'url' => route('authors.show', $member),
+                'email' => $member->email,
+                'telephone' => filled($member->phone) ? self::internationalPhone($member->phone) : null,
+                'knowsAbout' => $member->expertiseList(),
+                'sameAs' => array_values(array_filter([$member->linkedin_url])),
+                'worksFor' => ['@id' => self::organizationId()],
+            ]),
         ]);
     }
 
@@ -301,6 +327,11 @@ class StructuredData
             ->filter(fn (?string $url): bool => filled($url) && ! str_contains($url, 'linkedin.com/in/'))
             ->values()
             ->all();
+    }
+
+    private static function personId(TeamMember $member): string
+    {
+        return route('authors.show', $member).'#person';
     }
 
     private static function internationalPhone(string $phone): string

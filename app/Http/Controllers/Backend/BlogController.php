@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreBlogRequest;
 use App\Http\Requests\UpdateBlogRequest;
 use App\Models\Blog;
+use App\Models\TeamMember;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -20,7 +22,7 @@ class BlogController extends Controller
 
     public function create()
     {
-        return view('backend.blogs.create');
+        return view('backend.blogs.create', ['authors' => $this->authors()]);
     }
 
     public function store(StoreBlogRequest $request)
@@ -52,7 +54,7 @@ class BlogController extends Controller
 
     public function edit(Blog $blog)
     {
-        return view('backend.blogs.edit', compact('blog'));
+        return view('backend.blogs.edit', ['blog' => $blog, 'authors' => $this->authors()]);
     }
 
     public function update(UpdateBlogRequest $request, Blog $blog)
@@ -98,6 +100,14 @@ class BlogController extends Controller
         $blog->delete();
 
         return back()->with('success', 'Blog deleted successfully!');
+    }
+
+    /**
+     * @return Collection<int, TeamMember>
+     */
+    private function authors(): Collection
+    {
+        return TeamMember::withProfile()->ordered()->get(['id', 'name']);
     }
 
     private function generateUniqueSlug(string $heading, ?int $ignoreId = null): string

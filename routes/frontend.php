@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Frontend\AccessibilityController;
+use App\Http\Controllers\Frontend\AuthorController;
 use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\HeadsetLandingController;
@@ -31,6 +32,8 @@ Route::get('projects/{project:slug}', [ProjectController::class, 'show'])->name(
 
 Route::get('blogs', [BlogController::class, 'index'])->name('blogs.all');
 Route::get('blogs/{blog:slug}', [BlogController::class, 'show'])->name('blogs.show_detail');
+
+Route::get('authors/{teamMember:slug}', [AuthorController::class, 'show'])->name('authors.show');
 
 Route::get('products', [ProductController::class, 'index'])->name('products.all');
 Route::get('products/{product:slug}', [ProductController::class, 'show'])->name('products.show_detail');

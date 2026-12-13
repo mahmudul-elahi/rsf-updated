@@ -13,6 +13,7 @@ use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ProjectController;
 use App\Http\Controllers\Backend\SettingController;
+use App\Http\Controllers\Backend\TeamMemberController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->group(function () {
@@ -26,6 +27,7 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::get('homepage', [HomepageController::class, 'edit'])->name('homepage.edit');
     Route::put('homepage', [HomepageController::class, 'update'])->name('homepage.update');
     Route::resource('clients', ClientController::class)->except(['create', 'show', 'edit']);
+    Route::resource('team-members', TeamMemberController::class)->except('show');
     Route::resource('blogs', BlogController::class);
     Route::resource('projects', ProjectController::class);
     Route::resource('products', ProductController::class);

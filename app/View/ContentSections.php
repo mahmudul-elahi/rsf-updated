@@ -2,7 +2,7 @@
 
 namespace App\View;
 
-class ProductSections
+class ContentSections
 {
     /**
      * Split a description at its main headings, so each topic can be shown separately.

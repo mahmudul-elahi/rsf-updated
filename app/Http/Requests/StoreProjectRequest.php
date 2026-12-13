@@ -26,6 +26,7 @@ class StoreProjectRequest extends FormRequest
             'image' => 'required|image|mimes:jpg,png,jpeg,gif,webp|max:2048',
             'title' => 'required|string|max:255',
             'description' => 'required',
+            'is_featured' => 'sometimes|boolean',
             'meta_title' => 'nullable|string|max:255',
             'meta_keyword' => 'nullable|string',
             'meta_description' => 'nullable|string',

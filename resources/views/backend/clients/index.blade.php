@@ -14,7 +14,7 @@
                 </ol>
             </nav>
             <h2 class="h4">Client Logos</h2>
-            <p class="mb-0">Shown below the homepage banner, in this order. Add only logos RSF has permission to show.</p>
+            <p class="mb-0">Clients are shown on the homepage and the About page; partners and brands on the About page only. Add only logos RSF has permission to show.</p>
         </div>
     </div>
 
@@ -32,9 +32,16 @@
         <form action="{{ route('clients.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="row g-2 align-items-center">
-                <div class="col-md-3"><input type="text" name="name" class="form-control" placeholder="Client name" aria-label="Client name" value="" required></div>
+                <div class="col-md-2"><input type="text" name="name" class="form-control" placeholder="Client name" aria-label="Client name" value="" required></div>
+                <div class="col-md-2">
+                    <select name="type" class="form-select" aria-label="Type">
+                        @foreach (\App\Enums\ClientType::cases() as $type)
+                            <option value="{{ $type->value }}" @selected($loop->first)>{{ $type->label() }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 <div class="col-md-3"><input type="file" name="logo" class="form-control" accept="image/*" aria-label="Logo" required></div>
-                <div class="col-md-3"><input type="url" name="website" class="form-control" placeholder="Website (optional)" aria-label="Website" value=""></div>
+                <div class="col-md-2"><input type="url" name="website" class="form-control" placeholder="Website (optional)" aria-label="Website" value=""></div>
                 <div class="col-md-1"><input type="number" min="0" name="sort_order" class="form-control" placeholder="Order" aria-label="Order" value=""></div>
                 <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Add Client</button></div>
             </div>
@@ -48,9 +55,16 @@
                 @method('PUT')
                 <img src="{{ asset($client->logo) }}" alt="{{ $client->name }}" height="48" class="mb-3">
                 <div class="row g-2 align-items-center">
-                <div class="col-md-3"><input type="text" name="name" class="form-control" placeholder="Client name" aria-label="Client name" value="{{ $client->name }}" required></div>
+                <div class="col-md-2"><input type="text" name="name" class="form-control" placeholder="Client name" aria-label="Client name" value="{{ $client->name }}" required></div>
+                <div class="col-md-2">
+                    <select name="type" class="form-select" aria-label="Type">
+                        @foreach (\App\Enums\ClientType::cases() as $type)
+                            <option value="{{ $type->value }}" @selected($client->type === $type)>{{ $type->label() }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 <div class="col-md-3"><input type="file" name="logo" class="form-control" accept="image/*" aria-label="Logo"></div>
-                <div class="col-md-3"><input type="url" name="website" class="form-control" placeholder="Website (optional)" aria-label="Website" value="{{ $client->website }}"></div>
+                <div class="col-md-2"><input type="url" name="website" class="form-control" placeholder="Website (optional)" aria-label="Website" value="{{ $client->website }}"></div>
                 <div class="col-md-1"><input type="number" min="0" name="sort_order" class="form-control" placeholder="Order" aria-label="Order" value="{{ $client->sort_order }}"></div>
                 <div class="col-md-2"><button type="submit" class="btn btn-gray-800 w-100">Save</button></div>
                 </div>
@@ -63,6 +77,6 @@
             </form>
         </div>
     @empty
-        <p class="text-center text-muted">No client logos yet. The strip is hidden on the homepage.</p>
+        <p class="text-center text-muted">No logos yet. The strips are hidden on the site.</p>
     @endforelse
 @endsection

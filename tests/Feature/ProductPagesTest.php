@@ -3,7 +3,7 @@
 use App\Enums\ProductCategory;
 use App\Models\Product;
 use App\Models\Setting;
-use App\View\ProductSections;
+use App\View\ContentSections;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
@@ -54,7 +54,7 @@ it('shows the introduction and the short sentence on each card', function () {
 });
 
 it('splits a description into an introduction and topics', function (string $html, string $intro, array $topics) {
-    expect(ProductSections::from($html))->toBe(['intro' => $intro, 'topics' => $topics]);
+    expect(ContentSections::from($html))->toBe(['intro' => $intro, 'topics' => $topics]);
 })->with([
     'introduction and topics' => ['<p>א</p><h2>ב</h2><p>ג</p><h3>ד</h3><h2>ה</h2>', '<p>א</p>', ['<h2>ב</h2><p>ג</p><h3>ד</h3>', '<h2>ה</h2>']],
     'no introduction' => ['<h2>ב</h2><p>ג</p>', '', ['<h2>ב</h2><p>ג</p>']],

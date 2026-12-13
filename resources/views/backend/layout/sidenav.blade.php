@@ -100,6 +100,13 @@
                 </a>
             </li>
 
+            <li class="nav-item {{ request()->routeIs('team-members.*') ? 'active' : '' }}">
+                <a href="{{ route('team-members.index') }}" class="nav-link">
+                    <span class="sidebar-icon"><i class="bi bi-people me-2"></i></span>
+                    <span class="sidebar-text">Team</span>
+                </a>
+            </li>
+
             <li class="nav-item {{ request()->routeIs('blogs.*') ? 'active' : '' }}">
                 <a href="{{ route('blogs.index') }}" class="nav-link">
                     <span class="sidebar-icon">

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ClientType;
 use Database\Factories\ClientFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,10 +18,25 @@ class Client extends Model
 
     protected $fillable = [
         'name',
+        'type',
         'logo',
         'website',
         'sort_order',
     ];
+
+    protected $attributes = [
+        'type' => ClientType::CLIENT->value,
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'type' => ClientType::class,
+        ];
+    }
 
     protected static function boot()
     {

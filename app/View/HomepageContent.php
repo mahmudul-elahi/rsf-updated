@@ -25,7 +25,7 @@ class HomepageContent
         'solutions_label' => 'הפתרונות שלנו',
         'statistics' => [
             ['value' => '2008', 'label' => 'שנת הקמה'],
-            ['value' => '30+', 'label' => 'שנות ניסיון'],
+            ['value' => '30+', 'label' => 'שנות ניסיון של המייסדים'],
             ['value' => '20+', 'label' => 'שפות'],
             ['value' => 'אלפי', 'label' => 'שעות תוכן'],
             ['value' => 'מיליוני', 'label' => 'מבקרים'],
