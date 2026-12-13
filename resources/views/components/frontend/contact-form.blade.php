@@ -146,7 +146,7 @@ new class extends Component
                 ['phone', $phoneLabel, $phonePlaceholder, 'tel'],
             ] as [$field, $label, $placeholder, $type])
                 @continue(! in_array($field, $fields, true))
-                <div class="col-md-6" wire:key="contact-field-{{ $field }}">
+                <div class="{{ $field === 'phone' && ! in_array('company_name', $fields, true) ? 'col-md-12' : 'col-md-6' }}" wire:key="contact-field-{{ $field }}">
                     <div class="mb-3">
                         <label for="{{ $formId }}_{{ $field }}" class="form-label">{{ $label }}</label>
                         <input type="{{ $type }}" @if (in_array($type, ['email', 'tel'], true)) dir="ltr" @endif class="form-control @error($field) is-invalid @enderror"

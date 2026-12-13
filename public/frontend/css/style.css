@@ -3380,3 +3380,8 @@ input[dir="ltr"] {
         padding: 24px 20px;
     }
 }
+
+/* The logo has black lettering; turn it white while keeping the blue */
+[data-bs-theme="dark"] :is(.navbar-brand, .logo-footer) img {
+    filter: invert(1) hue-rotate(180deg);
+}

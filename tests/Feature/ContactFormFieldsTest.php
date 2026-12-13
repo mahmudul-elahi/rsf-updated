@@ -15,7 +15,17 @@ function showContactFields(array $fields): void
     Setting::create(['key' => HomepageContent::SETTING_KEY, 'value' => json_encode(['contact_fields' => $fields])]);
 }
 
-it('asks for all five fields until some are switched off', function () {
+it('leaves out the company name until it is switched on', function () {
+    Livewire::test('frontend.contact-form')
+        ->assertDontSee('wire:model="company_name"', false)
+        ->call('requestPrivacyConfirmation')
+        ->assertHasErrors(['full_name', 'email', 'phone', 'details'])
+        ->assertHasNoErrors('company_name');
+});
+
+it('asks for all five fields when all are switched on', function () {
+    showContactFields(HomepageContent::OPTIONAL_CONTACT_FIELDS);
+
     Livewire::test('frontend.contact-form')
         ->call('requestPrivacyConfirmation')
         ->assertHasErrors(['full_name', 'company_name', 'email', 'phone', 'details']);

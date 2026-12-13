@@ -49,7 +49,7 @@ class HomepageContent
         'contact_title' => 'ספרו לנו על האתר שלכם',
         'contact_intro' => 'השאירו פרטים ונחזור אליכם לשיחת ייעוץ ללא עלות, כדי להבין את הצרכים שלכם ולהמליץ על הפתרון המתאים.',
         'contact_submit' => 'שלחו ונחזור אליכם',
-        'contact_fields' => self::OPTIONAL_CONTACT_FIELDS,
+        'contact_fields' => ['phone', 'details'],
     ];
 
     /**
