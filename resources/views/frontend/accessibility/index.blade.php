@@ -32,8 +32,8 @@
     }
 
     .accessibility-section h2 {
-        color: #164778;
-        font-size: 52px;
+        color: var(--color-heading);
+        font-size: var(--fs-h1);
         font-weight: 700;
         line-height: 1.1;
         margin: 0;
@@ -85,8 +85,8 @@
     }
 
     .accessibility-card-title {
-        color: #164778;
-        font-size: 20px;
+        color: var(--color-heading);
+        font-size: var(--fs-card-title);
         font-weight: 700;
         line-height: 1.4;
         margin: 0;
@@ -97,8 +97,8 @@
     }
 
     .accessibility-card-excerpt {
-        color: #6c7d8e;
-        font-size: 15px;
+        color: var(--color-muted);
+        font-size: var(--fs-small);
         font-weight: 400;
         line-height: 1.6;
         margin: 0;
@@ -110,28 +110,7 @@
     }
 
     .accessibility-card-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: #1f60a2;
-        font-size: 15px;
-        font-weight: 600;
-        text-decoration: none;
         margin-top: auto;
-        transition: gap 0.2s;
-    }
-
-    [data-bs-theme="dark"] .accessibility-card-link {
-        color: #90caf9;
-    }
-
-    .accessibility-card-link:hover {
-        gap: 14px;
-        color: #1f60a2;
-    }
-
-    [data-bs-theme="dark"] .accessibility-card-link:hover {
-        color: #58a6ff;
     }
 </style>
 @endsection
@@ -166,12 +145,12 @@
                                 <h3 class="accessibility-card-title">{{ $item->heading }}</h3>
                                 @if ($item->description)
                                     <p class="accessibility-card-excerpt">
-                                        {!! Str::limit(strip_tags($item->description), 120) !!}
+                                        {{ \App\View\Excerpt::fromHtml($item->description, 120) }}
                                     </p>
                                 @endif
-                                <a href="{{ route('accessibility.show_detail', $item) }}" class="accessibility-card-link" wire:navigate>
+                                <a href="{{ route('accessibility.show_detail', $item) }}" class="button button-primary accessibility-card-link" wire:navigate>
                                     קרא עוד
-                                    <i class="bi bi-arrow-left-short fs-5"></i>
+                                    <i class="bi bi-arrow-left-short"></i>
                                 </a>
                             </div>
                         </div>

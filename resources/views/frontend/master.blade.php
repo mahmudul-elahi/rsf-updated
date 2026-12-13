@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" id="html-root">
+<html lang="he" dir="rtl" id="html-root">
 
 <head>
     <script>
@@ -74,6 +74,8 @@
     @endunless
 
     @include('frontend.layouts.footer')
+
+    <x-frontend.whatsapp-button :number="$settings['whatsapp_number'] ?? null" />
 
     @include('frontend.layouts.script')
     @yield('script')

@@ -59,8 +59,8 @@ new class extends Component
                             <span class="badge-meta"><i class="bi bi-clock"></i> {{ $blog->created_at->locale('he')->diffForHumans() }}</span>
                         </div>
                         <h3 class="blog-card-title">{{ Str::limit($blog->heading, 60) }}</h3>
-                        <p class="blog-card-excerpt">{{ Str::limit(strip_tags($blog->description), 120) }}</p>
-                        <a href="{{ route('blogs.show_detail', $blog) }}" class="blog-read-btn" wire:navigate>קרא את המאמר</a>
+                        <p class="blog-card-excerpt">{{ \App\View\Excerpt::fromHtml($blog->description, 120) }}</p>
+                        <a href="{{ route('blogs.show_detail', $blog) }}" class="button button-primary w-100" wire:navigate>קרא את המאמר</a>
                     </div>
                 </div>
             </div>

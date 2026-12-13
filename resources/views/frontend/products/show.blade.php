@@ -5,7 +5,7 @@
 @endsection
 
 @section('meta')
-    @php $desc = $product->meta_description ?: Str::limit(strip_tags($product->description), 160); @endphp
+    @php $desc = $product->meta_description ?: \App\View\Excerpt::fromHtml($product->description, 160); @endphp
     <meta name="description" content="{{ $desc }}">
     <meta property="og:type" content="product">
     <meta property="og:title" content="{{ $product->meta_title ?: $product->heading }}">
@@ -32,19 +32,12 @@
             </nav>
 
 
-            <div class="row g-5">
-                <div class="col-md-5">
-                    <div class="product-details-image">
-                        <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}"
-                            title="{{ $product->heading }}">
-                    </div>
+            <div class="media-content">
+                <div class="product-details-image">
+                    <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" title="{{ $product->heading }}">
                 </div>
 
-                <div class="col-md-7">
-                    <div class="product-details-content">
-                        {!! $product->description !!}
-                    </div>
-                </div>
+                <x-frontend.rich-content class="product-details-content" :html="$product->description" />
             </div>
         </div>
     </section>

@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md" id="navbar">
+<nav class="navbar navbar-expand-xl" id="navbar">
     <div class="container">
         <div class="d-flex align-items-center gap-3">
             <a class="navbar-brand" href="{{ route('home') }}" wire:navigate>
@@ -13,22 +13,31 @@
                 <i class="fa-solid fa-sun theme-icon-light d-none"></i>
             </button>
         </div>
-        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#collapsibleNavId" aria-controls="collapsibleNavId" aria-expanded="false"
             aria-label="תפריט ניווט">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="collapsibleNavId">
-            <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+            <ul class="navbar-nav w-100">
                 @forelse($menus as $menu)
                     @if ($menu->children->count() > 0)
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle {{ request()->url() == $menu->url ? 'active' : '' }}"
-                                href="#" id="dropdown{{ $menu->id }}" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">
-                                {{ $menu->name }}
-                                <i class="fa-solid fa-chevron-down"></i>
-                            </a>
+                            @if ($menu->url !== '#')
+                                <a class="nav-link {{ request()->url() == $menu->url ? 'active' : '' }}"
+                                    href="{{ $menu->url }}" wire:navigate>{{ $menu->name }}</a>
+                                <button type="button" class="nav-submenu-toggle" id="dropdown{{ $menu->id }}"
+                                    data-bs-toggle="dropdown" aria-expanded="false"
+                                    aria-label="פתיחת תפריט {{ $menu->name }}">
+                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                </button>
+                            @else
+                                <a class="nav-link dropdown-toggle" href="#" id="dropdown{{ $menu->id }}" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    {{ $menu->name }}
+                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                </a>
+                            @endif
                             <ul class="dropdown-menu" aria-labelledby="dropdown{{ $menu->id }}">
                                 @foreach ($menu->children as $child)
                                     <li>
@@ -70,8 +79,8 @@
                     @endforeach
                 @endforelse
 
-                <li class="nav-item">
-                    <a class="nav-link last-button" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
+                <li class="nav-item nav-item-contact">
+                    <a class="button button-primary" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
                 </li>
             </ul>
         </div>

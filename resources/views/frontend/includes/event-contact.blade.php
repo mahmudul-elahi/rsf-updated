@@ -8,7 +8,7 @@
             <div class="col-md-6">
                 <div class="event-heading">
                     <h2>פרוייקטים</h2>
-                    <a class="view-all-button" href="{{ route('projects.all') }}" wire:navigate>צפה בהכל</a>
+                    <a class="button button-primary" href="{{ route('projects.all') }}" wire:navigate>צפה בהכל</a>
                 </div>
 
                 @forelse ($eventItems as $project)
@@ -17,7 +17,7 @@
                             <h3>{{ Str::limit($project->title, 35, '') }}</h3>
                             <div class="event-link-button"><i class="bi bi-arrow-left-short"></i></div>
                         </div>
-                        <p>{{ Str::limit(strip_tags($project->description), 250, '') }}</p>
+                        <p>{{ \App\View\Excerpt::fromHtml($project->description, 250, '') }}</p>
                     </a>
                 @empty
                     <p>אין אירועים זמינים כרגע. אנא בדקו מאוחר יותר.</p>

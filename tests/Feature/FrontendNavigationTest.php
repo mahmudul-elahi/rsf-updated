@@ -1,0 +1,64 @@
+<?php
+
+use App\Models\Menu;
+
+test('items hidden from the top menu still appear in the footer', function () {
+    $information = Menu::create(['name' => 'מידע כללי', 'url' => '#', 'type' => 'custom', 'show_in_header' => true]);
+    Menu::create(['name' => 'שאלות', 'url' => '/pages/faq', 'type' => 'custom', 'parent_id' => $information->id, 'show_in_header' => true]);
+    Menu::create(['name' => 'פרטיות', 'url' => '/pages/privacy', 'type' => 'custom', 'parent_id' => $information->id, 'show_in_header' => false, 'show_in_footer' => true]);
+
+    $content = $this->get(route('contact.index'))->assertOk()->getContent();
+
+    expect(str($content)->between('<nav class="navbar', '</nav>')->toString())
+        ->toContain('/pages/faq')
+        ->not->toContain('/pages/privacy')
+        ->and(str($content)->after('<section class="details')->toString())
+        ->toContain('/pages/privacy');
+});
+
+test('a parent item with its own page stays a link next to its submenu button', function () {
+    $about = Menu::create(['name' => 'אודות', 'url' => '/pages/about', 'type' => 'custom']);
+    Menu::create(['name' => 'שאלות', 'url' => '/pages/faq', 'type' => 'custom', 'parent_id' => $about->id]);
+
+    $this->get(route('contact.index'))
+        ->assertOk()
+        ->assertSee('href="/pages/about"', escape: false)
+        ->assertSee('aria-label="פתיחת תפריט אודות"', escape: false);
+});
+
+test('admin can hide a menu item from the top menu', function () {
+    $menu = Menu::create(['name' => 'פרטיות', 'url' => '/pages/privacy', 'type' => 'custom']);
+
+    $this->actingAs(admin())
+        ->put(route('menus.update', $menu), [
+            'name' => 'פרטיות',
+            'url' => '/pages/privacy',
+            'type' => 'custom',
+            'is_active' => '1',
+            'show_in_header' => '0',
+            'show_in_footer' => '1',
+        ])
+        ->assertRedirect(route('menus.index'));
+
+    $this->assertDatabaseHas('menus', ['id' => $menu->id, 'show_in_header' => false, 'show_in_footer' => true]);
+});
+
+test('navigation migration renames items and moves legal pages to the footer', function () {
+    $information = Menu::create(['name' => 'מידע', 'url' => '#', 'type' => 'custom']);
+    $about = Menu::create(['name' => 'אודות', 'url' => '/pages/about', 'type' => 'custom', 'parent_id' => $information->id]);
+    $privacy = Menu::create(['name' => 'פרטיות', 'url' => '/pages/privacy', 'type' => 'custom', 'parent_id' => $information->id]);
+    $blog = Menu::create(['name' => 'בלוג', 'type' => 'blogs']);
+    $migration = require collect(glob(database_path('migrations/*_update_frontend_navigation_menus.php')))->sole();
+
+    $migration->up();
+
+    $this->assertDatabaseHas('menus', ['id' => $information->id, 'name' => 'אודות', 'url' => '/pages/about']);
+    $this->assertDatabaseHas('menus', ['id' => $about->id, 'show_in_header' => false]);
+    $this->assertDatabaseHas('menus', ['id' => $privacy->id, 'show_in_header' => false, 'show_in_footer' => true]);
+    $this->assertDatabaseHas('menus', ['id' => $blog->id, 'name' => 'מאמרים']);
+
+    $migration->down();
+
+    $this->assertDatabaseHas('menus', ['id' => $information->id, 'name' => 'מידע', 'url' => '#']);
+    $this->assertDatabaseHas('menus', ['id' => $blog->id, 'name' => 'בלוג']);
+});

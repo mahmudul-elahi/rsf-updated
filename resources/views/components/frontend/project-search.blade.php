@@ -56,12 +56,9 @@ new class extends Component
                 <div class="row g-5 align-items-center">
                     <div class="col-md-7 order-2 {{ $isEven ? 'order-md-2' : 'order-md-1' }}">
                         <h2>{{ Str::limit($project->title, 25) }}</h2>
-                        <p>{{ Str::limit(strip_tags($project->description), 150, '...') }}</p>
+                        <p>{{ \App\View\Excerpt::fromHtml($project->description, 150, '...') }}</p>
                         <div class="text-center text-md-start">
-                            <a href="{{ route('projects.show_detail', $project) }}" class="product-button" wire:navigate>
-                                <div class="product-details">פרטי הפרויקט</div>
-                                <div class="product-icon"><i class="bi bi-arrow-left-short"></i></div>
-                            </a>
+                            <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                         </div>
                     </div>
                     <div class="col-md-5 order-1 {{ $isEven ? 'order-md-1' : 'order-md-2' }}">

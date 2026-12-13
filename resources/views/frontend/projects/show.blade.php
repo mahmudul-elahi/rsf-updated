@@ -5,7 +5,7 @@
 @endsection
 
 @section('meta')
-    @php $desc = $project->meta_description ?: Str::limit(strip_tags($project->description), 160); @endphp
+    @php $desc = $project->meta_description ?: \App\View\Excerpt::fromHtml($project->description, 160); @endphp
     <meta name="description" content="{{ $desc }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $project->meta_title ?: $project->title }}">
@@ -38,28 +38,20 @@
             </nav>
 
 
-            <div class="row g-5 mt-3">
-                <div class="col-md-5">
-                    <div class="project-details-image">
-                        <img src="{{ asset($project->image) }}" alt="{{ $project->title }}" title="{{ $project->title }}">
-                    </div>
+            <div class="media-content">
+                <div class="project-details-image">
+                    <img src="{{ asset($project->image) }}" alt="{{ $project->title }}" title="{{ $project->title }}">
                 </div>
 
-                <div class="col-md-7">
-                    <div class="project-details-content">
-                        {!! $project->description !!}
-                    </div>
+                <x-frontend.rich-content class="project-details-content" :html="$project->description" />
 
-                    @if ($project->client_website)
-                        <a href="{{ $project->client_website }}" class="product-button mt-4" target="_blank"
-                            rel="noopener noreferrer">
-                            <span class="product-details">Visit Website</span>
-                            <span class="product-icon">
-                                <i class="bi bi-arrow-left-short"></i>
-                            </span>
-                        </a>
-                    @endif
-                </div>
+                @if ($project->client_website)
+                    <a href="{{ $project->client_website }}" class="button button-primary mt-4" target="_blank"
+                        rel="noopener noreferrer">
+                        מעבר לאתר
+                        <i class="bi bi-arrow-left-short" aria-hidden="true"></i>
+                    </a>
+                @endif
             </div>
         </div>
     </section>

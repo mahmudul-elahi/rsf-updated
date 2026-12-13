@@ -74,12 +74,12 @@ new class extends Component
             </div>
             <div class="field">
                 <label for="translate_email">אימייל</label>
-                <input type="email" id="translate_email" name="email" wire:model="email" required class="@error('email') is-invalid @enderror">
+                <input type="email" dir="ltr" id="translate_email" name="email" wire:model="email" required class="@error('email') is-invalid @enderror">
                 @error('email')<p class="field-error">{{ $message }}</p>@enderror
             </div>
             <div class="field">
                 <label for="translate_phone">טלפון</label>
-                <input type="tel" id="translate_phone" name="phone" wire:model="phone" required class="@error('phone') is-invalid @enderror">
+                <input type="tel" dir="ltr" id="translate_phone" name="phone" wire:model="phone" required class="@error('phone') is-invalid @enderror">
                 @error('phone')<p class="field-error">{{ $message }}</p>@enderror
             </div>
             <div class="field">

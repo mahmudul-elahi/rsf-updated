@@ -146,6 +146,15 @@
                             </div>
                         </div>
 
+                        <div class="mb-3">
+                            <input type="hidden" name="show_in_header" value="0">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="show_in_header" id="show_in_header"
+                                    value="1" {{ old('show_in_header', $menu->show_in_header) ? 'checked' : '' }}>
+                                <label class="form-check-label" for="show_in_header">Show in Top Menu</label>
+                            </div>
+                        </div>
+
                         <div class="mb-4">
                             <input type="hidden" name="show_in_footer" value="0">
                             <div class="form-check form-switch">

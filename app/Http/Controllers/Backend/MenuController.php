@@ -32,10 +32,12 @@ class MenuController extends Controller
             'type' => 'required|string|in:custom,home,products,projects,blogs,contact,accessibility,page,product,project,blog',
             'type_id' => 'nullable|required_if:type,page,product,project,blog|integer',
             'is_active' => 'nullable|boolean',
+            'show_in_header' => 'nullable|boolean',
             'show_in_footer' => 'nullable|boolean',
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
+        $data['show_in_header'] = $request->boolean('show_in_header');
         $data['show_in_footer'] = $request->boolean('show_in_footer');
         $maxOrder = Menu::where('parent_id', $request->parent_id)->max('order') ?? 0;
         $data['order'] = $maxOrder + 1;
@@ -65,10 +67,12 @@ class MenuController extends Controller
             'type' => 'required|string|in:custom,home,products,projects,blogs,contact,accessibility,page,product,project,blog',
             'type_id' => 'nullable|required_if:type,page,product,project,blog|integer',
             'is_active' => 'nullable|boolean',
+            'show_in_header' => 'nullable|boolean',
             'show_in_footer' => 'nullable|boolean',
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
+        $data['show_in_header'] = $request->boolean('show_in_header');
         $data['show_in_footer'] = $request->boolean('show_in_footer');
         $menu->update($data);
 

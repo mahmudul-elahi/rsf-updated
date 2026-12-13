@@ -29,8 +29,8 @@
 
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item active" aria-current="page">צור קשר</li>
                     <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-item active" aria-current="page">צור קשר</li>
                 </ol>
             </nav>
 
@@ -38,13 +38,13 @@
             <div class="row g-5">
                 <div class="col-md-6">
 
-                    <div class="contact-form-section left h-100 text-end">
+                    <div class="contact-form-section left h-100">
                         <h5 class="mb-5">
                             צרו איתנו קשר לקבלת ייעוץ חינם, או פנו אלינו כאן:
                         </h5>
 
                         <h6>לפניות:</h6>
-                        <h4>udi@rsf-israel.com</h4>
+                        <h4><x-frontend.email-link :address="$settings['contact_email'] ?? 'udi@rsf-israel.com'" /></h4>
                     </div>
 
                 </div>
@@ -87,7 +87,7 @@
 
                                     <div class="c-detail text-start">
                                         <h5>טלפון:</h5>
-                                        <h6>{{ $settings['contact_phone'] }}</h6>
+                                        <h6><x-frontend.phone-link :number="$settings['contact_phone']" /></h6>
                                     </div>
                                 </div>
                             </li>
@@ -102,7 +102,7 @@
 
                                     <div class="c-detail text-start">
                                         <h5>וואטסאפ:</h5>
-                                        <h6>{{ $settings['whatsapp_number'] }}</h6>
+                                        <h6><x-frontend.phone-link :number="$settings['whatsapp_number']" whatsapp /></h6>
                                     </div>
                                 </div>
                             </li>
@@ -117,7 +117,7 @@
 
                                     <div class="c-detail text-start">
                                         <h5>אימייל:</h5>
-                                        <h6>{{ $settings['contact_email'] }}</h6>
+                                        <h6><x-frontend.email-link :address="$settings['contact_email']" /></h6>
                                     </div>
                                 </div>
                             </li>

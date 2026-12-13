@@ -16,6 +16,7 @@ class Menu extends Model
         'type',
         'type_id',
         'is_active',
+        'show_in_header',
         'show_in_footer',
     ];
 
@@ -32,6 +33,11 @@ class Menu extends Model
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
+    }
+
+    public function scopeInHeader($query)
+    {
+        return $query->where('show_in_header', true);
     }
 
     public function getUrlAttribute($value): string

@@ -24,8 +24,8 @@
                         <h1>{{ $settings['site_name'] ?? 'RSF ISRAEL AV LTD' }}</h1>
                         <p>החברה מתמחה במתן פתרונות טכנולוגיים ושירותי תוכן להעשרת חווית הביקור במוזיאונים, באתרי תיירות ובמרכזי מבקרים ברחבי העולם.</p>
                         <div class="hero-actions">
-                            <a class="button button-primary hero-btn-primary" href="{{ route('products.all') }}" wire:navigate>צפייה במוצרים</a>
-                            <a class="hero-btn-secondary" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
+                            <a class="button button-primary button-on-image" href="{{ route('products.all') }}" wire:navigate>צפייה במוצרים</a>
+                            <a class="button button-light" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
                         </div>
                         <div class="hero-stats">
                             <div class="hero-stat">
@@ -44,7 +44,7 @@
                             </div>
                             <div class="hero-stat-divider"></div>
                             <div class="hero-stat">
-                                <span class="hero-stat-number">20+</span>
+                                <span class="hero-stat-number"><bdi dir="ltr">20+</bdi></span>
                                 <span class="hero-stat-label">שפות</span>
                             </div>
                         </div>
@@ -107,11 +107,11 @@
     </section>
 
 
-    <section class="products" dir="rtl">
+    <section class="products products-home" dir="rtl">
         <div class="container">
             <div class="product-heading">
                 <h2>מוצרים</h2>
-                <a class="view-all-button" href="{{ route('products.all') }}" wire:navigate>צפה בהכל</a>
+                <a class="button button-primary" href="{{ route('products.all') }}" wire:navigate>צפה בהכל</a>
             </div>
 
 
@@ -121,16 +121,11 @@
                         <div class="col-md-6 order-2 order-md-1">
                             <h2>{{ Str::limit($product->heading, 18, '') }}</h2>
                             <p>
-                                {{ Str::limit(strip_tags($product->description), 150) }}
+                                {{ \App\View\Excerpt::fromHtml($product->description, 150) }}
                             </p>
 
                             <div class="text-center text-md-start">
-                                <a href="{{ route('products.show_detail', $product) }}" class="product-button" wire:navigate>
-                                    <div class="product-details">פרטי מוצר</div>
-                                    <div class="product-icon">
-                                        <i class="bi bi-arrow-left-short"></i>
-                                    </div>
-                                </a>
+                                <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" wire:navigate>פרטי מוצר <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                             </div>
                         </div>
 

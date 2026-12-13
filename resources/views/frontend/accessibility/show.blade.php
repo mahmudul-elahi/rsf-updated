@@ -5,7 +5,7 @@
 @endsection
 
 @section('meta')
-    @php $desc = $accessibility->meta_description ?: Str::limit(strip_tags($accessibility->description), 160); @endphp
+    @php $desc = $accessibility->meta_description ?: \App\View\Excerpt::fromHtml($accessibility->description, 160); @endphp
     <meta name="description" content="{{ $desc }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $accessibility->meta_title ?: $accessibility->heading }}">
@@ -31,19 +31,12 @@
                 </ol>
             </nav>
 
-            <div class="row g-5">
-                <div class="col-md-5">
-                    <div class="product-details-image">
-                        <img src="{{ asset($accessibility->image) }}" alt="{{ $accessibility->heading }}"
-                            title="{{ $accessibility->heading }}">
-                    </div>
+            <div class="media-content">
+                <div class="product-details-image">
+                    <img src="{{ asset($accessibility->image) }}" alt="{{ $accessibility->heading }}" title="{{ $accessibility->heading }}">
                 </div>
 
-                <div class="col-md-7">
-                    <div class="product-details-content">
-                        {!! $accessibility->description !!}
-                    </div>
-                </div>
+                <x-frontend.rich-content class="product-details-content" :html="$accessibility->description" />
             </div>
         </div>
     </section>

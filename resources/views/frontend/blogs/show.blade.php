@@ -5,7 +5,7 @@
 @endsection
 
 @section('meta')
-    @php $desc = $blog->meta_description ?: Str::limit(strip_tags($blog->description), 160); @endphp
+    @php $desc = $blog->meta_description ?: \App\View\Excerpt::fromHtml($blog->description, 160); @endphp
     <meta name="description" content="{{ $desc }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ $blog->meta_title ?: $blog->heading }}">
@@ -21,7 +21,7 @@
 @endsection
 
 @section('content')
-    <section class="product-details-page" dir="rtl">
+    <section class="product-details-page article-page" dir="rtl">
         <div class="container">
             <h2>{{ $blog->heading }}</h2>
 
@@ -33,29 +33,20 @@
                 </ol>
             </nav>
 
-            <div class="row g-5">
-                <div class="col-md-5">
-                    <div class="product-details-image">
-                        <img src="{{ asset($blog->image) }}" alt="{{ $blog->heading }}"
-                            title="{{ $blog->heading }}">
-                    </div>
+            <div class="media-content">
+                <div class="product-details-image">
+                    <img src="{{ asset($blog->image) }}" alt="{{ $blog->heading }}" title="{{ $blog->heading }}">
                 </div>
 
-                <div class="col-md-7">
-                    <div class="blog-details-content">
-                        {!! $blog->description !!}
-                    </div>
+                <x-frontend.rich-content class="blog-details-content" :html="$blog->description" />
 
-                    @if ($blog->client_website)
-                        <a href="{{ $blog->client_website }}" class="product-button mt-4" target="_blank"
-                            rel="noopener noreferrer">
-                            <span class="product-details">Visit Website</span>
-                            <span class="product-icon">
-                                <i class="bi bi-arrow-left-short"></i>
-                            </span>
-                        </a>
-                    @endif
-                </div>
+                @if ($blog->client_website)
+                    <a href="{{ $blog->client_website }}" class="button button-primary mt-4" target="_blank"
+                        rel="noopener noreferrer">
+                        מעבר לאתר
+                        <i class="bi bi-arrow-left-short" aria-hidden="true"></i>
+                    </a>
+                @endif
             </div>
         </div>
     </section>

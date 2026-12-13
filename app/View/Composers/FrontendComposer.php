@@ -46,7 +46,12 @@ class FrontendComposer
                     return collect();
                 }
 
-                return Menu::with('children')->whereNull('parent_id')->active()->orderBy('order')->get();
+                return Menu::with(['children' => fn ($query) => $query->active()->inHeader()])
+                    ->whereNull('parent_id')
+                    ->active()
+                    ->inHeader()
+                    ->orderBy('order')
+                    ->get();
             });
         }
 

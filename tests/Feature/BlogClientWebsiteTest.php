@@ -63,7 +63,7 @@ test('client website button is shown on the frontend blog page', function () {
     $this->get(route('blogs.show_detail', $blog))
         ->assertSuccessful()
         ->assertSee('https://example.com')
-        ->assertSee('Visit Website');
+        ->assertSee('מעבר לאתר');
 });
 
 test('client website button is hidden when the blog has no website', function () {
@@ -71,5 +71,5 @@ test('client website button is hidden when the blog has no website', function ()
 
     $this->get(route('blogs.show_detail', $blog))
         ->assertSuccessful()
-        ->assertDontSee('Visit Website');
+        ->assertDontSee('מעבר לאתר');
 });

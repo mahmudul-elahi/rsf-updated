@@ -1,10 +1,10 @@
 @if ($paginator->hasPages())
-    <nav aria-label="Pagination">
+    <nav aria-label="ניווט בין עמודים">
         <ul class="pagination">
             @if ($paginator->onFirstPage())
                 <li class="page-item disabled" aria-disabled="true"><span class="page-link">&lsaquo;</span></li>
             @else
-                <li class="page-item"><button type="button" class="page-link" wire:click="previousPage" wire:loading.attr="disabled" rel="prev" aria-label="Previous">&lsaquo;</button></li>
+                <li class="page-item"><button type="button" class="page-link" wire:click="previousPage" wire:loading.attr="disabled" rel="prev" aria-label="הקודם">&lsaquo;</button></li>
             @endif
 
             @foreach ($elements as $element)
@@ -24,7 +24,7 @@
             @endforeach
 
             @if ($paginator->hasMorePages())
-                <li class="page-item"><button type="button" class="page-link" wire:click="nextPage" wire:loading.attr="disabled" rel="next" aria-label="Next">&rsaquo;</button></li>
+                <li class="page-item"><button type="button" class="page-link" wire:click="nextPage" wire:loading.attr="disabled" rel="next" aria-label="הבא">&rsaquo;</button></li>
             @else
                 <li class="page-item disabled" aria-disabled="true"><span class="page-link">&rsaquo;</span></li>
             @endif

@@ -140,12 +140,12 @@ new class extends Component
                 ['full_name', $fullNameLabel, $fullNamePlaceholder, 'text'],
                 ['company_name', $companyLabel, $companyPlaceholder, 'text'],
                 ['email', $emailLabel, $emailPlaceholder, 'email'],
-                ['phone', $phoneLabel, $phonePlaceholder, 'text'],
+                ['phone', $phoneLabel, $phonePlaceholder, 'tel'],
             ] as [$field, $label, $placeholder, $type])
                 <div class="col-md-6" wire:key="contact-field-{{ $field }}">
                     <div class="mb-3">
                         <label for="{{ $formId }}_{{ $field }}" class="form-label">{{ $label }}</label>
-                        <input type="{{ $type }}" class="form-control @error($field) is-invalid @enderror"
+                        <input type="{{ $type }}" @if (in_array($type, ['email', 'tel'], true)) dir="ltr" @endif class="form-control @error($field) is-invalid @enderror"
                             name="{{ $field }}" wire:model="{{ $field }}" id="{{ $formId }}_{{ $field }}" placeholder="{{ $placeholder }}" required>
                         <div class="invalid-feedback">@error($field){{ $message }}@else{{ $dir === 'rtl' ? 'נא למלא שדה זה' : 'Please complete this field.' }}@enderror</div>
                     </div>
@@ -179,11 +179,11 @@ new class extends Component
                 <div class="modal-content">
                     <div class="modal-header border-0 pb-1">
                         <h5 class="modal-title">{{ $dir === 'rtl' ? 'הגנה על הפרטיות שלך חשובה לנו' : 'Your privacy matters to us' }}</h5>
-                        <button class="button-close" type="button" wire:click="cancelPrivacyConfirmation" aria-label="Close">
-                            <img src="{{ asset('frontend/icon/close.svg') }}" alt="Close">
+                        <button class="button-close" type="button" wire:click="cancelPrivacyConfirmation" aria-label="{{ $dir === 'rtl' ? 'סגירה' : 'Close' }}">
+                            <img src="{{ asset('frontend/icon/close.svg') }}" alt="">
                         </button>
                     </div>
-                    <div class="modal-body {{ $dir === 'rtl' ? 'text-end' : 'text-start' }}">
+                    <div class="modal-body text-start">
                         @if ($dir === 'rtl')
                             <p>אנו ב-RSF Israel AV מכבדים את פרטיותך ופועלים בהתאם לחוק הגנת הפרטיות. הפרטים ישמשו למענה על פנייתך, ליצירת קשר ולמתן שירות.</p>
                             <p>בלחיצה על "אישור והמשך" אני מאשר/ת את מדיניות הפרטיות ואת עיבוד המידע שמסרתי. ניתן לבקש לעיין, לתקן או למחוק את המידע באמצעות פנייה לכתובת <a href="mailto:udi@rsf-israel.com">udi@rsf-israel.com</a>.</p>

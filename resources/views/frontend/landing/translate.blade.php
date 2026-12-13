@@ -53,10 +53,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/translate-landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/translate-landing.css').'?v='.filemtime(public_path('frontend/css/translate-landing.css')) }}">
     @livewireStyles
 </head>
 
@@ -96,7 +96,7 @@
                 </div>
                 <div class="caption-foot">
                     <span>עיכוב ממוצע <b>~1 שניה</b></span>
-                    <span><b>35+</b> שפות נתמכות</span>
+                    <span><b><bdi dir="ltr">35+</bdi></b> שפות נתמכות</span>
                     <span>ללא הגבלת מאזינים</span>
                 </div>
             </div>
@@ -142,7 +142,7 @@
                 <div class="aud-card">
                     <span class="num">01 / אירועים וכנסים</span>
                     <h3>כנס, ועידה או אירוע עם משתתפים בינלאומיים</h3>
-                    <p>קהל מגיע ממדינות שונות, והמרצה בוחר את השפה שנוח לו להרצות בה — מתוך 35+ השפות הנתמכות — וכל אחד מהקהל שומע בשפה שלו, דרך הנייד שלו, בלי אוזניות ובלי תיאום עם מתורגמנים.</p>
+                    <p>קהל מגיע ממדינות שונות, והמרצה בוחר את השפה שנוח לו להרצות בה — מתוך <bdi dir="ltr">35+</bdi> השפות הנתמכות — וכל אחד מהקהל שומע בשפה שלו, דרך הנייד שלו, בלי אוזניות ובלי תיאום עם מתורגמנים.</p>
                     <ul>
                         <li>כנסים ואירועי השקה</li>
                         <li>אירועי חברה עם אורחים מחו"ל</li>
@@ -201,7 +201,7 @@
                 </p>
                 <div class="facts">
                     <div class="fact">
-                        <div class="f-num">17+ שנה</div>
+                        <div class="f-num"><bdi dir="ltr">17+</bdi> שנה</div>
                         <div class="f-label">ניסיון בפתרונות אודיו ומולטימדיה בישראל</div>
                     </div>
                     <div class="fact">
@@ -221,7 +221,7 @@
         <div class="wrap">
             <div class="section-head">
                 <span class="tag">שפות נתמכות</span>
-                <h2>35+ שפות, כולן בו-זמנית</h2>
+                <h2><bdi dir="ltr">35+</bdi> שפות, כולן בו-זמנית</h2>
             </div>
             <div class="lang-tags">
                 <span class="lang-tag">עברית</span><span class="lang-tag">ערבית</span><span class="lang-tag">אנגלית</span>
@@ -229,7 +229,7 @@
                 <span class="lang-tag">גרמנית</span><span class="lang-tag">איטלקית</span><span class="lang-tag">פורטוגזית</span>
                 <span class="lang-tag">סינית</span><span class="lang-tag">יפנית</span><span class="lang-tag">קוריאנית</span>
                 <span class="lang-tag">הולנדית</span><span class="lang-tag">פולנית</span><span class="lang-tag">תאית</span>
-                <span class="lang-tag">אוקראינית</span><span class="lang-tag">+19 שפות נוספות</span>
+                <span class="lang-tag">אוקראינית</span><span class="lang-tag"><bdi dir="ltr">+19</bdi> שפות נוספות</span>
             </div>
         </div>
     </section>
@@ -302,6 +302,8 @@
             Powered by Nubart
         </div>
     </footer>
+
+    <x-frontend.whatsapp-button :number="$whatsappNumber" />
 
     @include('frontend.includes.success-toast')
     @livewireScripts

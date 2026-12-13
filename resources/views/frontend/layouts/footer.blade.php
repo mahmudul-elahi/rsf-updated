@@ -1,7 +1,7 @@
    <section class="details pt-4 pt-md-5" dir="rtl">
        <div class="container">
-           <div class="row g-5 align-items-end">
-               <div class="col-md-6">
+           <div class="row g-5 align-items-start">
+               <div class="col-lg-5">
                    <div class="logo-footer">
                        @isset($settings['site_logo'])
                            <img src="{{ asset($settings['site_logo']) }}" alt="לוגו" title="לוגו">
@@ -9,28 +9,7 @@
                         {!! strip_tags($settings['site_description'] ?? '', '<p><br><strong><em><span><b><i>') !!}
                    </div>
                </div>
-               <div class="col-md-3">
-                   <h4>מפת אתר</h4>
-                   <ul class="list-unstyled">
-                       @forelse ($footerMenus as $footerMenu)
-                           <li><a href="{{ $footerMenu->url }}"
-                                   @if ($footerMenu->url !== '#' && !str_starts_with($footerMenu->url, '#') && !preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($footerMenu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>{{ $footerMenu->name }}</a></li>
-                       @empty
-                           <li><a href="{{ route('home') }}" wire:navigate>דף הבית</a></li>
-                           <li><a href="{{ route('products.all') }}" wire:navigate>מוצרים</a></li>
-                           <li><a href="{{ route('projects.all') }}" wire:navigate>פרויקטים</a></li>
-                           <li><a href="{{ route('accessibility.index') }}" wire:navigate>נגישות</a></li>
-                           @foreach ($pages as $page)
-                               <li>
-                                   <a href="{{ route('pages.show_detail', $page) }}" wire:navigate>
-                                       {{ $page->title }}
-                                   </a>
-                               </li>
-                           @endforeach
-                       @endforelse
-                   </ul>
-               </div>
-               <div class="col-md-3">
+               <div class="col-md-7 col-lg-4 footer-contact">
                    <h4>פרטי התקשרות</h4>
 
                    <ul class="list-unstyled">
@@ -43,7 +22,7 @@
 
                                    <div class="c-detail">
                                        <h5>טלפון:</h5>
-                                       <h6>{{ $settings['contact_phone'] }}</h6>
+                                       <h6><x-frontend.phone-link :number="$settings['contact_phone']" /></h6>
                                    </div>
                                </div>
                            </li>
@@ -58,7 +37,7 @@
 
                                    <div class="c-detail">
                                        <h5>וואטסאפ:</h5>
-                                       <h6>{{ $settings['whatsapp_number'] }}</h6>
+                                       <h6><x-frontend.phone-link :number="$settings['whatsapp_number']" whatsapp /></h6>
                                    </div>
                                </div>
                            </li>
@@ -73,7 +52,7 @@
 
                                    <div class="c-detail">
                                        <h5>אימייל:</h5>
-                                       <h6>{{ $settings['contact_email'] }}</h6>
+                                       <h6><x-frontend.email-link :address="$settings['contact_email']" /></h6>
                                    </div>
                                </div>
                            </li>
@@ -115,6 +94,27 @@
                        </li>
                    </ul>
                </div>
+               <div class="col-md-5 col-lg-3">
+                   <h4>מפת אתר</h4>
+                   <ul class="list-unstyled">
+                       @forelse ($footerMenus as $footerMenu)
+                           <li><a href="{{ $footerMenu->url }}"
+                                   @if ($footerMenu->url !== '#' && !str_starts_with($footerMenu->url, '#') && !preg_match('#^/(admin|login|forgot-password|reset-password|verify-email|confirm-password|logout)(/|$)#', parse_url($footerMenu->url, PHP_URL_PATH) ?: '/')) wire:navigate @endif>{{ $footerMenu->name }}</a></li>
+                       @empty
+                           <li><a href="{{ route('home') }}" wire:navigate>דף הבית</a></li>
+                           <li><a href="{{ route('products.all') }}" wire:navigate>מוצרים</a></li>
+                           <li><a href="{{ route('projects.all') }}" wire:navigate>פרויקטים</a></li>
+                           <li><a href="{{ route('accessibility.index') }}" wire:navigate>נגישות</a></li>
+                           @foreach ($pages as $page)
+                               <li>
+                                   <a href="{{ route('pages.show_detail', $page) }}" wire:navigate>
+                                       {{ $page->title }}
+                                   </a>
+                               </li>
+                           @endforeach
+                       @endforelse
+                   </ul>
+               </div>
            </div>
        </div>
    </section>
@@ -132,7 +132,7 @@
 
                            <div class="cookies_header">
                                <div class="mb-3">
-                                   <img src="{{ asset('frontend/img/info-icon.png') }}" alt="Icon">
+                                   <img src="{{ asset('frontend/img/info-icon.png') }}" alt="">
                                </div>
                            </div>
 

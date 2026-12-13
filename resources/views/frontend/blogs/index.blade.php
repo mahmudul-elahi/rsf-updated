@@ -61,7 +61,7 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.78rem;
+            font-size: 14px;
             color: var(--heading-color);
             background: var(--BG);
             border: 1px solid var(--Stroke);
@@ -70,7 +70,7 @@
         }
 
         .blog-card-title {
-            font-size: 1.05rem;
+            font-size: var(--fs-card-title);
             font-weight: 700;
             color: var(--heading-color);
             margin-bottom: 8px;
@@ -78,31 +78,11 @@
         }
 
         .blog-card-excerpt {
-            font-size: 0.9rem;
+            font-size: var(--fs-small);
             color: var(--heading-color-2);
             margin-bottom: 20px;
             flex: 1;
             line-height: 1.6;
-        }
-
-        .blog-read-btn {
-            display: block;
-            width: 100%;
-            text-align: center;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            background: var(--button-primary);
-            color: #fff;
-            transition: box-shadow 0.2s, opacity 0.2s;
-        }
-
-        .blog-read-btn:hover {
-            box-shadow: 0px 25px 50px -12px #3c83f640;
-            opacity: 0.92;
-            color: #fff;
         }
     </style>
 @endsection

@@ -17,6 +17,10 @@
                             <span class="badge text-bg-secondary" style="font-size:.68rem">Inactive</span>
                         @endif
 
+                        @if ($menu->show_in_header)
+                            <span class="badge text-bg-info" style="font-size:.68rem">Top Menu</span>
+                        @endif
+
                         @if ($menu->show_in_footer)
                             <span class="badge text-bg-info" style="font-size:.68rem">Footer</span>
                         @endif

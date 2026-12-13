@@ -5,7 +5,7 @@
 @endsection
 
 @section('meta')
-    @php $desc = $page->meta_description ?: Str::limit(strip_tags($page->content), 160); @endphp
+    @php $desc = $page->meta_description ?: \App\View\Excerpt::fromHtml($page->content, 160); @endphp
     <meta name="description" content="{{ $desc }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $page->meta_title ?: $page->title }}">
@@ -30,11 +30,7 @@
                 </ol>
             </nav>
 
-            <div class="row g-5">
-                <div class="col-md-12">
-                    {!! $page->content !!}
-                </div>
-            </div>
+            <x-frontend.rich-content :html="$page->content" />
         </div>
     </section>
 @endsection

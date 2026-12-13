@@ -2,26 +2,26 @@
     <!-- The only way to do great work is to love what you do. - Steve Jobs -->
 </div>
 @if ($paginator->hasPages())
-    <nav class="d-flex justify-items-center justify-content-between">
+    <nav class="d-flex justify-items-center justify-content-between" aria-label="ניווט בין עמודים">
         <div class="d-flex justify-content-between flex-fill d-sm-none">
             <ul class="pagination">
                 @if ($paginator->onFirstPage())
                     <li class="page-item disabled" aria-disabled="true">
-                        <span class="page-link">@lang('pagination.previous')</span>
+                        <span class="page-link">הקודם</span>
                     </li>
                 @else
                     <li class="page-item">
-                        <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev" wire:navigate>@lang('pagination.previous')</a>
+                        <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev" wire:navigate>הקודם</a>
                     </li>
                 @endif
 
                 @if ($paginator->hasMorePages())
                     <li class="page-item">
-                        <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next" wire:navigate>@lang('pagination.next')</a>
+                        <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next" wire:navigate>הבא</a>
                     </li>
                 @else
                     <li class="page-item disabled" aria-disabled="true">
-                        <span class="page-link">@lang('pagination.next')</span>
+                        <span class="page-link">הבא</span>
                     </li>
                 @endif
             </ul>
@@ -29,24 +29,19 @@
 
         <div class="d-none flex-sm-fill d-sm-flex align-items-sm-center justify-content-sm-between">
             <div class="small text-muted">
-                {!! __('Showing') !!}
-                <span class="fw-semibold">{{ $paginator->firstItem() }}</span>
-                {!! __('to') !!}
-                <span class="fw-semibold">{{ $paginator->lastItem() }}</span>
-                {!! __('of') !!}
-                <span class="fw-semibold">{{ $paginator->total() }}</span>
-                {!! __('results') !!}
+                מציג <bdi dir="ltr">{{ $paginator->firstItem() }}–{{ $paginator->lastItem() }}</bdi>
+                מתוך {{ $paginator->total() }} תוצאות
             </div>
 
             <div>
                 <ul class="pagination">
                     @if ($paginator->onFirstPage())
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                        <li class="page-item disabled" aria-disabled="true" aria-label="הקודם">
                             <span class="page-link" aria-hidden="true">&lsaquo;</span>
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="@lang('pagination.previous')" wire:navigate>&lsaquo;</a>
+                            <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="הקודם" wire:navigate>&lsaquo;</a>
                         </li>
                     @endif
 
@@ -68,10 +63,10 @@
 
                     @if ($paginator->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="@lang('pagination.next')" wire:navigate>&rsaquo;</a>
+                            <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="הבא" wire:navigate>&rsaquo;</a>
                         </li>
                     @else
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                        <li class="page-item disabled" aria-disabled="true" aria-label="הבא">
                             <span class="page-link" aria-hidden="true">&rsaquo;</span>
                         </li>
                     @endif

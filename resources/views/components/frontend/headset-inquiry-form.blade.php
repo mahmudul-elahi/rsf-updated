@@ -121,13 +121,13 @@ new class extends Component
                 <div class="headset-question" data-group="quantity">
                     <h3 class="headset-question-title"><span class="headset-question-num">3</span>כמה אוזניות דרושות?</h3>
                     <div class="headset-quantity">
-                        <div class="headset-quantity-value"><span>{{ $quantity >= 5000 ? '5000+' : $quantity }}</span><small>אוזניות</small></div>
+                        <div class="headset-quantity-value"><span><bdi dir="ltr">{{ $quantity >= 5000 ? '5000+' : $quantity }}</bdi></span><small>אוזניות</small></div>
                         <input type="range" name="quantity" wire:model.live.debounce.200ms="quantity" min="10" max="5000" step="10" class="headset-slider">
-                        <div class="headset-slider-scale"><span>10</span><span>5000+</span></div>
+                        <div class="headset-slider-scale"><span>10</span><span><bdi dir="ltr">5000+</bdi></span></div>
                         <div class="headset-quick">
                             <button type="button" class="headset-quick-btn {{ $quantity === 100 ? 'is-active' : '' }}" wire:click="selectQuantity(100)">עד 100</button>
-                            <button type="button" class="headset-quick-btn {{ $quantity === 500 ? 'is-active' : '' }}" wire:click="selectQuantity(500)">100–500</button>
-                            <button type="button" class="headset-quick-btn {{ $quantity === 2000 ? 'is-active' : '' }}" wire:click="selectQuantity(2000)">500–2000</button>
+                            <button type="button" class="headset-quick-btn {{ $quantity === 500 ? 'is-active' : '' }}" wire:click="selectQuantity(500)"><bdi dir="ltr">100–500</bdi></button>
+                            <button type="button" class="headset-quick-btn {{ $quantity === 2000 ? 'is-active' : '' }}" wire:click="selectQuantity(2000)"><bdi dir="ltr">500–2000</bdi></button>
                             <button type="button" class="headset-quick-btn {{ $quantity === 5000 ? 'is-active' : '' }}" wire:click="selectQuantity(5000)">מעל 2000</button>
                         </div>
                     </div>
@@ -148,10 +148,10 @@ new class extends Component
                 <div class="headset-contact">
                     <h3 class="headset-question-title headset-contact-title">פרטי יצירת קשר</h3>
                     <div class="row g-3">
-                        @foreach ([['full_name', 'headset_full_name', 'שם', 'למשל: ישראל ישראלי', 'text'], ['company_name', 'headset_company_name', 'ארגון', 'שם הארגון / החברה', 'text'], ['phone', 'headset_phone', 'טלפון', '050-0000000', 'text'], ['email', 'headset_email', 'אימייל', 'name@example.com', 'email']] as [$field, $id, $label, $placeholder, $type])
+                        @foreach ([['full_name', 'headset_full_name', 'שם', 'למשל: ישראל ישראלי', 'text'], ['company_name', 'headset_company_name', 'ארגון', 'שם הארגון / החברה', 'text'], ['phone', 'headset_phone', 'טלפון', '050-0000000', 'tel'], ['email', 'headset_email', 'אימייל', 'name@example.com', 'email']] as [$field, $id, $label, $placeholder, $type])
                             <div class="col-md-6" wire:key="headset-contact-{{ $field }}">
                                 <label for="{{ $id }}" class="form-label">{{ $label }}</label>
-                                <input type="{{ $type }}" name="{{ $field }}" wire:model="{{ $field }}" id="{{ $id }}" class="form-control @error($field) is-invalid @enderror" placeholder="{{ $placeholder }}">
+                                <input type="{{ $type }}" @if (in_array($type, ['email', 'tel'], true)) dir="ltr" @endif name="{{ $field }}" wire:model="{{ $field }}" id="{{ $id }}" class="form-control @error($field) is-invalid @enderror" placeholder="{{ $placeholder }}">
                                 @error($field)<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
                         @endforeach
