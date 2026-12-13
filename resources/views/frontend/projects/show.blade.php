@@ -27,10 +27,10 @@
         <div class="container">
             <h1>{{ $project->title }}</h1>
 
-            <nav aria-label="breadcrumb" dir="rtl">
+            <nav aria-label="נתיב ניווט" dir="rtl">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item">
-                        <a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a>
+                        <a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a>
                     </li>
                     <li class="breadcrumb-item">
                         <a href="{{ route('projects.all') }}" wire:navigate>פרויקטים</a>

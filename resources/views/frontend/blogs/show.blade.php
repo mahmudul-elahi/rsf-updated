@@ -29,9 +29,9 @@
         <div class="container">
             <h1>{{ $blog->heading }}</h1>
 
-            <nav aria-label="breadcrumb">
+            <nav aria-label="נתיב ניווט">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
                     <li class="breadcrumb-item"><a href="{{ route('blogs.all') }}" wire:navigate>בלוג</a></li>
                     <li class="breadcrumb-item active" aria-current="page">{{ $blog->heading }}</li>
                 </ol>

@@ -164,10 +164,10 @@
             <div class="section-top">
                 <div>
                     <h1>{{ $content['title'] }}</h1>
-                    <nav aria-label="breadcrumb" class="mt-2">
+                    <nav aria-label="נתיב ניווט" class="mt-2">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item">
-                                <a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a>
+                                <a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a>
                             </li>
                             <li class="breadcrumb-item active" aria-current="page">נגישות</li>
                         </ol>

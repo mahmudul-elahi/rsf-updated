@@ -62,31 +62,31 @@
                            <div class="d-flex align-items-center gap-3 contact-secton-right">
                                @if (!empty($settings['whatsapp_number']))
                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings['whatsapp_number']) }}"
-                                       target="_blank" class="c-icon rounded">
+                                       target="_blank" class="c-icon rounded" aria-label="וואטסאפ">
                                        <i class="fab fa-whatsapp"></i>
                                    </a>
                                @endif
 
                                @if (!empty($settings['instagram_url']))
-                                   <a href="{{ $settings['instagram_url'] }}" target="_blank" class="c-icon rounded">
+                                   <a href="{{ $settings['instagram_url'] }}" target="_blank" class="c-icon rounded" aria-label="אינסטגרם">
                                        <i class="fab fa-instagram"></i>
                                    </a>
                                @endif
 
                                @if (!empty($settings['facebook_url']))
-                                   <a href="{{ $settings['facebook_url'] }}" target="_blank" class="c-icon rounded">
+                                   <a href="{{ $settings['facebook_url'] }}" target="_blank" class="c-icon rounded" aria-label="פייסבוק">
                                        <i class="fab fa-facebook-f"></i>
                                    </a>
                                @endif
 
                                @if (!empty($settings['twitter_url']))
-                                   <a href="{{ $settings['twitter_url'] }}" target="_blank" class="c-icon rounded">
+                                   <a href="{{ $settings['twitter_url'] }}" target="_blank" class="c-icon rounded" aria-label="X">
                                        <i class="fab fa-x-twitter"></i>
                                    </a>
                                @endif
 
                                @if (!empty($settings['linkedin_url']))
-                                   <a href="{{ $settings['linkedin_url'] }}" target="_blank" class="c-icon rounded">
+                                   <a href="{{ $settings['linkedin_url'] }}" target="_blank" class="c-icon rounded" aria-label="לינקדאין">
                                        <i class="fab fa-linkedin-in"></i>
                                    </a>
                                @endif
