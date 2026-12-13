@@ -94,7 +94,7 @@
         display: flex;
         flex-direction: column;
         height: 100%;
-        transition: box-shadow 0.25s, transform 0.25s;
+        transition: box-shadow 0.25s;
     }
 
     [data-bs-theme="dark"] .accessibility-card {
@@ -104,7 +104,6 @@
 
     .accessibility-card:hover {
         box-shadow: 0 8px 32px rgba(32, 95, 164, 0.14);
-        transform: translateY(-4px);
     }
 
     .accessibility-card-image {

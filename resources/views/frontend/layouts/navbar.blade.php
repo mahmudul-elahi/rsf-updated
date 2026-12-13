@@ -23,22 +23,18 @@
                 @forelse($menus as $menu)
                     @if ($menu->children->count() > 0)
                         <li class="nav-item dropdown">
-                            @if ($menu->url !== '#')
-                                <a class="nav-link {{ request()->url() == $menu->url ? 'active' : '' }}"
-                                    href="{{ $menu->url }}" wire:navigate>{{ $menu->name }}</a>
-                                <button type="button" class="nav-submenu-toggle" id="dropdown{{ $menu->id }}"
-                                    data-bs-toggle="dropdown" aria-expanded="false"
-                                    aria-label="פתיחת תפריט {{ $menu->name }}">
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </button>
-                            @else
-                                <a class="nav-link dropdown-toggle" href="#" id="dropdown{{ $menu->id }}" role="button"
-                                    data-bs-toggle="dropdown" aria-expanded="false">
-                                    {{ $menu->name }}
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </a>
-                            @endif
+                            <a class="nav-link dropdown-toggle {{ request()->url() == $menu->url ? 'active' : '' }}" href="#"
+                                id="dropdown{{ $menu->id }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                {{ $menu->name }}
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                            </a>
                             <ul class="dropdown-menu" aria-labelledby="dropdown{{ $menu->id }}">
+                                @if ($menu->url !== '#')
+                                    <li>
+                                        <a class="dropdown-item {{ request()->url() == $menu->url ? 'active' : '' }}"
+                                            href="{{ $menu->url }}" wire:navigate>{{ $menu->name }}</a>
+                                    </li>
+                                @endif
                                 @foreach ($menu->children as $child)
                                     <li>
                                         <a class="dropdown-item {{ request()->url() == $child->url ? 'active' : '' }}"
@@ -80,7 +76,7 @@
                 @endforelse
 
                 <li class="nav-item nav-item-contact">
-                    <a class="button button-primary" href="{{ route('contact.index') }}" wire:navigate>צור קשר</a>
+                    <a class="button button-primary" href="{{ route('contact.index') }}" wire:navigate><i class="bi bi-headset" aria-hidden="true"></i> צור קשר</a>
                 </li>
             </ul>
         </div>

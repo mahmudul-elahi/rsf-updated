@@ -16,14 +16,13 @@ test('items hidden from the top menu still appear in the footer', function () {
         ->toContain('/pages/privacy');
 });
 
-test('a parent item with its own page stays a link next to its submenu button', function () {
+test('a parent item opens its submenu, which starts with its own page', function () {
     $about = Menu::create(['name' => 'אודות', 'url' => '/pages/about', 'type' => 'custom']);
     Menu::create(['name' => 'שאלות', 'url' => '/pages/faq', 'type' => 'custom', 'parent_id' => $about->id]);
 
     $this->get(route('contact.index'))
         ->assertOk()
-        ->assertSee('href="/pages/about"', escape: false)
-        ->assertSee('aria-label="פתיחת תפריט אודות"', escape: false);
+        ->assertSeeInOrder(['data-bs-toggle="dropdown"', 'אודות', 'class="dropdown-menu"', 'href="/pages/about"', 'href="/pages/faq"'], escape: false);
 });
 
 test('admin can hide a menu item from the top menu', function () {
