@@ -1,18 +1,25 @@
 @extends('frontend.master')
 
+@php
+    $description = 'מאמרים, טיפים ועדכונים בתחום פתרונות שמע, תרגום ומולטימדיה לאירועים ומוזיאונים.';
+@endphp
+
 @section('title', 'בלוג')
 
+@section('keywords', 'מאמרים על הדרכה קולית, אודיו גייד, תרגום סימולטני')
+
 @section('meta')
-    <meta name="description" content="מאמרים, טיפים ועדכונים בתחום פתרונות שמע, תרגום ומולטימדיה לאירועים ומוזיאונים.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="בלוג | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta property="og:description" content="מאמרים, טיפים ועדכונים בתחום פתרונות שמע, תרגום ומולטימדיה לאירועים ומוזיאונים.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($settings['site_logo'] ?? '') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="בלוג | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta name="twitter:description" content="מאמרים, טיפים ועדכונים בתחום פתרונות שמע, תרגום ומולטימדיה לאירועים ומוזיאונים.">
-    <meta name="twitter:image" content="{{ asset($settings['site_logo'] ?? '') }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => 'בלוג | '.($settings['site_name'] ?? 'RSF'),
+        'seoDescription' => $description,
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::webPage('בלוג', $description, 'CollectionPage'),
+        \App\View\StructuredData::breadcrumbs([['בלוג', url()->current()]]),
+    ]])
 @endsection
 
 @section('style')

@@ -4,24 +4,28 @@
     {{ $project->meta_title ?: $project->title }}
 @endsection
 
+@section('keywords', $project->tags->pluck('name')->implode(', ') ?: ($settings['seo_keywords'] ?? ''))
+
 @section('meta')
-    @php $desc = $project->meta_description ?: \App\View\Excerpt::fromHtml($project->description, 160); @endphp
-    <meta name="description" content="{{ $desc }}">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $project->meta_title ?: $project->title }}">
-    <meta property="og:description" content="{{ $desc }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($project->image) }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $project->meta_title ?: $project->title }}">
-    <meta name="twitter:description" content="{{ $desc }}">
-    <meta name="twitter:image" content="{{ asset($project->image) }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => $project->meta_title ?: $project->title,
+        'seoDescription' => $project->meta_description ?: \App\View\Excerpt::fromHtml($project->description, 160),
+        'seoImage' => $project->image,
+        'seoType' => 'website',
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::project($project),
+        \App\View\StructuredData::breadcrumbs([['פרויקטים', route('projects.all')], [$project->title, url()->current()]]),
+    ]])
 @endsection
 
 @section('content')
     <section class="product-details-page" dir="rtl">
         <div class="container">
-            <h2>{{ $project->title }}</h2>
+            <h1>{{ $project->title }}</h1>
 
             <nav aria-label="breadcrumb" dir="rtl">
                 <ol class="breadcrumb">

@@ -4,24 +4,28 @@
     {{ $accessibility->meta_title ?: $accessibility->heading }}
 @endsection
 
+@section('keywords', $accessibility->tags->pluck('name')->implode(', ') ?: ($settings['seo_keywords'] ?? ''))
+
 @section('meta')
-    @php $desc = $accessibility->meta_description ?: \App\View\Excerpt::fromHtml($accessibility->description, 160); @endphp
-    <meta name="description" content="{{ $desc }}">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $accessibility->meta_title ?: $accessibility->heading }}">
-    <meta property="og:description" content="{{ $desc }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($accessibility->image ?? $settings['site_logo'] ?? '') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $accessibility->meta_title ?: $accessibility->heading }}">
-    <meta name="twitter:description" content="{{ $desc }}">
-    <meta name="twitter:image" content="{{ asset($accessibility->image ?? $settings['site_logo'] ?? '') }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => $accessibility->meta_title ?: $accessibility->heading,
+        'seoDescription' => $accessibility->meta_description ?: \App\View\Excerpt::fromHtml($accessibility->description, 160),
+        'seoImage' => $accessibility->image,
+        'seoType' => 'website',
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::webPage($accessibility->heading, $accessibility->meta_description ?: \App\View\Excerpt::fromHtml($accessibility->description, 160), extra: ['primaryImageOfPage' => asset($accessibility->image)]),
+        \App\View\StructuredData::breadcrumbs([['נגישות', route('accessibility.index')], [$accessibility->heading, url()->current()]]),
+    ]])
 @endsection
 
 @section('content')
     <section class="product-details-page" dir="rtl">
         <div class="container">
-            <h2>{{ $accessibility->heading }}</h2>
+            <h1>{{ $accessibility->heading }}</h1>
 
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">

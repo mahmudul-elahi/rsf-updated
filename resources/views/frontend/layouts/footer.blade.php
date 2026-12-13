@@ -10,7 +10,7 @@
                    </div>
                </div>
                <div class="col-md-7 col-lg-4 footer-contact">
-                   <h4>פרטי התקשרות</h4>
+                   <h2>פרטי התקשרות</h2>
 
                    <ul class="list-unstyled">
                        @if (!empty($settings['contact_phone']))
@@ -21,8 +21,8 @@
                                    </div>
 
                                    <div class="c-detail">
-                                       <h5>טלפון:</h5>
-                                       <h6><x-frontend.phone-link :number="$settings['contact_phone']" /></h6>
+                                       <p class="contact-label">טלפון:</p>
+                                       <p class="contact-value"><x-frontend.phone-link :number="$settings['contact_phone']" /></p>
                                    </div>
                                </div>
                            </li>
@@ -36,8 +36,8 @@
                                    </div>
 
                                    <div class="c-detail">
-                                       <h5>וואטסאפ:</h5>
-                                       <h6><x-frontend.phone-link :number="$settings['whatsapp_number']" whatsapp /></h6>
+                                       <p class="contact-label">וואטסאפ:</p>
+                                       <p class="contact-value"><x-frontend.phone-link :number="$settings['whatsapp_number']" whatsapp /></p>
                                    </div>
                                </div>
                            </li>
@@ -51,8 +51,8 @@
                                    </div>
 
                                    <div class="c-detail">
-                                       <h5>אימייל:</h5>
-                                       <h6><x-frontend.email-link :address="$settings['contact_email']" /></h6>
+                                       <p class="contact-label">אימייל:</p>
+                                       <p class="contact-value"><x-frontend.email-link :address="$settings['contact_email']" /></p>
                                    </div>
                                </div>
                            </li>
@@ -95,7 +95,7 @@
                    </ul>
                </div>
                <div class="col-md-5 col-lg-3">
-                   <h4>מפת אתר</h4>
+                   <h2>מפת אתר</h2>
                    <ul class="list-unstyled">
                        @forelse ($footerMenus as $footerMenu)
                            <li><a href="{{ $footerMenu->url }}"
@@ -138,7 +138,7 @@
 
                            <div class="d-flex align-items-start">
                                <div class="flex-grow-1">
-                                   <h6>אתר זה עושה שימוש בעוגיות לצורך תפעולו בלבד.</h6>
+                                   <p class="cookie-title">אתר זה עושה שימוש בעוגיות לצורך תפעולו בלבד.</p>
                                    <p>
                                        המשך הגלישה באתר מהווה הסכמה למדיניות הפרטיות.
                                    </p>

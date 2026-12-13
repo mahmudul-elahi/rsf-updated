@@ -1,0 +1,301 @@
+<?php
+
+namespace App\View;
+
+use App\Enums\PageSchemaType;
+use App\Models\Blog;
+use App\Models\Page;
+use App\Models\Product;
+use App\Models\Project;
+use DOMDocument;
+use DOMElement;
+
+/**
+ * Builds the schema.org nodes printed as JSON-LD on the public pages.
+ */
+class StructuredData
+{
+    private const COMPANY_NAME = 'RSF Israel AV';
+
+    private const COMPANY_LEGAL_NAME = 'אר.אס.אף ישראל (אי. וי.) בע"מ';
+
+    private const FOUNDING_YEAR = '2008';
+
+    /**
+     * @param  array<string, string|null>  $settings
+     * @return array<string, mixed>
+     */
+    public static function organization(array $settings): array
+    {
+        $phone = $settings['contact_phone'] ?? null;
+        $email = $settings['contact_email'] ?? null;
+
+        return self::filled([
+            '@type' => 'Organization',
+            '@id' => self::organizationId(),
+            'name' => self::COMPANY_NAME,
+            'legalName' => self::COMPANY_LEGAL_NAME,
+            'url' => url('/'),
+            'logo' => filled($settings['site_logo'] ?? null) ? asset($settings['site_logo']) : null,
+            'description' => Excerpt::fromHtml($settings['site_description'] ?? '', 300),
+            'foundingDate' => self::FOUNDING_YEAR,
+            'email' => $email,
+            'telephone' => filled($phone) ? self::internationalPhone($phone) : null,
+            'contactPoint' => filled($phone) || filled($email) ? self::filled([
+                '@type' => 'ContactPoint',
+                'contactType' => 'customer service',
+                'telephone' => filled($phone) ? self::internationalPhone($phone) : null,
+                'email' => $email,
+            ]) : null,
+            'sameAs' => self::companyProfiles($settings),
+        ]);
+    }
+
+    /**
+     * @param  array<string, string|null>  $settings
+     * @return array<string, mixed>
+     */
+    public static function website(array $settings): array
+    {
+        return self::filled([
+            '@type' => 'WebSite',
+            '@id' => self::websiteId(),
+            'url' => url('/'),
+            'name' => self::COMPANY_NAME,
+            'alternateName' => $settings['site_name'] ?? null,
+            'inLanguage' => 'he',
+            'publisher' => ['@id' => self::organizationId()],
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $extra
+     * @return array<string, mixed>
+     */
+    public static function webPage(string $name, ?string $description = null, string $type = 'WebPage', array $extra = []): array
+    {
+        return self::filled([
+            '@type' => $type,
+            '@id' => url()->current().'#webpage',
+            'url' => url()->current(),
+            'name' => trim($name),
+            'description' => $description,
+            'inLanguage' => 'he',
+            'isPartOf' => ['@id' => self::websiteId()],
+            ...$extra,
+        ]);
+    }
+
+    /**
+     * Choose the node that matches the type selected for an editable page.
+     *
+     * @return array<string, mixed>
+     */
+    public static function page(Page $page): array
+    {
+        $name = $page->title;
+        $description = $page->meta_description ?: Excerpt::fromHtml($page->content, 160);
+        $questions = $page->schema_type === PageSchemaType::FAQ ? self::questions($page->content) : [];
+
+        return match (true) {
+            $questions !== [] => self::webPage($name, $description, 'FAQPage', ['mainEntity' => $questions]),
+            $page->schema_type === PageSchemaType::ABOUT => self::webPage($name, $description, 'AboutPage', [
+                'mainEntity' => ['@id' => self::organizationId()],
+            ]),
+            $page->schema_type === PageSchemaType::SERVICE => self::webPage($name, $description, extra: [
+                'mainEntity' => self::service($name, $description, $page->image),
+            ]),
+            default => self::webPage($name, $description),
+        };
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function service(string $name, ?string $description = null, ?string $image = null): array
+    {
+        return self::filled([
+            '@type' => 'Service',
+            '@id' => url()->current().'#service',
+            'name' => $name,
+            'description' => $description,
+            'url' => url()->current(),
+            'image' => filled($image) ? asset($image) : null,
+            'provider' => ['@id' => self::organizationId()],
+        ]);
+    }
+
+    /**
+     * Prices and reviews are left out because the site does not publish them.
+     *
+     * @return array<string, mixed>
+     */
+    public static function product(Product $product): array
+    {
+        return self::filled([
+            '@type' => 'Product',
+            '@id' => url()->current().'#product',
+            'name' => $product->heading,
+            'description' => $product->meta_description ?: Excerpt::fromHtml($product->description, 160),
+            'image' => asset($product->image),
+            'url' => url()->current(),
+        ]);
+    }
+
+    /**
+     * The company is the author until articles show a named author on the page.
+     *
+     * @return array<string, mixed>
+     */
+    public static function blogPosting(Blog $blog): array
+    {
+        return self::filled([
+            '@type' => 'BlogPosting',
+            '@id' => url()->current().'#article',
+            'headline' => $blog->heading,
+            'description' => $blog->meta_description ?: Excerpt::fromHtml($blog->description, 160),
+            'image' => asset($blog->image),
+            'datePublished' => $blog->created_at->toIso8601String(),
+            'dateModified' => $blog->updated_at->toIso8601String(),
+            'keywords' => $blog->tags->pluck('name')->implode(', '),
+            'inLanguage' => 'he',
+            'mainEntityOfPage' => url()->current(),
+            'author' => ['@id' => self::organizationId()],
+            'publisher' => ['@id' => self::organizationId()],
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function project(Project $project): array
+    {
+        return self::filled([
+            '@type' => 'CreativeWork',
+            '@id' => url()->current().'#project',
+            'name' => $project->title,
+            'description' => $project->meta_description ?: Excerpt::fromHtml($project->description, 160),
+            'image' => asset($project->image),
+            'url' => url()->current(),
+            'inLanguage' => 'he',
+            'contributor' => ['@id' => self::organizationId()],
+        ]);
+    }
+
+    /**
+     * @param  array<int, array{0: string, 1: string}>  $items  Name and URL of each level below the homepage
+     * @return array<string, mixed>
+     */
+    public static function breadcrumbs(array $items): array
+    {
+        return [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => collect([['דף הבית', url('/')], ...$items])
+                ->map(fn (array $item, int $index): array => [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'name' => $item[0],
+                    'item' => $item[1],
+                ])
+                ->all(),
+        ];
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $nodes
+     */
+    public static function toJson(array $nodes): string
+    {
+        return json_encode(
+            ['@context' => 'https://schema.org', '@graph' => $nodes],
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR,
+        );
+    }
+
+    /**
+     * Read questions from headings that end with a question mark; the answer is the
+     * content up to the next heading.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private static function questions(?string $html): array
+    {
+        if (blank($html)) {
+            return [];
+        }
+
+        $document = new DOMDocument;
+        $previousErrorMode = libxml_use_internal_errors(true);
+        $document->loadHTML('<?xml encoding="UTF-8"><body>'.$html.'</body>');
+        libxml_clear_errors();
+        libxml_use_internal_errors($previousErrorMode);
+
+        $answers = [];
+        $question = null;
+
+        foreach ($document->getElementsByTagName('body')->item(0)?->childNodes ?? [] as $node) {
+            if ($node instanceof DOMElement && preg_match('/^h[1-6]$/', $node->tagName)) {
+                $heading = Excerpt::fromHtml(e($node->textContent), PHP_INT_MAX);
+                $question = str_ends_with($heading, '?') ? $heading : null;
+
+                continue;
+            }
+
+            if ($question !== null) {
+                $answers[$question] = ($answers[$question] ?? '').' '.$document->saveHTML($node);
+            }
+        }
+
+        return collect($answers)
+            ->map(fn (string $answer): string => Excerpt::fromHtml($answer, PHP_INT_MAX))
+            ->filter()
+            ->map(fn (string $answer, string $question): array => [
+                '@type' => 'Question',
+                'name' => $question,
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Personal LinkedIn profiles describe a person, not the company.
+     *
+     * @param  array<string, string|null>  $settings
+     * @return array<int, string>
+     */
+    private static function companyProfiles(array $settings): array
+    {
+        return collect(['facebook_url', 'instagram_url', 'linkedin_url', 'twitter_url'])
+            ->map(fn (string $key): ?string => $settings[$key] ?? null)
+            ->filter(fn (?string $url): bool => filled($url) && ! str_contains($url, 'linkedin.com/in/'))
+            ->values()
+            ->all();
+    }
+
+    private static function internationalPhone(string $phone): string
+    {
+        $digits = preg_replace('/\D+/', '', $phone);
+
+        return '+'.(str_starts_with($digits, '0') ? '972'.substr($digits, 1) : $digits);
+    }
+
+    private static function organizationId(): string
+    {
+        return url('/').'#organization';
+    }
+
+    private static function websiteId(): string
+    {
+        return url('/').'#website';
+    }
+
+    /**
+     * @param  array<string, mixed>  $node
+     * @return array<string, mixed>
+     */
+    private static function filled(array $node): array
+    {
+        return array_filter($node, fn (mixed $value): bool => filled($value));
+    }
+}

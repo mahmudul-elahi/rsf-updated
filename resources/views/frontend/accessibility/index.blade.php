@@ -1,18 +1,25 @@
 @extends('frontend.master')
 
+@php
+    $description = 'מידע על הנגשת השירותים שלנו – אנחנו מחויבים לנגישות מלאה לכלל המשתמשים.';
+@endphp
+
 @section('title', 'נגישות')
 
+@section('keywords', 'נגישות במוזיאונים, הנגשת תכנים, פתרונות נגישות')
+
 @section('meta')
-    <meta name="description" content="מידע על הנגשת השירותים שלנו – אנחנו מחויבים לנגישות מלאה לכלל המשתמשים.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="נגישות | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta property="og:description" content="מידע על הנגשת השירותים שלנו – אנחנו מחויבים לנגישות מלאה לכלל המשתמשים.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($settings['site_logo'] ?? '') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="נגישות | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta name="twitter:description" content="מידע על הנגשת השירותים שלנו – אנחנו מחויבים לנגישות מלאה לכלל המשתמשים.">
-    <meta name="twitter:image" content="{{ asset($settings['site_logo'] ?? '') }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => 'נגישות | '.($settings['site_name'] ?? 'RSF'),
+        'seoDescription' => $description,
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::webPage('נגישות', $description, 'CollectionPage'),
+        \App\View\StructuredData::breadcrumbs([['נגישות', url()->current()]]),
+    ]])
 @endsection
 
 @section('style')
@@ -31,7 +38,7 @@
         margin-bottom: 40px;
     }
 
-    .accessibility-section h2 {
+    .accessibility-section h1 {
         color: var(--color-heading);
         font-size: var(--fs-h1);
         font-weight: 700;
@@ -39,7 +46,7 @@
         margin: 0;
     }
 
-    [data-bs-theme="dark"] .accessibility-section h2 {
+    [data-bs-theme="dark"] .accessibility-section h1 {
         color: #90caf9;
     }
 
@@ -120,7 +127,7 @@
         <div class="container">
             <div class="section-top">
                 <div>
-                    <h2>נגישות</h2>
+                    <h1>נגישות</h1>
                     <nav aria-label="breadcrumb" class="mt-2">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item">
@@ -132,6 +139,7 @@
                 </div>
             </div>
 
+            <h2 class="visually-hidden">פתרונות ופרויקטים בתחום הנגישות</h2>
             <div class="row g-4">
                 @forelse ($accessibilities as $item)
                     <div class="col-md-6 col-lg-4">

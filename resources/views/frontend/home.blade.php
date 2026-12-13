@@ -1,17 +1,11 @@
 @extends('frontend.master')
 
-@section('meta')
-    @php $desc = strip_tags($settings['site_description'] ?? ''); @endphp
-    <meta name="description" content="{{ $desc }}">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $settings['site_name'] ?? 'RSF' }}">
-    <meta property="og:description" content="{{ $desc }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($settings['site_logo'] ?? '') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $settings['site_name'] ?? 'RSF' }}">
-    <meta name="twitter:description" content="{{ $desc }}">
-    <meta name="twitter:image" content="{{ asset($settings['site_logo'] ?? '') }}">
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::webPage(($settings['seo_title'] ?? null) ?: ($settings['site_name'] ?? 'RSF'), $settings['seo_description'] ?? null, extra: [
+            'about' => ['@id' => url('/').'#organization'],
+        ]),
+    ]])
 @endsection
 
 @section('content')
@@ -62,7 +56,7 @@
                     <div class="item item-1">
                         <a href="{{ route('accessibility.index') }}" class="full-href" wire:navigate>
                             <div class="d-flex align-items-center justify-content-between w-100">
-                                <h4>נגישות לאנשים עם <br>מוגבלות</h4>
+                                <span class="tile-title">נגישות לאנשים עם <br>מוגבלות</span>
 
                                 <div class="button-rounded button-rounded-primary">
                                     <i class="bi bi-arrow-left-short"></i>
@@ -77,7 +71,7 @@
                         <div class="item item-2">
                             <a href="{{ route('products.all') }}" class="full-href" wire:navigate>
                                 <div class="d-flex align-items-end justify-content-between w-100">
-                                    <h4>מוצרים</h4>
+                                    <span class="tile-title">מוצרים</span>
 
                                     <div class="button-rounded button-rounded-sm button-rounded-primary">
                                         <i class="bi bi-arrow-left-short"></i>
@@ -90,7 +84,7 @@
                         <div class="item item-3">
                             <a href="{{ isset($rentalPage) && $rentalPage ? route('pages.show_detail', $rentalPage) : '#' }}" class="full-href" @if (isset($rentalPage) && $rentalPage) wire:navigate @endif>
                                 <div class="d-flex align-items-end justify-content-between w-100">
-                                    <h4>השכרת מערכות</h4>
+                                    <span class="tile-title">השכרת מערכות</span>
 
                                     <div class="button-rounded button-rounded-sm button-rounded-primary">
                                         <i class="bi bi-arrow-left-short"></i>
@@ -119,7 +113,7 @@
                 <div class="products-item">
                     <div class="row g-5 align-items-center">
                         <div class="col-md-6 order-2 order-md-1">
-                            <h2>{{ Str::limit($product->heading, 18, '') }}</h2>
+                            <h3>{{ Str::limit($product->heading, 18, '') }}</h3>
                             <p>
                                 {{ \App\View\Excerpt::fromHtml($product->description, 150) }}
                             </p>

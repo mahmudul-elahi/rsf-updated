@@ -1,21 +1,26 @@
 @extends('frontend.master')
 
+@php
+    $description = 'אוזניות אישיות לכל צורך, כמות ותקציב – מפתרון חסכוני לחלוקה רחבה ועד אוזניות איכותיות לשימוש קבוע. מלאו שאלון קצר וקבלו התאמה והצעת מחיר.';
+@endphp
+
 @section('title', 'אוזניות אישיות – התאמת פתרון')
 
+@section('keywords', 'אוזניות אישיות, אוזניות לכנסים, אוזניות חד פעמיות, אוזניות למוזיאונים')
+
 @section('meta')
-    <meta name="description"
-        content="אוזניות אישיות לכל צורך, כמות ותקציב – מפתרון חסכוני לחלוקה רחבה ועד אוזניות איכותיות לשימוש קבוע. מלאו שאלון קצר וקבלו התאמה והצעת מחיר.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="אוזניות אישיות | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta property="og:description"
-        content="אוזניות אישיות לכל צורך, כמות ותקציב. מלאו שאלון קצר וקבלו התאמה והצעת מחיר.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($settings['site_logo'] ?? '') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="אוזניות אישיות | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta name="twitter:description"
-        content="אוזניות אישיות לכל צורך, כמות ותקציב. מלאו שאלון קצר וקבלו התאמה והצעת מחיר.">
-    <meta name="twitter:image" content="{{ asset($settings['site_logo'] ?? '') }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => 'אוזניות אישיות | '.($settings['site_name'] ?? 'RSF'),
+        'seoDescription' => $description,
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::webPage('אוזניות אישיות', $description, extra: [
+            'mainEntity' => \App\View\StructuredData::service('התאמת אוזניות אישיות', $description, 'frontend/img/image1.webp'),
+        ]),
+    ]])
 @endsection
 
 @section('hideEventContact', 'true')

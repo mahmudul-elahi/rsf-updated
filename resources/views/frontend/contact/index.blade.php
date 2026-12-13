@@ -1,21 +1,25 @@
 @extends('frontend.master')
 
+@php
+    $description = 'צרו איתנו קשר לקבלת מידע על פתרונות שמע, תרגום ומולטימדיה לאירועים, מוזיאונים ואתרי תיירות.';
+@endphp
+
 @section('title', 'צור קשר')
 
+@section('keywords', 'צור קשר RSF Israel, ייעוץ להדרכה קולית, מערכות הדרכה למוזיאונים')
+
 @section('meta')
-    <meta name="description"
-        content="צרו איתנו קשר לקבלת מידע על פתרונות שמע, תרגום ומולטימדיה לאירועים, מוזיאונים ואתרי תיירות.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="צור קשר | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta property="og:description"
-        content="צרו איתנו קשר לקבלת מידע על פתרונות שמע, תרגום ומולטימדיה לאירועים, מוזיאונים ואתרי תיירות.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($settings['site_logo'] ?? '') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="צור קשר | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta name="twitter:description"
-        content="צרו איתנו קשר לקבלת מידע על פתרונות שמע, תרגום ומולטימדיה לאירועים, מוזיאונים ואתרי תיירות.">
-    <meta name="twitter:image" content="{{ asset($settings['site_logo'] ?? '') }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => 'צור קשר | '.($settings['site_name'] ?? 'RSF'),
+        'seoDescription' => $description,
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::webPage('צור קשר', $description, 'ContactPage'),
+        \App\View\StructuredData::breadcrumbs([['צור קשר', url()->current()]]),
+    ]])
 @endsection
 
 @section('hideEventContact', 'true')
@@ -25,7 +29,7 @@
 
     <section class="system-rantal" dir="rtl">
         <div class="container">
-            <h2 class="text-start">צור קשר</h2>
+            <h1 class="text-start">צור קשר</h1>
 
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
@@ -39,12 +43,12 @@
                 <div class="col-md-6">
 
                     <div class="contact-form-section left h-100">
-                        <h5 class="mb-5">
+                        <h2 class="mb-5">
                             צרו איתנו קשר לקבלת ייעוץ חינם, או פנו אלינו כאן:
-                        </h5>
+                        </h2>
 
-                        <h6>לפניות:</h6>
-                        <h4><x-frontend.email-link :address="$settings['contact_email'] ?? 'udi@rsf-israel.com'" /></h4>
+                        <p class="contact-label">לפניות:</p>
+                        <p class="contact-value"><x-frontend.email-link :address="$settings['contact_email'] ?? 'udi@rsf-israel.com'" /></p>
                     </div>
 
                 </div>
@@ -86,8 +90,8 @@
                                     </div>
 
                                     <div class="c-detail text-start">
-                                        <h5>טלפון:</h5>
-                                        <h6><x-frontend.phone-link :number="$settings['contact_phone']" /></h6>
+                                        <p class="contact-label">טלפון:</p>
+                                        <p class="contact-value"><x-frontend.phone-link :number="$settings['contact_phone']" /></p>
                                     </div>
                                 </div>
                             </li>
@@ -101,8 +105,8 @@
                                     </div>
 
                                     <div class="c-detail text-start">
-                                        <h5>וואטסאפ:</h5>
-                                        <h6><x-frontend.phone-link :number="$settings['whatsapp_number']" whatsapp /></h6>
+                                        <p class="contact-label">וואטסאפ:</p>
+                                        <p class="contact-value"><x-frontend.phone-link :number="$settings['whatsapp_number']" whatsapp /></p>
                                     </div>
                                 </div>
                             </li>
@@ -116,8 +120,8 @@
                                     </div>
 
                                     <div class="c-detail text-start">
-                                        <h5>אימייל:</h5>
-                                        <h6><x-frontend.email-link :address="$settings['contact_email']" /></h6>
+                                        <p class="contact-label">אימייל:</p>
+                                        <p class="contact-value"><x-frontend.email-link :address="$settings['contact_email']" /></p>
                                     </div>
                                 </div>
                             </li>
@@ -127,7 +131,7 @@
             </div>
             <div class="col-md-6">
                 <div class="section-contact-bottom-right h-100 text-start">
-                    <h5>הישארו מחוברים אלינו!</h5>
+                    <h2>הישארו מחוברים אלינו!</h2>
 
                     <div class="d-flex align-items-center gap-3 contact-secton-right">
 

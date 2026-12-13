@@ -40,7 +40,7 @@ new class extends Component
 <div>
     <div class="product-heading">
         <div>
-            <h2>המוצרים שלנו</h2>
+            <h1>המוצרים שלנו</h1>
             <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">מוצרים</li></ol></nav>
         </div>
         <div class="product-search">
@@ -50,13 +50,14 @@ new class extends Component
     </div>
 
     <div wire:loading.class="opacity-50" wire:target="search">
+        <h2 class="visually-hidden">רשימת המוצרים</h2>
         <div class="products-results">
             @forelse ($this->products as $product)
                 @php($isEven = $loop->even)
                 <div class="products-item" wire:key="product-{{ $product->id }}">
                     <div class="row g-5 align-items-center">
                         <div class="col-md-6 order-2 {{ $isEven ? 'order-md-2' : 'order-md-1' }}">
-                            <h2>{{ Str::limit($product->heading, 18, '') }}</h2>
+                            <h3>{{ Str::limit($product->heading, 18, '') }}</h3>
                             <p>{{ \App\View\Excerpt::fromHtml($product->description, 150) }}</p>
                             <div class="text-center text-md-start">
                                 <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" wire:navigate>פרטי מוצר <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>

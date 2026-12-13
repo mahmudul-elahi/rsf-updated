@@ -40,7 +40,7 @@ new class extends Component
 <div>
     <div class="product-heading">
         <div>
-            <h2>הבלוג שלנו</h2>
+            <h1>הבלוג שלנו</h1>
             <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">בלוג</li></ol></nav>
         </div>
         <div class="product-search">
@@ -49,6 +49,7 @@ new class extends Component
         </div>
     </div>
 
+    <h2 class="visually-hidden">רשימת המאמרים</h2>
     <div class="row g-4" wire:loading.class="opacity-50" wire:target="search">
         @forelse ($this->blogs as $blog)
             <div class="col-md-6 col-lg-4" wire:key="blog-{{ $blog->id }}">

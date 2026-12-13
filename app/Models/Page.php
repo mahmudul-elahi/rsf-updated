@@ -2,20 +2,51 @@
 
 namespace App\Models;
 
+use App\Enums\PageSchemaType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Spatie\Tags\HasTags;
 
 class Page extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTags;
 
     protected $fillable = [
         'title',
         'content',
+        'image',
         'meta_title',
         'meta_description',
+        'schema_type',
         'slug',
     ];
+
+    protected $attributes = [
+        'schema_type' => PageSchemaType::WEB_PAGE->value,
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'schema_type' => PageSchemaType::class,
+        ];
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function ($page) {
+            if ($page->image) {
+                Storage::disk('public')->delete(Str::after($page->image, 'storage/'));
+            }
+        });
+    }
 
     public function getRouteKeyName(): string
     {

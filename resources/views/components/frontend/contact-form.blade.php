@@ -127,7 +127,7 @@ new class extends Component
 ?>
 
 <div class="contact-form-section" dir="{{ $dir }}">
-    <h3>{{ $title }}</h3>
+    <h2>{{ $title }}</h2>
 
     @if ($success)
         <div class="alert alert-info mb-4" role="status">{{ $success }}</div>
@@ -178,7 +178,7 @@ new class extends Component
             <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
                 <div class="modal-content">
                     <div class="modal-header border-0 pb-1">
-                        <h5 class="modal-title">{{ $dir === 'rtl' ? 'הגנה על הפרטיות שלך חשובה לנו' : 'Your privacy matters to us' }}</h5>
+                        <h2 class="modal-title">{{ $dir === 'rtl' ? 'הגנה על הפרטיות שלך חשובה לנו' : 'Your privacy matters to us' }}</h2>
                         <button class="button-close" type="button" wire:click="cancelPrivacyConfirmation" aria-label="{{ $dir === 'rtl' ? 'סגירה' : 'Close' }}">
                             <img src="{{ asset('frontend/icon/close.svg') }}" alt="">
                         </button>

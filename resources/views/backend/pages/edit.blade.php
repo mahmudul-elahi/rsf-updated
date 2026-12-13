@@ -25,7 +25,7 @@
     </div>
 
     <div class="card card-body border-0 shadow">
-        <form action="{{ route('pages.update', $page) }}" method="POST">
+        <form action="{{ route('pages.update', $page) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -57,10 +57,43 @@
             </div>
 
             <div class="mb-3">
+                <label for="meta_keyword" class="form-label">Focus Keyword</label>
+                <input type="text" name="meta_keyword" id="meta_keyword"
+                    class="form-control @error('meta_keyword') is-invalid @enderror"
+                    value="{{ old('meta_keyword', $page->tags->pluck('name')->implode(', ')) }}">
+                <small class="form-text text-muted">The search phrase this page should be found for. Separate several with commas.</small>
+                @error('meta_keyword')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
                 <label for="meta_description" class="form-label">Meta Description</label>
                 <textarea name="meta_description" id="meta_description" rows="4"
                     class="form-control @error('meta_description') is-invalid @enderror">{{ old('meta_description', $page->meta_description) }}</textarea>
                 @error('meta_description')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Social Image</label>
+                <input type="file" name="image" id="image" class="dropify @error('image') is-invalid @enderror" data-default-file="{{ $page->image ? asset($page->image) : '' }}">
+                <small class="form-text text-muted">Shown when the page is shared. Recommended size: 1200 × 630. The default image from Settings is used when empty.</small>
+                @error('image')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="schema_type" class="form-label">Page Type (structured data)</label>
+                <select name="schema_type" id="schema_type" class="form-select @error('schema_type') is-invalid @enderror">
+                    @foreach (\App\Enums\PageSchemaType::cases() as $type)
+                        <option value="{{ $type->value }}" @selected(old('schema_type', $page->schema_type->value) === $type->value)>{{ $type->label() }}</option>
+                    @endforeach
+                </select>
+                <small class="form-text text-muted">For questions and answers, write each question as a heading that ends with a question mark.</small>
+                @error('schema_type')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>

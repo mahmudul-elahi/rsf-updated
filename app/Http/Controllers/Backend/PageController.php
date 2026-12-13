@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePageRequest;
 use App\Http\Requests\UpdatePageRequest;
 use App\Models\Page;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PageController extends Controller
@@ -27,7 +28,13 @@ class PageController extends Controller
         $data = $request->validated();
         $data['slug'] = $this->generateUniqueSlug($request->title);
 
-        Page::create($data);
+        if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $path = $request->file('image')->store('pages', 'public');
+            $data['image'] = 'storage/'.$path;
+        }
+
+        $page = Page::create($data);
+        $page->syncTags($this->keywords($request->meta_keyword));
 
         return redirect()
             ->route('pages.index')
@@ -54,7 +61,17 @@ class PageController extends Controller
             $data['slug'] = $this->generateUniqueSlug($request->title, $page->id);
         }
 
+        if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            if ($page->image) {
+                Storage::disk('public')->delete(Str::after($page->image, 'storage/'));
+            }
+
+            $path = $request->file('image')->store('pages', 'public');
+            $data['image'] = 'storage/'.$path;
+        }
+
         $page->update($data);
+        $page->syncTags($this->keywords($request->meta_keyword));
 
         return redirect()
             ->route('pages.index')
@@ -66,6 +83,18 @@ class PageController extends Controller
         $page->delete();
 
         return back()->with('success', 'Page deleted successfully!');
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function keywords(?string $keywords): array
+    {
+        return collect(explode(',', (string) $keywords))
+            ->map(fn (string $keyword): string => trim($keyword))
+            ->filter()
+            ->values()
+            ->all();
     }
 
     private function generateUniqueSlug(string $title, ?int $ignoreId = null): string

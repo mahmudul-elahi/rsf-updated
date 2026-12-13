@@ -4,24 +4,28 @@
     {{ $product->meta_title ?: $product->heading }}
 @endsection
 
+@section('keywords', $product->tags->pluck('name')->implode(', ') ?: ($settings['seo_keywords'] ?? ''))
+
 @section('meta')
-    @php $desc = $product->meta_description ?: \App\View\Excerpt::fromHtml($product->description, 160); @endphp
-    <meta name="description" content="{{ $desc }}">
-    <meta property="og:type" content="product">
-    <meta property="og:title" content="{{ $product->meta_title ?: $product->heading }}">
-    <meta property="og:description" content="{{ $desc }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($product->image) }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $product->meta_title ?: $product->heading }}">
-    <meta name="twitter:description" content="{{ $desc }}">
-    <meta name="twitter:image" content="{{ asset($product->image) }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => $product->meta_title ?: $product->heading,
+        'seoDescription' => $product->meta_description ?: \App\View\Excerpt::fromHtml($product->description, 160),
+        'seoImage' => $product->image,
+        'seoType' => 'product',
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::product($product),
+        \App\View\StructuredData::breadcrumbs([['מוצרים', route('products.all')], [$product->heading, url()->current()]]),
+    ]])
 @endsection
 
 @section('content')
     <section class="product-details-page" dir="rtl">
         <div class="container">
-            <h2>{{ $product->heading }}</h2>
+            <h1>{{ $product->heading }}</h1>
 
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">

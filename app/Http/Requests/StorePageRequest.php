@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\PageSchemaType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StorePageRequest extends FormRequest
 {
@@ -16,8 +18,11 @@ class StorePageRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'content' => 'required|string',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'schema_type' => ['sometimes', 'required', Rule::enum(PageSchemaType::class)],
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
+            'meta_keyword' => 'nullable|string',
         ];
     }
 }

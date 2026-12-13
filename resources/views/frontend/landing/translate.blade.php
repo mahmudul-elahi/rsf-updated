@@ -1,4 +1,5 @@
 @php
+    $description = 'פתרון תרגום סימולטני AI בעברית, מותאם לישראל - לכנסים, אירועי חברה והדרכות פנימיות. ללא מתורגמנים, ללא אפליקציות.';
     $siteName = $settings['site_name'] ?? 'RSF Israel';
     $logoPath = filled($settings['site_logo'] ?? null) ? $settings['site_logo'] : 'frontend/img/logo.png';
     $faviconPath = $settings['site_favicon'] ?? null;
@@ -26,23 +27,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>תרגום סימולטני בזמן אמת לאירועים ולחברות | {{ $siteName }}</title>
-    <meta name="description"
-        content="פתרון תרגום סימולטני AI בעברית, מותאם לישראל - לכנסים, אירועי חברה והדרכות פנימיות. ללא מתורגמנים, ללא אפליקציות.">
     <link rel="canonical" href="{{ url()->current() }}">
     @if (!empty($faviconPath))
         <link rel="icon" type="image/x-icon" href="{{ asset($faviconPath) }}">
     @endif
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="תרגום סימולטני בזמן אמת | {{ $siteName }}">
-    <meta property="og:description"
-        content="תרגום סימולטני מבוסס AI לכנסים, אירועי חברה והדרכות פנימיות - ביותר מ-35 שפות, בזמן אמת.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($logoPath) }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="תרגום סימולטני בזמן אמת | {{ $siteName }}">
-    <meta name="twitter:description"
-        content="תרגום סימולטני מבוסס AI לכנסים, אירועי חברה והדרכות פנימיות - ביותר מ-35 שפות, בזמן אמת.">
-    <meta name="twitter:image" content="{{ asset($logoPath) }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => 'תרגום סימולטני בזמן אמת | '.$siteName,
+        'seoDescription' => $description,
+    ])
     <meta property="og:locale" content="he_IL">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta name="keywords"
@@ -172,17 +164,17 @@
             <div class="steps">
                 <div class="step">
                     <span class="step-n">01</span>
-                    <h4>סורקים קוד QR</h4>
+                    <h3>סורקים קוד QR</h3>
                     <p>כל משתתף סורק קוד אחד משלט, באנר או מהחומרים שקיבל — בלי להוריד אפליקציה.</p>
                 </div>
                 <div class="step">
                     <span class="step-n">02</span>
-                    <h4>בוחרים שפה</h4>
+                    <h3>בוחרים שפה</h3>
                     <p>כל אחד בוחר את השפה שלו, וזה נשאר אישי וגמיש לכל אורך האירוע — אפשר להחליף בכל שלב.</p>
                 </div>
                 <div class="step">
                     <span class="step-n">03</span>
-                    <h4>הדובר מדבר, כולם מבינים</h4>
+                    <h3>הדובר מדבר, כולם מבינים</h3>
                     <p>תרגום חי בטקסט ובשמע, בעיכוב של כשנייה אחת בלבד, בלי תלות במתורגמן אנושי.</p>
                 </div>
             </div>
@@ -307,6 +299,13 @@
 
     @include('frontend.includes.success-toast')
     @livewireScripts
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::organization($settings ?? []),
+        \App\View\StructuredData::website($settings ?? []),
+        \App\View\StructuredData::webPage('תרגום סימולטני בזמן אמת', $description, extra: [
+            'mainEntity' => \App\View\StructuredData::service('תרגום סימולטני בזמן אמת לאירועים ולחברות', $description),
+        ]),
+    ]])
 </body>
 
 </html>

@@ -4,26 +4,30 @@
     {{ $blog->meta_title ?: $blog->heading }}
 @endsection
 
+@section('keywords', $blog->tags->pluck('name')->implode(', ') ?: ($settings['seo_keywords'] ?? ''))
+
 @section('meta')
-    @php $desc = $blog->meta_description ?: \App\View\Excerpt::fromHtml($blog->description, 160); @endphp
-    <meta name="description" content="{{ $desc }}">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ $blog->meta_title ?: $blog->heading }}">
-    <meta property="og:description" content="{{ $desc }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($blog->image) }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $blog->meta_title ?: $blog->heading }}">
-    <meta name="twitter:description" content="{{ $desc }}">
-    <meta name="twitter:image" content="{{ asset($blog->image) }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => $blog->meta_title ?: $blog->heading,
+        'seoDescription' => $blog->meta_description ?: \App\View\Excerpt::fromHtml($blog->description, 160),
+        'seoImage' => $blog->image,
+        'seoType' => 'article',
+    ])
     <meta property="article:published_time" content="{{ $blog->created_at->toIso8601String() }}">
     <meta property="article:modified_time" content="{{ $blog->updated_at->toIso8601String() }}">
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::blogPosting($blog),
+        \App\View\StructuredData::breadcrumbs([['בלוג', route('blogs.all')], [$blog->heading, url()->current()]]),
+    ]])
 @endsection
 
 @section('content')
     <section class="product-details-page article-page" dir="rtl">
         <div class="container">
-            <h2>{{ $blog->heading }}</h2>
+            <h1>{{ $blog->heading }}</h1>
 
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">

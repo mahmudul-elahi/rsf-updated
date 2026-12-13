@@ -1,18 +1,25 @@
 @extends('frontend.master')
 
+@php
+    $description = 'פרויקטים שביצענו עבור מוזיאונים, אתרי תיירות וכנסים – פתרונות שמע, תרגום ומולטימדיה בפועל.';
+@endphp
+
 @section('title', 'פרויקטים')
 
+@section('keywords', 'פרויקטים של הדרכה קולית, מדריך קולי למוזיאונים, סיור קולי')
+
 @section('meta')
-    <meta name="description" content="פרויקטים שביצענו עבור מוזיאונים, אתרי תיירות וכנסים – פתרונות שמע, תרגום ומולטימדיה בפועל.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="פרויקטים | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta property="og:description" content="פרויקטים שביצענו עבור מוזיאונים, אתרי תיירות וכנסים – פתרונות שמע, תרגום ומולטימדיה בפועל.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset($settings['site_logo'] ?? '') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="פרויקטים | {{ $settings['site_name'] ?? 'RSF' }}">
-    <meta name="twitter:description" content="פרויקטים שביצענו עבור מוזיאונים, אתרי תיירות וכנסים – פתרונות שמע, תרגום ומולטימדיה בפועל.">
-    <meta name="twitter:image" content="{{ asset($settings['site_logo'] ?? '') }}">
+    @include('frontend.includes.seo', [
+        'seoTitle' => 'פרויקטים | '.($settings['site_name'] ?? 'RSF'),
+        'seoDescription' => $description,
+    ])
+@endsection
+
+@section('structured-data')
+    @include('frontend.includes.json-ld', ['nodes' => [
+        \App\View\StructuredData::webPage('פרויקטים', $description, 'CollectionPage'),
+        \App\View\StructuredData::breadcrumbs([['פרויקטים', url()->current()]]),
+    ]])
 @endsection
 
 @section('content')
