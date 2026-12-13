@@ -1,5 +1,10 @@
 @extends('frontend.master')
 
+@php
+    $sections = \App\View\ProductSections::from($product->description);
+    $gallery = $product->gallery ?? [];
+@endphp
+
 @section('title')
     {{ $product->meta_title ?: $product->heading }}
 @endsection
@@ -35,14 +40,37 @@
                 </ol>
             </nav>
 
-
             <div class="media-content">
                 <div class="product-details-image">
                     <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" title="{{ $product->heading }}">
                 </div>
 
-                <x-frontend.rich-content class="product-details-content" :html="$product->description" />
+                <x-frontend.rich-content class="product-details-content" :html="$sections['intro']" />
             </div>
+
+            @if ($sections['topics'] !== [] || $gallery !== [])
+                <div class="product-topics">
+                    @foreach ($sections['topics'] as $topic)
+                        <div class="product-topic">
+                            <x-frontend.rich-content :html="$topic" />
+                        </div>
+
+                        @isset($gallery[$loop->index])
+                            <div class="product-topic-image">
+                                <img src="{{ asset($gallery[$loop->index]) }}" alt="{{ $product->heading }}" loading="lazy">
+                            </div>
+                        @endisset
+                    @endforeach
+
+                    @foreach (array_slice($gallery, count($sections['topics'])) as $image)
+                        <div class="product-topic-image">
+                            <img src="{{ asset($image) }}" alt="{{ $product->heading }}" loading="lazy">
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
+
+    <x-frontend.faq :title="'שאלות נפוצות על '.$product->heading" :items="$product->faq ?? []" />
 @endsection

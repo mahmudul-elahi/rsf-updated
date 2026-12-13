@@ -44,6 +44,11 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label" for="products_intro">Products Page Introduction</label>
+                        <textarea name="products_intro" id="products_intro" rows="3" dir="rtl" class="form-control" placeholder="The default text is used when empty">{{ $settings['products_intro'] ?? '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
                         <label class="form-label">Site Logo</label>
                         <input type="file" name="site_logo" class="dropify"
                             data-default-file="{{ isset($settings['site_logo']) ? asset($settings['site_logo']) : '' }}">

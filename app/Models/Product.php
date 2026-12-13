@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ProductCategory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -15,11 +16,27 @@ class Product extends Model
     protected $fillable = [
         'image',
         'heading',
+        'category',
+        'summary',
         'description',
+        'gallery',
+        'faq',
         'meta_title',
         'meta_description',
         'slug',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'category' => ProductCategory::class,
+            'gallery' => 'array',
+            'faq' => 'array',
+        ];
+    }
 
     protected static function boot()
     {
@@ -29,6 +46,10 @@ class Product extends Model
             if ($product->image) {
                 $path = Str::after($product->image, 'storage/');
                 Storage::disk('public')->delete($path);
+            }
+
+            foreach ($product->gallery ?? [] as $image) {
+                Storage::disk('public')->delete(Str::after($image, 'storage/'));
             }
         });
     }

@@ -1,6 +1,8 @@
 <?php
 
+use App\Enums\ProductCategory;
 use App\Models\Product;
+use App\Models\Setting;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -31,8 +33,28 @@ new class extends Component
                         ->orWhere('description', 'like', "%{$search}%");
                 });
             })
+            ->orderByRaw($this->categoryOrder(), array_column(ProductCategory::cases(), 'value'))
             ->latest()
             ->paginate(9);
+    }
+
+    #[Computed]
+    public function intro(): string
+    {
+        return Setting::where('key', 'products_intro')->value('value')
+            ?: 'כאן תמצאו מכשירי הדרכה, פתרונות לסמארטפון, אוזניות ורמקולים למוזיאונים, לאתרי תיירות ולמרכזי מבקרים. כל קבוצה מתאימה לאופי ביקור אחר, כדי שתוכלו להגיע מהר לפתרון הנכון לאתר שלכם.';
+    }
+
+    /**
+     * Follow the order of the enum cases and put products without a group last.
+     */
+    private function categoryOrder(): string
+    {
+        $cases = collect(ProductCategory::cases())
+            ->map(fn (ProductCategory $category, int $position): string => "when ? then {$position}")
+            ->implode(' ');
+
+        return "case category {$cases} else ".count(ProductCategory::cases()).' end';
     }
 };
 ?>
@@ -49,27 +71,35 @@ new class extends Component
         </div>
     </div>
 
+    <div class="products-intro">
+        <p>{{ $this->intro }}</p>
+        <p>לא בטוחים מה מתאים לכם? <a href="{{ route('contact.index') }}" wire:navigate>דברו איתנו לייעוץ חינם</a></p>
+    </div>
+
     <div wire:loading.class="opacity-50" wire:target="search">
-        <h2 class="visually-hidden">רשימת המוצרים</h2>
         <div class="products-results">
-            @forelse ($this->products as $product)
-                @php($isEven = $loop->even)
-                <div class="products-item" wire:key="product-{{ $product->id }}">
-                    <div class="row g-5 align-items-center">
-                        <div class="col-md-6 order-2 {{ $isEven ? 'order-md-2' : 'order-md-1' }}">
-                            <h3>{{ Str::limit($product->heading, 18, '') }}</h3>
-                            <p>{{ \App\View\Excerpt::fromHtml($product->description, 150) }}</p>
-                            <div class="text-center text-md-start">
-                                <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" wire:navigate>פרטי מוצר <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+            @forelse ($this->products->groupBy(fn (Product $product): string => $product->category?->label() ?? 'פתרונות נוספים') as $group => $products)
+                <section class="products-group" wire:key="group-{{ $products->first()->category?->value ?? 'other' }}">
+                    <h2>{{ $group }}</h2>
+                    @foreach ($products as $product)
+                        <div class="products-item" wire:key="product-{{ $product->id }}">
+                            <div class="row g-5 align-items-center">
+                                <div class="col-md-7 order-2 order-md-1">
+                                    <h3>{{ $product->heading }}</h3>
+                                    <p>{{ $product->summary ?: \App\View\Excerpt::fromHtml($product->description, 150) }}</p>
+                                    <div class="text-center text-md-start">
+                                        <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                                <div class="col-md-5 order-1 order-md-2">
+                                    <div class="product-image mx-auto text-center">
+                                        <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" loading="lazy">
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-6 order-1 {{ $isEven ? 'order-md-1' : 'order-md-2' }}">
-                            <div class="product-image mx-auto text-center">
-                                <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" title="{{ $product->heading }}" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    @endforeach
+                </section>
             @empty
                 <p class="text-center text-muted py-4">לא נמצאו מוצרים</p>
             @endforelse

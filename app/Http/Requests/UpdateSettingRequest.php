@@ -26,6 +26,7 @@ class UpdateSettingRequest extends FormRequest
             'site_name' => ['nullable', 'string', 'max:255'],
             'site_tagline' => ['nullable', 'string', 'max:255'],
             'site_description' => ['nullable', 'string'],
+            'products_intro' => ['nullable', 'string', 'max:1000'],
             'site_logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:2048'],
             'site_favicon' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,svg,ico', 'max:2048'],
             'contact_phone' => ['nullable', 'string', 'max:255'],

@@ -82,8 +82,8 @@
                                 <img src="{{ asset($product->image) }}" alt="{{ $product->heading }}" loading="lazy">
                             </div>
                             <h3>{{ $product->heading }}</h3>
-                            <p>{{ \App\View\Excerpt::fromHtml($product->description, 110) }}</p>
-                            <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" wire:navigate>פרטי מוצר <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                            <p>{{ $product->summary ?: \App\View\Excerpt::fromHtml($product->description, 110) }}</p>
+                            <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 @empty
