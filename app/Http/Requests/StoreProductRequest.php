@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Enums\ProductCategory;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -29,7 +28,7 @@ class StoreProductRequest extends FormRequest
         return [
             'image' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
             'heading' => 'required|string|max:255',
-            'category' => ['nullable', Rule::enum(ProductCategory::class)],
+            'product_category_id' => ['nullable', 'integer', Rule::exists('product_categories', 'id')],
             'summary' => 'nullable|string|max:255',
             'gallery' => 'nullable|array|max:6',
             'gallery.*' => 'image|mimes:jpg,jpeg,png,webp,gif|max:2048',

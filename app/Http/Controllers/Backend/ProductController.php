@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -21,7 +22,9 @@ class ProductController extends Controller
 
     public function create()
     {
-        return view('backend.products.create');
+        $categories = ProductCategory::ordered()->get();
+
+        return view('backend.products.create', compact('categories'));
     }
 
     public function store(StoreProductRequest $request)
@@ -55,7 +58,9 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        return view('backend.products.edit', compact('product'));
+        $categories = ProductCategory::ordered()->get();
+
+        return view('backend.products.edit', compact('product', 'categories'));
     }
 
     public function update(UpdateProductRequest $request, Product $product)

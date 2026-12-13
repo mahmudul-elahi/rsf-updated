@@ -9,6 +9,7 @@ use App\Http\Controllers\Backend\EmailController;
 use App\Http\Controllers\Backend\HomepageController;
 use App\Http\Controllers\Backend\MenuController;
 use App\Http\Controllers\Backend\PageController;
+use App\Http\Controllers\Backend\ProductCategoryController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ProjectController;
@@ -31,6 +32,7 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::resource('blogs', BlogController::class);
     Route::resource('projects', ProjectController::class);
     Route::resource('products', ProductController::class);
+    Route::resource('product-categories', ProductCategoryController::class)->except(['create', 'show', 'edit']);
     Route::resource('pages', PageController::class);
     Route::resource('menus', MenuController::class)->except(['create', 'show']);
     Route::post('menus/reorder', [MenuController::class, 'reorder'])->name('menus.reorder');

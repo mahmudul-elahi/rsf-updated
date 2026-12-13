@@ -142,7 +142,7 @@ class StructuredData
             '@id' => url()->current().'#product',
             'name' => $product->heading,
             'description' => $product->meta_description ?: Excerpt::fromHtml($product->description, 160),
-            'category' => $product->category?->label(),
+            'category' => $product->category?->name,
             'image' => array_map(asset(...), [$product->image, ...($product->gallery ?? [])]),
             'url' => url()->current(),
         ]);

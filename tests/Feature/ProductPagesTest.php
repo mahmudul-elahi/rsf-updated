@@ -1,7 +1,7 @@
 <?php
 
-use App\Enums\ProductCategory;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Setting;
 use App\View\ContentSections;
 use Illuminate\Http\UploadedFile;
@@ -18,7 +18,6 @@ function productInput(array $overrides = []): array
 {
     return [
         'heading' => 'נגן TWISTER',
-        'category' => ProductCategory::AUDIO_GUIDE->value,
         'summary' => 'נגן ואוזניות ביחידה אחת.',
         'description' => '<p>פתיח</p>',
         'image' => UploadedFile::fake()->image('main.png'),
@@ -30,14 +29,15 @@ function productInput(array $overrides = []): array
 
 it('groups the products in the order of the categories with ungrouped products last', function () {
     Product::factory()->create(['heading' => 'ללא קבוצה']);
-    Product::factory()->create(['heading' => 'אוזניות', 'category' => ProductCategory::SOUND]);
-    Product::factory()->create(['heading' => 'מדריך', 'category' => ProductCategory::AUDIO_GUIDE]);
+    Product::factory()->for(ProductCategory::factory()->state(['name' => 'קבוצת שמע', 'sort_order' => 20]), 'category')->create(['heading' => 'אוזניות']);
+    Product::factory()->for(ProductCategory::factory()->state(['name' => 'קבוצת מדריכים', 'sort_order' => 10]), 'category')->create(['heading' => 'מדריך']);
+    ProductCategory::factory()->create(['name' => 'קבוצה ריקה']);
 
     Livewire::test('frontend.product-search')->assertSeeInOrder([
-        ProductCategory::AUDIO_GUIDE->label(), 'מדריך',
-        ProductCategory::SOUND->label(), 'אוזניות',
+        'קבוצת מדריכים', 'מדריך',
+        'קבוצת שמע', 'אוזניות',
         'פתרונות נוספים', 'ללא קבוצה',
-    ])->assertDontSee(ProductCategory::SMARTPHONE->label());
+    ])->assertDontSee('קבוצה ריקה');
 });
 
 it('shows the introduction and the short sentence on each card', function () {
@@ -79,18 +79,20 @@ it('shows topics, gallery images, and questions on the product page', function (
 });
 
 it('saves the group, sentence, images, and questions from the admin', function () {
-    $this->actingAs(admin())->post(route('products.store'), productInput())->assertSessionHasNoErrors();
+    $category = ProductCategory::factory()->create(['name' => 'קבוצת מדריכים']);
+
+    $this->actingAs(admin())->post(route('products.store'), productInput(['product_category_id' => $category->id]))->assertSessionHasNoErrors();
 
     $product = Product::sole();
 
     expect($product)
-        ->category->toBe(ProductCategory::AUDIO_GUIDE)
+        ->product_category_id->toBe($category->id)
         ->summary->toBe('נגן ואוזניות ביחידה אחת.')
         ->faq->toBe([['question' => 'כמה זמן מחזיקה הסוללה?', 'answer' => 'עד 30 שעות.']])
         ->gallery->toHaveCount(2);
 
     $this->get(route('products.edit', $product))->assertOk()->assertSee('value="כמה זמן מחזיקה הסוללה?"', false);
-    $this->get(route('products.create'))->assertOk();
+    $this->get(route('products.create'))->assertOk()->assertSee('קבוצת מדריכים');
 });
 
 it('removes chosen gallery images, keeps the rest, and adds new ones', function () {
@@ -123,10 +125,10 @@ it('deletes the gallery files with the product', function () {
 
 it('rejects an unknown group, an invalid image, and an incomplete question', function () {
     $this->actingAs(admin())->post(route('products.store'), productInput([
-        'category' => 'other',
+        'product_category_id' => 0,
         'gallery' => [UploadedFile::fake()->create('file.pdf', 10, 'application/pdf')],
         'faq' => [['question' => 'שאלה?', 'answer' => null]],
-    ]))->assertSessionHasErrors(['category', 'gallery.0', 'faq.0.answer']);
+    ]))->assertSessionHasErrors(['product_category_id', 'gallery.0', 'faq.0.answer']);
 
     expect(Product::count())->toBe(0);
 });

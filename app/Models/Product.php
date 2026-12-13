@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Enums\ProductCategory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\Tags\HasTags;
@@ -16,7 +16,7 @@ class Product extends Model
     protected $fillable = [
         'image',
         'heading',
-        'category',
+        'product_category_id',
         'summary',
         'description',
         'gallery',
@@ -32,10 +32,19 @@ class Product extends Model
     protected function casts(): array
     {
         return [
-            'category' => ProductCategory::class,
             'gallery' => 'array',
             'faq' => 'array',
         ];
+    }
+
+    /**
+     * The group of the product on the products page.
+     *
+     * @return BelongsTo<ProductCategory, $this>
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(ProductCategory::class, 'product_category_id');
     }
 
     protected static function boot()

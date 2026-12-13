@@ -1,12 +1,13 @@
 <div class="mb-3">
-    <label for="category" class="form-label">Group on the products page</label>
-    <select name="category" id="category" class="form-select @error('category') is-invalid @enderror">
+    <label for="product_category_id" class="form-label">Category on the products page</label>
+    <select name="product_category_id" id="product_category_id" class="form-select @error('product_category_id') is-invalid @enderror">
         <option value="">Other solutions</option>
-        @foreach (\App\Enums\ProductCategory::cases() as $category)
-            <option value="{{ $category->value }}" @selected(old('category', $product?->category?->value) === $category->value)>{{ $category->label() }}</option>
+        @foreach ($categories as $category)
+            <option value="{{ $category->id }}" @selected((int) old('product_category_id', $product?->product_category_id) === $category->id)>{{ $category->name }}</option>
         @endforeach
     </select>
-    @error('category')
+    <small class="form-text text-muted">Add, rename, or reorder categories in <a href="{{ route('product-categories.index') }}">Product Categories</a>.</small>
+    @error('product_category_id')
         <div class="invalid-feedback">{{ $message }}</div>
     @enderror
 </div>

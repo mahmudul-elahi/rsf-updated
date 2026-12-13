@@ -59,5 +59,5 @@
         </div>
     </section>
 
-    <x-frontend.faq title="שאלות נפוצות" :items="$blog->faq ?? []" />
+    <x-frontend.faq title="שאלות נוספות בנושא" :items="$blog->faq ?? []" />
 @endsection

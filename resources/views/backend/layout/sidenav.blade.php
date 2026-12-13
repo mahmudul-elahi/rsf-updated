@@ -136,6 +136,12 @@
                     <span class="sidebar-text">Products</span>
                 </a>
             </li>
+            <li class="nav-item {{ request()->routeIs('product-categories.*') ? 'active' : '' }}">
+                <a href="{{ route('product-categories.index') }}" class="nav-link">
+                    <span class="sidebar-icon"><i class="bi bi-tags me-2"></i></span>
+                    <span class="sidebar-text">Product Categories</span>
+                </a>
+            </li>
             <li class="nav-item {{ request()->routeIs('projects.*') ? 'active' : '' }}">
                 <a href="{{ route('projects.index') }}" class="nav-link">
                     <span class="sidebar-icon">

@@ -1,7 +1,7 @@
 <?php
 
-use App\Enums\ProductCategory;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Setting;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Computed;
@@ -21,10 +21,14 @@ new class extends Component
         $this->resetPage();
     }
 
+    /**
+     * Follow the order of the categories and put products without one last.
+     */
     #[Computed]
     public function products(): LengthAwarePaginator
     {
         return Product::query()
+            ->with('category')
             ->when(trim($this->search) !== '', function ($query): void {
                 $search = trim($this->search);
 
@@ -33,7 +37,9 @@ new class extends Component
                         ->orWhere('description', 'like', "%{$search}%");
                 });
             })
-            ->orderByRaw($this->categoryOrder(), array_column(ProductCategory::cases(), 'value'))
+            ->orderByRaw('product_category_id is null')
+            ->orderBy(ProductCategory::select('sort_order')->whereColumn('product_categories.id', 'products.product_category_id'))
+            ->orderBy('product_category_id')
             ->latest()
             ->paginate(9);
     }
@@ -43,18 +49,6 @@ new class extends Component
     {
         return Setting::where('key', 'products_intro')->value('value')
             ?: 'כאן תמצאו מכשירי הדרכה, פתרונות לסמארטפון, אוזניות ורמקולים למוזיאונים, לאתרי תיירות ולמרכזי מבקרים. כל קבוצה מתאימה לאופי ביקור אחר, כדי שתוכלו להגיע מהר לפתרון הנכון לאתר שלכם.';
-    }
-
-    /**
-     * Follow the order of the enum cases and put products without a group last.
-     */
-    private function categoryOrder(): string
-    {
-        $cases = collect(ProductCategory::cases())
-            ->map(fn (ProductCategory $category, int $position): string => "when ? then {$position}")
-            ->implode(' ');
-
-        return "case category {$cases} else ".count(ProductCategory::cases()).' end';
     }
 };
 ?>
@@ -78,9 +72,9 @@ new class extends Component
 
     <div wire:loading.class="opacity-50" wire:target="search">
         <div class="products-results">
-            @forelse ($this->products->groupBy(fn (Product $product): string => $product->category?->label() ?? 'פתרונות נוספים') as $group => $products)
-                <section class="products-group" wire:key="group-{{ $products->first()->category?->value ?? 'other' }}">
-                    <h2>{{ $group }}</h2>
+            @forelse ($this->products->groupBy('product_category_id') as $categoryId => $products)
+                <section class="products-group" wire:key="group-{{ $categoryId ?: 'other' }}">
+                    <h2>{{ $products->first()->category?->name ?? 'פתרונות נוספים' }}</h2>
                     @foreach ($products as $product)
                         <div class="products-item" wire:key="product-{{ $product->id }}">
                             <div class="row g-5 align-items-center">
