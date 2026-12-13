@@ -95,7 +95,11 @@ class StructuredData
     {
         $name = $page->title;
         $description = $page->meta_description ?: Excerpt::fromHtml($page->content, 160);
-        $questions = $page->schema_type === PageSchemaType::FAQ ? self::questions($page->content) : [];
+        $questions = match (true) {
+            $page->schema_type !== PageSchemaType::FAQ => [],
+            filled($page->faq) => self::faq($page->faq)['mainEntity'],
+            default => self::questions($page->content),
+        };
 
         return match (true) {
             $questions !== [] => self::webPage($name, $description, 'FAQPage', ['mainEntity' => $questions]),

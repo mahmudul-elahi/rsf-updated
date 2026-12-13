@@ -27,6 +27,7 @@ class BlogController extends Controller
     {
         $data = $request->validated();
 
+        $data['faq'] = $request->questions();
         $data['slug'] = $this->generateUniqueSlug($request->heading);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
@@ -57,6 +58,10 @@ class BlogController extends Controller
     public function update(UpdateBlogRequest $request, Blog $blog)
     {
         $data = $request->validated();
+
+        if ($request->has('faq')) {
+            $data['faq'] = $request->questions();
+        }
 
         if ($blog->heading !== $request->heading) {
             $data['slug'] = $this->generateUniqueSlug($request->heading, $blog->id);

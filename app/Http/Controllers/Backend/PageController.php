@@ -26,6 +26,8 @@ class PageController extends Controller
     public function store(StorePageRequest $request)
     {
         $data = $request->validated();
+        $data['content'] ??= '';
+        $data['faq'] = $request->questions();
         $data['slug'] = $this->generateUniqueSlug($request->title);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
@@ -56,6 +58,11 @@ class PageController extends Controller
     public function update(UpdatePageRequest $request, Page $page)
     {
         $data = $request->validated();
+        $data['content'] ??= '';
+
+        if ($request->has('faq')) {
+            $data['faq'] = $request->questions();
+        }
 
         if ($page->title !== $request->title) {
             $data['slug'] = $this->generateUniqueSlug($request->title, $page->id);

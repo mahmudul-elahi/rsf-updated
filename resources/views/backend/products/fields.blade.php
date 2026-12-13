@@ -44,26 +44,7 @@
     @endif
 </div>
 
-<fieldset class="mb-3">
-    <legend class="form-label fs-6">Questions and answers</legend>
-    @for ($i = 0; $i < 3; $i++)
-        <div class="row g-2 mb-2">
-            <div class="col-md-4">
-                <input type="text" name="faq[{{ $i }}][question]" dir="rtl" placeholder="Question" aria-label="Question {{ $i + 1 }}"
-                    class="form-control @error("faq.$i.question") is-invalid @enderror"
-                    value="{{ old("faq.$i.question", $product?->faq[$i]['question'] ?? '') }}">
-                @error("faq.$i.question")
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-            <div class="col-md-8">
-                <textarea name="faq[{{ $i }}][answer]" dir="rtl" rows="2" placeholder="Answer" aria-label="Answer {{ $i + 1 }}"
-                    class="form-control @error("faq.$i.answer") is-invalid @enderror">{{ old("faq.$i.answer", $product?->faq[$i]['answer'] ?? '') }}</textarea>
-                @error("faq.$i.answer")
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-        </div>
-    @endfor
-</fieldset>
-
+@include('backend.includes.questions', [
+    'items' => $product?->faq,
+    'hint' => 'Shown at the end of the product page.',
+])

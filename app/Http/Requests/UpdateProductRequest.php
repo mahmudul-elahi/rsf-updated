@@ -9,6 +9,8 @@ use Illuminate\Validation\Rule;
 
 class UpdateProductRequest extends FormRequest
 {
+    use HandlesQuestions;
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -33,9 +35,7 @@ class UpdateProductRequest extends FormRequest
             'gallery.*' => 'image|mimes:jpg,jpeg,png,webp,gif|max:2048',
             'remove_gallery' => 'nullable|array',
             'remove_gallery.*' => 'string',
-            'faq' => 'nullable|array|max:3',
-            'faq.*.question' => 'nullable|required_with:faq.*.answer|string|max:255',
-            'faq.*.answer' => 'nullable|required_with:faq.*.question|string|max:2000',
+            ...$this->questionRules(max: 3),
             'description' => 'required|string',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',

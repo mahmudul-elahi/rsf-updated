@@ -16,11 +16,22 @@ class Blog extends Model
         'image',
         'heading',
         'description',
+        'faq',
         'client_website',
         'meta_title',
         'meta_description',
         'slug',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'faq' => 'array',
+        ];
+    }
 
     protected static function boot()
     {

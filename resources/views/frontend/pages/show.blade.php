@@ -1,5 +1,11 @@
 @extends('frontend.master')
 
+@php
+    $questionGroups = $page->schema_type === \App\Enums\PageSchemaType::FAQ
+        ? collect($page->faq)->groupBy(fn (array $item): string => $item['group'] ?? 'שאלות נוספות')
+        : collect();
+@endphp
+
 @section('title')
     {{ $page->meta_title ?: $page->title }}
 @endsection
@@ -33,7 +39,23 @@
                 </ol>
             </nav>
 
-            <x-frontend.rich-content :html="$page->content" />
+            @if (filled($page->content))
+                <x-frontend.rich-content :html="$page->content" />
+            @endif
+
+            @if ($questionGroups->count() > 1)
+                <nav class="faq-topics" aria-label="נושאי השאלות">
+                    <ul>
+                        @foreach ($questionGroups->keys() as $group)
+                            <li><a href="#topic-{{ $loop->iteration }}">{{ $group }}</a></li>
+                        @endforeach
+                    </ul>
+                </nav>
+            @endif
         </div>
     </section>
+
+    @foreach ($questionGroups as $group => $items)
+        <x-frontend.faq id="topic-{{ $loop->iteration }}" class="faq-group" :title="$group" :items="$items->all()" :schema="false" />
+    @endforeach
 @endsection

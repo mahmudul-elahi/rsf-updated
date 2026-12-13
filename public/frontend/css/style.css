@@ -2756,6 +2756,7 @@ input[dir="ltr"] {
 .faq-item p {
     margin: 0;
     padding: 0 24px 22px;
+    white-space: pre-line;
     color: var(--color-body);
     font-size: var(--fs-body);
     line-height: 1.7;
@@ -2973,5 +2974,72 @@ input[dir="ltr"] {
 
     .product-topic {
         padding: 24px 20px;
+    }
+}
+
+/* ******************************
+    Questions and Answers Page
+********************************/
+.faq-topics {
+    margin-top: 8px;
+}
+
+.faq-topics ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faq-topics a {
+    display: block;
+    padding: 10px 20px;
+    border: 1px solid var(--Stroke);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--Primary-main);
+    font-size: var(--fs-body);
+    font-weight: 600;
+}
+
+.faq-topics a:is(:hover, :focus-visible) {
+    border-color: var(--Primary-main);
+}
+
+.faq-group {
+    padding-block: 48px;
+    scroll-margin-top: 90px;
+}
+
+.faq-group:nth-of-type(odd) {
+    background: transparent;
+}
+
+.faq-group h2 {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    font-size: var(--fs-product);
+    text-align: start;
+}
+
+.faq-group .faq-item {
+    margin-bottom: 16px;
+}
+
+[data-bs-theme="dark"] .faq-topics a {
+    border-color: #30363d;
+    background: #161b22;
+    color: #90caf9;
+}
+
+@media (max-width: 767.98px) {
+    .faq-group {
+        padding-block: 32px;
+    }
+
+    .faq-topics a {
+        padding: 8px 16px;
     }
 }

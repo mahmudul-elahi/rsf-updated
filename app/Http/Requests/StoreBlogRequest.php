@@ -7,6 +7,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StoreBlogRequest extends FormRequest
 {
+    use HandlesQuestions;
+
     public function authorize(): bool
     {
         return true;
@@ -22,6 +24,7 @@ class StoreBlogRequest extends FormRequest
             'heading' => 'required|string|max:255',
             'description' => 'required|string',
             'client_website' => 'nullable|url|max:255',
+            ...$this->questionRules(max: 3),
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
             'meta_keyword' => 'nullable|string',

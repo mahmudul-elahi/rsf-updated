@@ -46,6 +46,12 @@
                 @enderror
             </div>
 
+            @include('backend.includes.questions', [
+                'items' => $page->faq,
+                'hint' => 'Questions with the same topic are shown together. Topics follow the order of the rows.',
+                'extendable' => true,
+            ])
+
             <div class="mb-3">
                 <label for="meta_title" class="form-label">Meta Title</label>
                 <input type="text" name="meta_title" id="meta_title"
@@ -92,7 +98,7 @@
                         <option value="{{ $type->value }}" @selected(old('schema_type', $page->schema_type->value) === $type->value)>{{ $type->label() }}</option>
                     @endforeach
                 </select>
-                <small class="form-text text-muted">For questions and answers, write each question as a heading that ends with a question mark.</small>
+                <small class="form-text text-muted">Choose “Questions and answers” to add question rows below the content.</small>
                 @error('schema_type')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror

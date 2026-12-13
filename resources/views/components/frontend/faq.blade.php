@@ -1,7 +1,7 @@
-@props(['title', 'items'])
+@props(['title', 'items', 'schema' => true])
 
 @if ($items !== [])
-    <section class="faq-section" dir="rtl">
+    <section {{ $attributes->merge(['class' => 'faq-section']) }} dir="rtl">
         <div class="container">
             <h2>{{ $title }}</h2>
 
@@ -17,5 +17,7 @@
         </div>
     </section>
 
-    @include('frontend.includes.json-ld', ['nodes' => [\App\View\StructuredData::faq($items)]])
+    @if ($schema)
+        @include('frontend.includes.json-ld', ['nodes' => [\App\View\StructuredData::faq($items)]])
+    @endif
 @endif

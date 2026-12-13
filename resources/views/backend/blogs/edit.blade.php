@@ -78,6 +78,11 @@
                 @enderror
             </div>
 
+            @include('backend.includes.questions', [
+                'items' => $blog->faq,
+                'hint' => 'Optional. Shown at the end of the article.',
+            ])
+
             <div class="mb-3">
                 <label class="form-label">Meta Title</label>
                 <input type="text" name="meta_title" class="form-control @error('meta_title') is-invalid @enderror"

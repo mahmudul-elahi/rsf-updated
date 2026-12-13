@@ -36,7 +36,7 @@ class ProductController extends Controller
         }
 
         $data['gallery'] = $this->storeGallery($request->file('gallery', []));
-        $data['faq'] = $this->completeQuestions($data['faq'] ?? []);
+        $data['faq'] = $request->questions();
 
         $product = Product::create($data);
 
@@ -84,7 +84,7 @@ class ProductController extends Controller
             ...array_values(array_diff($product->gallery ?? [], $removedImages)),
             ...$this->storeGallery($request->file('gallery', [])),
         ];
-        $data['faq'] = $this->completeQuestions($data['faq'] ?? []);
+        $data['faq'] = $request->questions();
 
         $product->update($data);
 
@@ -121,15 +121,6 @@ class ProductController extends Controller
     private function storeGallery(array $images): array
     {
         return array_map(fn (UploadedFile $image): string => 'storage/'.$image->store('products', 'public'), array_values($images));
-    }
-
-    /**
-     * @param  array<int, array{question?: string|null, answer?: string|null}>  $rows
-     * @return array<int, array{question: string, answer: string}>
-     */
-    private function completeQuestions(array $rows): array
-    {
-        return array_values(array_filter($rows, fn (array $row): bool => filled($row['question'] ?? null)));
     }
 
     private function generateUniqueSlug(string $heading, ?int $ignoreId = null): string

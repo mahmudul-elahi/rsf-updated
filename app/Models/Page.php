@@ -16,6 +16,7 @@ class Page extends Model
     protected $fillable = [
         'title',
         'content',
+        'faq',
         'image',
         'meta_title',
         'meta_description',
@@ -33,6 +34,7 @@ class Page extends Model
     protected function casts(): array
     {
         return [
+            'faq' => 'array',
             'schema_type' => PageSchemaType::class,
         ];
     }

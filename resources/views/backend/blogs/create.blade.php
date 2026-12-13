@@ -69,6 +69,11 @@
                 @enderror
             </div>
 
+            @include('backend.includes.questions', [
+                'items' => [],
+                'hint' => 'Optional. Shown at the end of the article.',
+            ])
+
             <div class="mb-3">
                 <label for="meta_title" class="form-label">Meta Title</label>
                 <input type="text" name="meta_title" id="meta_title"
