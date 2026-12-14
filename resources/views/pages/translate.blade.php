@@ -12,7 +12,7 @@ new #[Layout('layouts::landing')] class extends Component
     public function render(): View
     {
         $settings = SiteSettings::all();
-        $siteName = SiteSettings::siteName('RSF Israel');
+        $siteName = SiteSettings::siteName();
         $description = 'פתרון תרגום סימולטני AI בעברית, מותאם לישראל - לכנסים, אירועי חברה והדרכות פנימיות. ללא מתורגמנים, ללא אפליקציות.';
         $contactPhone = $settings['contact_phone'] ?? '';
         $whatsappNumber = $settings['whatsapp_number'] ?? $contactPhone;

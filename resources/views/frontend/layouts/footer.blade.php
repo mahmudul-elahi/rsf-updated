@@ -4,7 +4,7 @@
                <div class="col-lg-5">
                    <div class="logo-footer">
                        @isset($settings['site_logo'])
-                           <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ $settings['site_name'] ?? 'RSF' }}">
+                           <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }}">
                        @endisset
                         {!! strip_tags($settings['site_description'] ?? '', '<p><br><strong><em><span><b><i>') !!}
                    </div>

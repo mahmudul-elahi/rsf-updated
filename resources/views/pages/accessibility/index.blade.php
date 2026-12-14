@@ -121,7 +121,7 @@ new class extends Component
                                 @endif
                                 <a href="{{ route('accessibility.show_detail', $item) }}" class="button button-primary accessibility-card-link" aria-label="לקריאת המאמר: {{ $item->heading }}" wire:navigate>
                                     לקריאת המאמר
-                                    <i class="bi bi-arrow-left-short"></i>
+                                    <i class="bi bi-arrow-left-short" aria-hidden="true"></i>
                                 </a>
                             </div>
                         </div>

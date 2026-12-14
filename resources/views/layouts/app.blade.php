@@ -14,7 +14,8 @@
 ])
 
 @php
-    $siteName = $settings['site_name'] ?? 'RSF';
+    $siteName = \App\View\SiteSettings::siteName();
+    $pageTitle = $title ?: ($settings['seo_title'] ?? null);
 @endphp
 
 <!DOCTYPE html>
@@ -32,7 +33,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     @include('frontend.layouts.analytics')
-    <title>{{ filled($title) ? $title.' | '.$siteName : (($settings['seo_title'] ?? null) ?: $siteName) }}</title>
+    <title>{{ filled($pageTitle) && ! str_contains($pageTitle, $siteName) ? $pageTitle.' | '.$siteName : ($pageTitle ?: $siteName) }}</title>
     @include('frontend.layouts.style')
     @livewireStyles
 
@@ -74,11 +75,12 @@
     @include('frontend.layouts.footer')
 
     <x-frontend.whatsapp-button :number="$settings['whatsapp_number'] ?? null" />
+    <x-frontend.accessibility-menu />
 
     @livewireScripts
     @include('frontend.includes.json-ld', ['nodes' => [
         \App\View\StructuredData::organization($settings),
-        \App\View\StructuredData::website($settings),
+        \App\View\StructuredData::website(),
         ...$schema,
     ]])
 </body>

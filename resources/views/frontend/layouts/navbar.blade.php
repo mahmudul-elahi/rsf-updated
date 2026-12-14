@@ -3,9 +3,9 @@
         <div class="d-flex align-items-center gap-3">
             <a class="navbar-brand" href="{{ route('home') }}" wire:navigate>
                 @isset($settings['site_logo'])
-                    <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ $settings['site_name'] ?? 'RSF' }} – דף הבית">
+                    <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }} – דף הבית">
                 @else
-                    {{ $settings['site_name'] ?? 'RSF' }}
+                    {{ \App\View\SiteSettings::siteName() }}
                 @endisset
             </a>
             <button type="button" id="theme-toggle" class="btn btn-sm theme-toggle-btn" aria-label="החלף מצב תצוגה" title="החלף מצב תצוגה">
@@ -18,7 +18,7 @@
             aria-label="תפריט ניווט">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="collapsibleNavId">
+        <div class="collapse navbar-collapse" id="collapsibleNavId" data-lenis-prevent>
             <ul class="navbar-nav w-100">
                 @forelse($menus as $menu)
                     @if ($menu->children->count() > 0)

@@ -1,0 +1,364 @@
+/* ******************************
+    Accessibility Menu
+********************************/
+.a11y-menu {
+    --a11y-blue: #205fa4;
+    --a11y-ink: #164778;
+    --a11y-surface: #fff;
+    --a11y-tile: #f1f5fa;
+    --a11y-line: #d5dfea;
+    --a11y-gap: 20px;
+    font-family: "Heebo", sans-serif;
+}
+
+[data-bs-theme="dark"] .a11y-menu {
+    --a11y-ink: #c9e2fb;
+    --a11y-surface: #161b22;
+    --a11y-tile: #222a35;
+    --a11y-line: #3a4452;
+}
+
+.a11y-menu button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.a11y-menu .a11y-button {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1040;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--a11y-blue);
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+    box-shadow: 0 8px 24px rgba(15, 30, 55, 0.3);
+}
+
+.a11y-menu .a11y-button:hover {
+    background: #164778;
+}
+
+.a11y-menu :is(button, a):focus-visible {
+    outline: 3px solid #7cc4ff;
+    outline-offset: 2px;
+}
+
+.a11y-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 96px;
+    z-index: 1060;
+    width: 400px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+    padding: 0 var(--a11y-gap) var(--a11y-gap);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 80px 16px;
+    scrollbar-width: none;
+    border: 1px solid var(--a11y-line);
+    border-radius: 16px;
+    background: var(--a11y-surface);
+    color: var(--a11y-ink);
+    text-align: start;
+    box-shadow: 0 16px 48px rgba(15, 30, 55, 0.28);
+}
+
+.a11y-head,
+.a11y-size,
+.a11y-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.a11y-panel::-webkit-scrollbar {
+    display: none;
+}
+
+/* The title and the close button stay in place while the choices scroll under them */
+.a11y-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-inline: calc(-1 * var(--a11y-gap));
+    padding: 14px var(--a11y-gap) 10px;
+    background: var(--a11y-surface);
+}
+
+.a11y-panel h2,
+.a11y-panel h3 {
+    margin: 0;
+    color: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.a11y-panel h3 {
+    margin: 18px 0 10px;
+    font-size: 17px;
+}
+
+.a11y-panel .a11y-head + h3 {
+    margin-top: 4px;
+}
+
+.a11y-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.a11y-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 76px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    background: var(--a11y-tile);
+    color: var(--a11y-ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.a11y-grid button i {
+    font-size: 24px;
+}
+
+.a11y-grid button:hover {
+    box-shadow: inset 0 0 0 2px var(--a11y-blue);
+}
+
+.a11y-grid button[aria-pressed="true"] {
+    background: var(--a11y-blue);
+    color: #fff;
+}
+
+.a11y-size {
+    margin-bottom: 8px;
+    padding: 8px;
+    border-radius: 10px;
+    background: var(--a11y-tile);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.a11y-size button,
+.a11y-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--a11y-surface);
+    color: var(--a11y-ink);
+    font-size: 18px;
+}
+
+.a11y-foot {
+    margin-top: 16px;
+}
+
+.a11y-foot button {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 2px solid var(--a11y-blue);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--a11y-ink);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.a11y-foot a {
+    color: var(--a11y-ink);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.a11y-menu [aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.a11y-guide {
+    position: fixed;
+    inset-inline: 0;
+    z-index: 1055;
+    height: 44px;
+    border-block: 3px solid #205fa4;
+    background: rgba(255, 221, 87, 0.22);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+@media (max-width: 767.98px) {
+    .a11y-menu {
+        --a11y-gap: 16px;
+    }
+
+    .a11y-menu .a11y-button {
+        right: 16px;
+        bottom: 16px;
+        width: 54px;
+        height: 54px;
+        font-size: 28px;
+    }
+
+    .a11y-panel {
+        right: 12px;
+        bottom: 82px;
+        max-height: calc(100vh - 96px);
+        max-height: calc(100dvh - 96px);
+    }
+}
+
+@media print {
+    .a11y-menu {
+        display: none;
+    }
+}
+
+/* ******************************
+    What each choice changes on the page
+********************************/
+/* Sizes on the site are fixed in pixels, so the content is zoomed. The wide desktop menu has no
+   room to grow and keeps its size. */
+html[data-a11y-text="1"] { --a11y-zoom: 1.1; }
+html[data-a11y-text="2"] { --a11y-zoom: 1.25; }
+html[data-a11y-text="3"] { --a11y-zoom: 1.5; }
+
+/* Anything larger is cut off on the narrowest phones */
+@media (max-width: 374.98px) {
+    html[data-a11y-text="3"] { --a11y-zoom: 1.25; }
+}
+
+html[data-a11y-text] body > :not(.navbar, .a11y-menu, .whatsapp-float, #cookieConsent) {
+    zoom: var(--a11y-zoom);
+    /* Bootstrap's wide gutters reach past the edge once the container fills the screen */
+    overflow-x: clip;
+}
+
+html[data-a11y-text] .product-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+html[data-a11y~="gray"] {
+    filter: grayscale(1);
+}
+
+html[data-a11y~="font"] body :not(i, i *) {
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html[data-a11y~="spacing"] body :is(p, li, h1, h2, h3, h4, a, label, summary):not(.a11y-menu *, .navbar *) {
+    line-height: 1.9 !important;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.16em !important;
+}
+
+html[data-a11y~="links"] body a:not(.a11y-menu *) {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 4px !important;
+}
+
+html[data-a11y~="links"] body :is(main, footer, .details) a:not(.button, .btn, .page-link, .a11y-menu *) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+html[data-a11y~="focus"] body :is(a, button, input, textarea, select, summary, [tabindex]):focus {
+    outline: 4px solid #ffb800 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 8px #10243d !important;
+}
+
+html[data-a11y~="cursor"] body,
+html[data-a11y~="cursor"] body * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v18l5-4.6 3.2 7 3.3-1.5-3.2-6.8H18z' fill='%23000' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") 6 4, auto !important;
+}
+
+html[data-a11y~="cursor"] body :is(a, button, label, summary, select, [role="button"], input[type="range"], input[type="checkbox"]),
+html[data-a11y~="cursor"] body :is(a, button, label, summary) * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v18l5-4.6 3.2 7 3.3-1.5-3.2-6.8H18z' fill='%23205fa4' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") 6 4, pointer !important;
+}
+
+/* Finish every animation at once, so content that fades in is still shown */
+html[data-a11y~="motion"] {
+    scroll-behavior: auto !important;
+}
+
+html[data-a11y~="motion"] *,
+html[data-a11y~="motion"] ::before,
+html[data-a11y~="motion"] ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+}
+
+/* The :not(#a11y) only adds weight, so this wins over the dark mode colors */
+html[data-a11y~="contrast"]:not(#a11y) body,
+html[data-a11y~="contrast"]:not(#a11y) body :not(img, svg, svg *, .a11y-guide, .modal-backdrop) {
+    border-color: #fff !important;
+    background-color: #000 !important;
+    background-image: none !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-a11y~="contrast"]:not(#a11y) body :is(a, button, .button, summary),
+html[data-a11y~="contrast"]:not(#a11y) body :is(a, button, .button, summary) :not(img, svg, svg *) {
+    color: #ffe600 !important;
+}
+
+html[data-a11y~="contrast"]:not(#a11y) body :is(.button, .btn, input, textarea, select, .a11y-panel, .a11y-grid button) {
+    border: 2px solid #fff !important;
+}
+
+html[data-a11y~="contrast"]:not(#a11y) body :is([aria-pressed="true"], .page-item.active .page-link),
+html[data-a11y~="contrast"]:not(#a11y) body [aria-pressed="true"] :not(img, svg, svg *) {
+    background-color: #ffe600 !important;
+    color: #000 !important;
+}
+
+html[data-a11y~="contrast"]:not(#a11y) body ::placeholder {
+    color: #d0d0d0 !important;
+}
+
+/* Dark lettering and black devices would disappear on black */
+html[data-a11y~="contrast"]:not(#a11y) :is(.navbar-brand, .logo-footer, .translate-landing nav) img {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-a11y~="contrast"]:not(#a11y) :is(.product-card-image, .product-image, .product-details-image, .related-item, .client-logos) img {
+    background: #fff !important;
+    filter: none;
+    mix-blend-mode: normal;
+}
+
+html[data-a11y~="contrast"]:not(#a11y) .nav-iteam-list .item {
+    border: 2px solid #fff !important;
+}

@@ -14,6 +14,8 @@ class SiteSettings
 {
     public const CACHE_KEY = 'frontend_settings';
 
+    private const DEFAULT_SITE_NAME = 'RSF Israel AV';
+
     /**
      * @return array<string, string|null>
      */
@@ -34,8 +36,11 @@ class SiteSettings
         });
     }
 
-    public static function siteName(string $default = 'RSF'): string
+    /**
+     * The one company name used in page titles, link previews, and structured data.
+     */
+    public static function siteName(): string
     {
-        return self::all()['site_name'] ?? $default;
+        return (self::all()['site_name'] ?? null) ?: self::DEFAULT_SITE_NAME;
     }
 }

@@ -8,3 +8,6 @@
 <link rel="stylesheet" href="{{ asset('frontend/lib/lenis/lenis.css') }}">
 <link rel="stylesheet" href="{{ asset('frontend/css/style.css').'?v='.filemtime(public_path('frontend/css/style.css')) }}" />
 <link rel="stylesheet" href="{{ asset('frontend/css/responsive.css').'?v='.filemtime(public_path('frontend/css/responsive.css')) }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/reveal.css').'?v='.filemtime(public_path('frontend/css/reveal.css')) }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/accessibility.css').'?v='.filemtime(public_path('frontend/css/accessibility.css')) }}">
+<script src="{{ asset('frontend/js/accessibility.js').'?v='.filemtime(public_path('frontend/js/accessibility.js')) }}"></script>

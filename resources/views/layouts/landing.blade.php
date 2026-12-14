@@ -33,16 +33,22 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/translate-landing.css').'?v='.filemtime(public_path('frontend/css/translate-landing.css')) }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/reveal.css').'?v='.filemtime(public_path('frontend/css/reveal.css')) }}">
+    <script src="{{ asset('frontend/js/reveal.js').'?v='.filemtime(public_path('frontend/js/reveal.js')) }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('frontend/css/accessibility.css').'?v='.filemtime(public_path('frontend/css/accessibility.css')) }}">
+    <script src="{{ asset('frontend/js/accessibility.js').'?v='.filemtime(public_path('frontend/js/accessibility.js')) }}"></script>
     @livewireStyles
 </head>
 
 <body class="translate-landing">
     {{ $slot }}
 
+    <x-frontend.accessibility-menu />
+
     @livewireScripts
     @include('frontend.includes.json-ld', ['nodes' => [
         \App\View\StructuredData::organization($settings),
-        \App\View\StructuredData::website($settings),
+        \App\View\StructuredData::website(),
         ...$schema,
     ]])
 </body>

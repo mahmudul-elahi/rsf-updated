@@ -16,8 +16,6 @@ use DOMElement;
  */
 class StructuredData
 {
-    private const COMPANY_NAME = 'RSF Israel AV';
-
     private const COMPANY_LEGAL_NAME = 'אר.אס.אף ישראל (אי. וי.) בע"מ';
 
     private const FOUNDING_YEAR = '2008';
@@ -34,7 +32,7 @@ class StructuredData
         return self::filled([
             '@type' => 'Organization',
             '@id' => self::organizationId(),
-            'name' => self::COMPANY_NAME,
+            'name' => SiteSettings::siteName(),
             'legalName' => self::COMPANY_LEGAL_NAME,
             'url' => url('/'),
             'logo' => filled($settings['site_logo'] ?? null) ? asset($settings['site_logo']) : null,
@@ -53,17 +51,15 @@ class StructuredData
     }
 
     /**
-     * @param  array<string, string|null>  $settings
      * @return array<string, mixed>
      */
-    public static function website(array $settings): array
+    public static function website(): array
     {
         return self::filled([
             '@type' => 'WebSite',
             '@id' => self::websiteId(),
             'url' => url('/'),
-            'name' => self::COMPANY_NAME,
-            'alternateName' => $settings['site_name'] ?? null,
+            'name' => SiteSettings::siteName(),
             'inLanguage' => 'he',
             'publisher' => ['@id' => self::organizationId()],
         ]);

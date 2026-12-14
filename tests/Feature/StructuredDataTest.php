@@ -34,6 +34,21 @@ it('describes the organization and website on every public page', function (stri
         ->and($nodes['WebSite']['publisher']['@id'])->toBe($nodes['Organization']['@id']);
 })->with(['home', 'contact.index', 'translate.index']);
 
+it('names the company the same way in the title, link preview, and structured data', function (string $route) {
+    Setting::create(['key' => 'site_name', 'value' => 'RSF Test']);
+    Setting::create(['key' => 'seo_title', 'value' => 'כותרת לחיפוש']);
+
+    $response = $this->get(route($route))->assertOk()
+        ->assertSee('property="og:site_name" content="RSF Test"', false)
+        ->assertSee('name="author" content="RSF Test"', false)
+        ->assertSee(' | RSF Test</title>', false);
+
+    $nodes = schemaNodes($response->getContent());
+
+    expect($nodes['Organization']['name'])->toBe('RSF Test')
+        ->and($nodes['WebSite'])->name->toBe('RSF Test')->not->toHaveKey('alternateName');
+})->with(['home', 'contact.index', 'translate.index']);
+
 it('uses the matching type on listing, contact, and landing pages', function (string $route, string $type) {
     expect(schemaNodes($this->get(route($route))->getContent()))->toHaveKey($type);
 })->with([

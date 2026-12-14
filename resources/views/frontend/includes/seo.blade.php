@@ -1,5 +1,5 @@
 @php
-    $siteName = $settings['site_name'] ?? 'RSF';
+    $siteName = \App\View\SiteSettings::siteName();
     $socialTitle = trim(($seoTitle ?? null) ?: (($settings['seo_title'] ?? null) ?: $siteName));
     $socialDescription = ($seoDescription ?? null) ?: \App\View\Excerpt::fromHtml(($settings['seo_description'] ?? null) ?: ($settings['site_description'] ?? ''), 200);
     $defaultImage = $settings['og_image'] ?? null;
