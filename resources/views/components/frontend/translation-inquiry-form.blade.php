@@ -6,8 +6,6 @@ use Livewire\Component;
 
 new class extends Component
 {
-    public array $needTypes = StoreTranslationInquiry::NEED_TYPES;
-
     public string $full_name = '';
 
     public string $company_name = '';
@@ -16,7 +14,7 @@ new class extends Component
 
     public string $phone = '';
 
-    public string $need_type = 'אירוע / כנס';
+    public string $need_type = StoreTranslationInquiry::NEED_TYPES[0];
 
     public string $message = '';
 
@@ -42,7 +40,7 @@ new class extends Component
 
         $this->success = 'הבקשה נשלחה בהצלחה! נחזור אליכם עם פרטים והצעת מחיר בהקדם.';
         $this->reset(['full_name', 'company_name', 'email', 'phone', 'message']);
-        $this->need_type = $this->needTypes[0];
+        $this->need_type = StoreTranslationInquiry::NEED_TYPES[0];
     }
 };
 ?>
@@ -56,8 +54,7 @@ new class extends Component
             <button type="button" class="btn btn-ghost" wire:click="resetForm">שליחת בקשה נוספת</button>
         </div>
     @else
-        <form action="{{ route('translate.store') }}" method="post" wire:submit="submit" id="leadForm" class="lead-form" novalidate>
-            @csrf
+        <form method="post" wire:submit="submit" id="leadForm" class="lead-form" novalidate>
             @if ($errors->any())
                 <div class="form-alert" role="alert">אנא השלימו את כל השדות המסומנים כדי שנוכל לשלוח את הבקשה.</div>
             @endif
@@ -85,7 +82,7 @@ new class extends Component
             <div class="field">
                 <label for="translate_need_type">סוג הצורך</label>
                 <select id="translate_need_type" name="need_type" wire:model="need_type" required class="@error('need_type') is-invalid @enderror">
-                    @foreach ($needTypes as $needType)
+                    @foreach (StoreTranslationInquiry::NEED_TYPES as $needType)
                         <option value="{{ $needType }}" wire:key="need-type-{{ $loop->index }}">{{ $needType }}</option>
                     @endforeach
                 </select>

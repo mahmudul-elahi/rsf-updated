@@ -1,0 +1,131 @@
+<?php
+
+use App\Models\Product;
+use App\Models\ProductCategory;
+use App\View\Excerpt;
+use App\View\ImageSize;
+use App\View\SiteSettings;
+use App\View\StructuredData;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Contracts\View\View;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
+use Livewire\Component;
+use Livewire\WithPagination;
+
+new class extends Component
+{
+    use WithPagination;
+
+    #[Url(as: 'q')]
+    public string $search = '';
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage();
+    }
+
+    /**
+     * Follow the order of the categories and put products without one last.
+     */
+    #[Computed]
+    public function products(): LengthAwarePaginator
+    {
+        return Product::query()
+            ->with('category')
+            ->when(trim($this->search) !== '', function ($query): void {
+                $search = trim($this->search);
+
+                $query->where(function ($query) use ($search): void {
+                    $query->where('heading', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
+                });
+            })
+            ->orderByRaw('product_category_id is null')
+            ->orderBy(ProductCategory::select('sort_order')->whereColumn('product_categories.id', 'products.product_category_id'))
+            ->orderBy('product_category_id')
+            ->latest()
+            ->paginate(9)
+            ->withPath(route('products.all'))
+            ->appends(array_filter(['q' => trim($this->search)]));
+    }
+
+    #[Computed]
+    public function intro(): string
+    {
+        return (SiteSettings::all()['products_intro'] ?? null)
+            ?: 'כאן תמצאו מכשירי הדרכה, פתרונות לסמארטפון, אוזניות ורמקולים למוזיאונים, לאתרי תיירות ולמרכזי מבקרים. כל קבוצה מתאימה לאופי ביקור אחר, כדי שתוכלו להגיע מהר לפתרון הנכון לאתר שלכם.';
+    }
+
+    public function render(): View
+    {
+        $description = 'גלו את מגוון המוצרים שלנו לשמע, תרגום ומולטימדיה עבור מוזיאונים, אתרי תיירות וכנסים.';
+
+        return $this->view()->title('מוצרים')->layoutData([
+            'socialTitle' => 'מוצרים | '.SiteSettings::siteName(),
+            'description' => $description,
+            'keywords' => 'מערכות הדרכה קולית, מדריך קולי למוזיאונים, אוזניות למערכות הדרכה',
+            'schema' => [
+                StructuredData::webPage('מוצרים', $description, 'CollectionPage'),
+                StructuredData::breadcrumbs([['מוצרים', url()->current()]]),
+            ],
+        ]);
+    }
+};
+?>
+
+<section class="products" dir="rtl">
+    <div class="container">
+        <div class="product-heading">
+            <div>
+                <h1>המוצרים שלנו</h1>
+                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">מוצרים</li></ol></nav>
+            </div>
+            <div class="product-search">
+                <input type="search" class="form-control form-control-lg" wire:model.live.debounce.300ms="search" placeholder="חיפוש לפי שם מוצר..." autocomplete="off" aria-label="חיפוש מוצרים">
+                <i class="bi bi-search" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <div class="products-intro">
+            <p>{{ $this->intro }}</p>
+            <p>לא בטוחים מה מתאים לכם? <a href="{{ route('contact.index') }}" wire:navigate>דברו איתנו לייעוץ חינם</a></p>
+        </div>
+
+        <div wire:loading.class="opacity-50" wire:target="search">
+            <div class="products-results">
+                @forelse ($this->products->groupBy('product_category_id') as $categoryId => $products)
+                    <section class="products-group" wire:key="group-{{ $categoryId ?: 'other' }}">
+                        <h2>{{ $products->first()->category?->name ?? 'פתרונות נוספים' }}</h2>
+                        @foreach ($products as $product)
+                            <div class="products-item" wire:key="product-{{ $product->id }}">
+                                <div class="row g-5 align-items-center">
+                                    <div class="col-md-7 order-2 order-md-1">
+                                        <h3>{{ $product->heading }}</h3>
+                                        <p>{{ $product->summary ?: Excerpt::fromHtml($product->description, 150) }}</p>
+                                        <div class="text-center text-md-start">
+                                            <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 order-1 order-md-2">
+                                        <div class="product-image mx-auto text-center">
+                                            <img src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </section>
+                @empty
+                    <p class="text-center text-muted py-4">לא נמצאו מוצרים</p>
+                @endforelse
+            </div>
+
+            @if ($this->products->hasPages())
+                <div class="d-flex justify-content-center mt-5">
+                    {{ $this->products->links('frontend.pagination.livewire-bootstrap-five') }}
+                </div>
+            @endif
+        </div>
+    </div>
+</section>

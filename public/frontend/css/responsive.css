@@ -100,7 +100,7 @@
     }
 
     .hero .bg {
-        background: url(../img/mobile.png) no-repeat right/cover;
+        background: url(../img/mobile.webp) no-repeat right/cover;
         height: auto;
         min-height: 540px;
         padding-block: 60px;

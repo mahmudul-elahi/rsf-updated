@@ -11,16 +11,12 @@ test('public pages declare a right-to-left Hebrew document', function () {
 });
 
 test('public form errors are shown in Hebrew', function () {
-    $this->post(route('contact.store'), [])
-        ->assertSessionHasErrors(['full_name' => 'יש למלא את השדה שם מלא.']);
-});
-
-test('contact form errors stay in Hebrew after a Livewire update', function () {
     app()->setLocale('he');
 
     Livewire::test('frontend.contact-form')
         ->call('requestPrivacyConfirmation')
-        ->assertHasErrors('email')
+        ->assertHasErrors(['full_name', 'email'])
+        ->assertSee('יש למלא את השדה שם מלא.')
         ->assertSee('יש למלא את השדה אימייל.');
 });
 

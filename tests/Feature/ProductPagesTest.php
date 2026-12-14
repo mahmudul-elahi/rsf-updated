@@ -33,7 +33,7 @@ it('groups the products in the order of the categories with ungrouped products l
     Product::factory()->for(ProductCategory::factory()->state(['name' => 'קבוצת מדריכים', 'sort_order' => 10]), 'category')->create(['heading' => 'מדריך']);
     ProductCategory::factory()->create(['name' => 'קבוצה ריקה']);
 
-    Livewire::test('frontend.product-search')->assertSeeInOrder([
+    Livewire::test('pages::products.index')->assertSeeInOrder([
         'קבוצת מדריכים', 'מדריך',
         'קבוצת שמע', 'אוזניות',
         'פתרונות נוספים', 'ללא קבוצה',

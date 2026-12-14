@@ -3,14 +3,14 @@
         <div class="d-flex align-items-center gap-3">
             <a class="navbar-brand" href="{{ route('home') }}" wire:navigate>
                 @isset($settings['site_logo'])
-                    <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="לוגו">
+                    <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ $settings['site_name'] ?? 'RSF' }} – דף הבית">
                 @else
                     {{ $settings['site_name'] ?? 'RSF' }}
                 @endisset
             </a>
-            <button id="theme-toggle" class="btn btn-sm theme-toggle-btn" aria-label="החלף מצב תצוגה" title="החלף מצב תצוגה">
-                <i class="fa-solid fa-moon theme-icon-dark"></i>
-                <i class="fa-solid fa-sun theme-icon-light d-none"></i>
+            <button type="button" id="theme-toggle" class="btn btn-sm theme-toggle-btn" aria-label="החלף מצב תצוגה" title="החלף מצב תצוגה">
+                <i class="fa-solid fa-moon theme-icon-dark" aria-hidden="true"></i>
+                <i class="fa-solid fa-sun theme-icon-light" aria-hidden="true"></i>
             </button>
         </div>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"

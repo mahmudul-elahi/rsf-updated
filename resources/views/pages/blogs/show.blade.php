@@ -1,0 +1,73 @@
+<?php
+
+use App\Models\Blog;
+use App\View\Excerpt;
+use App\View\ImageSize;
+use App\View\StructuredData;
+use Illuminate\Contracts\View\View;
+use Livewire\Attributes\Locked;
+use Livewire\Component;
+
+new class extends Component
+{
+    #[Locked]
+    public Blog $blog;
+
+    public function render(): View
+    {
+        $title = $this->blog->meta_title ?: $this->blog->heading;
+        $description = $this->blog->meta_description ?: Excerpt::fromHtml($this->blog->description, 160);
+
+        return $this->view()->title($title)->layoutData([
+            'description' => $description,
+            'image' => $this->blog->image,
+            'type' => 'article',
+            'keywords' => $this->blog->tags->pluck('name')->implode(', '),
+            'publishedAt' => $this->blog->created_at,
+            'modifiedAt' => $this->blog->updated_at,
+            'schema' => [
+                StructuredData::blogPosting($this->blog),
+                StructuredData::breadcrumbs([['בלוג', route('blogs.all')], [$this->blog->heading, url()->current()]]),
+            ],
+        ]);
+    }
+};
+?>
+
+<div>
+    <section class="product-details-page article-page" dir="rtl">
+        <div class="container">
+            <h1>{{ $blog->heading }}</h1>
+
+            <nav aria-label="נתיב ניווט">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('blogs.all') }}" wire:navigate>בלוג</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ $blog->heading }}</li>
+                </ol>
+            </nav>
+
+            @if ($author = $blog->publicAuthor())
+                <p class="article-author">מאת <a href="{{ route('authors.show', $author) }}" rel="author" wire:navigate>{{ $author->name }}</a></p>
+            @endif
+
+            <div class="article-content">
+                <div class="product-details-image">
+                    <img src="{{ asset($blog->image) }}" {{ ImageSize::attributes($blog->image) }} alt="{{ $blog->heading }}" title="{{ $blog->heading }}">
+                </div>
+
+                <x-frontend.rich-content class="blog-details-content" :html="$blog->description" />
+
+                @if ($blog->client_website)
+                    <a href="{{ $blog->client_website }}" class="button button-primary mt-4" target="_blank"
+                        rel="noopener noreferrer">
+                        מעבר לאתר
+                        <i class="bi bi-arrow-left-short" aria-hidden="true"></i>
+                    </a>
+                @endif
+            </div>
+        </div>
+    </section>
+
+    <x-frontend.faq title="שאלות נוספות בנושא" :items="$blog->faq ?? []" />
+</div>

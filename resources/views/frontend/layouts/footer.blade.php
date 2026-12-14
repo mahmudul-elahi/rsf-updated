@@ -4,7 +4,7 @@
                <div class="col-lg-5">
                    <div class="logo-footer">
                        @isset($settings['site_logo'])
-                           <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="לוגו" title="לוגו">
+                           <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ $settings['site_name'] ?? 'RSF' }}">
                        @endisset
                         {!! strip_tags($settings['site_description'] ?? '', '<p><br><strong><em><span><b><i>') !!}
                    </div>
@@ -123,7 +123,9 @@
 
 
 
-   <div id="cookieConsent" class="fixed-bottom p-4" style="display: none; z-index: 1050;" dir="rtl">
+   <div id="cookieConsent" class="fixed-bottom p-4" style="z-index: 1050;" dir="rtl" x-cloak
+        x-data="{ open: false, accepted: $persist(false).as('cookie_consent_accepted') }" x-init="accepted || setTimeout(() => open = true, 1500)"
+        x-show="open" x-transition.opacity.duration.400ms>
        <div class="container">
            <div class="row justify-content-start">
                <div class="col-12 col-md-5 col-lg-4">
@@ -143,7 +145,7 @@
                                        המשך הגלישה באתר מהווה הסכמה למדיניות הפרטיות.
                                    </p>
                                    <div class="d-flex gap-2 mt-4">
-                                       <button type="button" id="btnAcceptCookies"
+                                       <button type="button" id="btnAcceptCookies" x-on:click="accepted = true; open = false"
                                            class="button button-primary w-100">אני מסכים/ה</button>
                                    </div>
                                </div>

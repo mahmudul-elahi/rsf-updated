@@ -3,18 +3,12 @@
 use App\Mail\HeadsetInquiryNotification;
 use App\Models\Email;
 use Illuminate\Support\Facades\Mail;
-
-/*
- * Note: this project's `php artisan test` runs with APP_ENV=local (not "testing"),
- * so the CSRF middleware is not auto-skipped. We therefore seed a matching session
- * token and submit it with each POST so the real middleware stack is exercised.
- */
-const TEST_CSRF_TOKEN = 'headset-test-token';
+use Livewire\Features\SupportTesting\Testable;
+use Livewire\Livewire;
 
 function validHeadsetPayload(array $overrides = []): array
 {
     return array_merge([
-        '_token' => TEST_CSRF_TOKEN,
         'organization_type' => 'בית ספר / חינוך',
         'use_case' => 'מחשבים ועמדות שמע',
         'quantity' => 250,
@@ -23,15 +17,13 @@ function validHeadsetPayload(array $overrides = []): array
         'company_name' => 'מכללת נס',
         'email' => 'lead@example.com',
         'phone' => '050-1234567',
-        'privacy' => '1',
+        'privacy' => true,
     ], $overrides);
 }
 
-function postHeadset(array $payload)
+function submitHeadsetForm(array $answers): Testable
 {
-    return test()
-        ->withSession(['_token' => TEST_CSRF_TOKEN])
-        ->post(route('headsets.store'), $payload);
+    return Livewire::test('frontend.headset-inquiry-form')->set($answers)->call('submit');
 }
 
 it('renders the landing page', function () {
@@ -44,9 +36,9 @@ it('renders the landing page', function () {
 it('stores a submission, composes the answers and queues the notification', function () {
     Mail::fake();
 
-    postHeadset(validHeadsetPayload())
-        ->assertRedirect(route('headsets.index'))
-        ->assertSessionHas('success');
+    submitHeadsetForm(validHeadsetPayload())
+        ->assertHasNoErrors()
+        ->assertSee('הבקשה נשלחה בהצלחה!');
 
     $email = Email::sole();
 
@@ -63,7 +55,7 @@ it('stores a submission, composes the answers and queues the notification', func
 it('caps the quantity label at 5000+', function () {
     Mail::fake();
 
-    postHeadset(validHeadsetPayload(['quantity' => 6000]));
+    submitHeadsetForm(validHeadsetPayload(['quantity' => 6000]));
 
     expect(Email::sole()->details)->toContain('כמות אוזניות: 5000+');
 });
@@ -71,7 +63,7 @@ it('caps the quantity label at 5000+', function () {
 it('uses the free-text value when "other" is selected', function () {
     Mail::fake();
 
-    postHeadset(validHeadsetPayload([
+    submitHeadsetForm(validHeadsetPayload([
         'organization_type' => 'אחר',
         'organization_type_other' => 'עמותה',
     ]));
@@ -80,17 +72,17 @@ it('uses the free-text value when "other" is selected', function () {
 });
 
 it('requires the free-text value when "other" is selected', function () {
-    postHeadset(validHeadsetPayload([
+    submitHeadsetForm(validHeadsetPayload([
         'organization_type' => 'אחר',
         'organization_type_other' => '',
-    ]))->assertSessionHasErrors('organization_type_other');
+    ]))->assertHasErrors('organization_type_other');
 
     expect(Email::count())->toBe(0);
 });
 
 it('validates required fields and privacy consent', function () {
-    postHeadset(['_token' => TEST_CSRF_TOKEN])
-        ->assertSessionHasErrors([
+    submitHeadsetForm(['quantity' => 0])
+        ->assertHasErrors([
             'organization_type',
             'use_case',
             'quantity',
@@ -106,9 +98,9 @@ it('validates required fields and privacy consent', function () {
 });
 
 it('rejects options outside the allowed list', function () {
-    postHeadset(validHeadsetPayload([
+    submitHeadsetForm(validHeadsetPayload([
         'priority' => 'משהו אחר לגמרי',
-    ]))->assertSessionHasErrors('priority');
+    ]))->assertHasErrors('priority');
 
     expect(Email::count())->toBe(0);
 });

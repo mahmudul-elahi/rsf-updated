@@ -5,14 +5,18 @@
     $defaultImage = $settings['og_image'] ?? null;
     $defaultImage = filled($defaultImage) ? \Illuminate\Support\Str::start($defaultImage, 'storage/') : 'frontend/img/social-default.jpg';
     $socialImage = asset(($seoImage ?? null) ?: $defaultImage);
+    // Each page of a long list is its own address for search engines; searches point to the full list
+    $listPage = request()->routeIs('*.all', 'accessibility.index') ? (int) request()->query('page', '1') : 1;
+    $canonicalUrl = url()->current().($listPage > 1 ? '?page='.$listPage : '');
 @endphp
+<link rel="canonical" href="{{ $canonicalUrl }}">
 <meta name="description" content="{{ $socialDescription }}">
-    <meta property="og:type" content="{{ $seoType ?? 'website' }}">
-    <meta property="og:title" content="{{ $socialTitle }}">
-    <meta property="og:description" content="{{ $socialDescription }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ $socialImage }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $socialTitle }}">
-    <meta name="twitter:description" content="{{ $socialDescription }}">
-    <meta name="twitter:image" content="{{ $socialImage }}">
+<meta property="og:type" content="{{ $seoType ?? 'website' }}">
+<meta property="og:title" content="{{ $socialTitle }}">
+<meta property="og:description" content="{{ $socialDescription }}">
+<meta property="og:url" content="{{ $canonicalUrl }}">
+<meta property="og:image" content="{{ $socialImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $socialTitle }}">
+<meta name="twitter:description" content="{{ $socialDescription }}">
+<meta name="twitter:image" content="{{ $socialImage }}">

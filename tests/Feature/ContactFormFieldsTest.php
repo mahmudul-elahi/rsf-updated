@@ -46,16 +46,22 @@ it('hides switched off fields and accepts the form without them', function () {
     expect(Email::sole())->company_name->toBeNull()->details->toBe('')->phone->toBe('050-0000000');
 });
 
-it('uses the same fields when the form is sent without JavaScript', function () {
+it('accepts only a name and an email when the other fields are off', function () {
     showContactFields([]);
 
-    $this->post(route('contact.store'), ['full_name' => 'ישראל', 'email' => 'visitor@example.com'])->assertSessionHasNoErrors();
+    Livewire::test('frontend.contact-form')
+        ->call('requestPrivacyConfirmation')
+        ->assertHasErrors(['full_name', 'email'])
+        ->set(['full_name' => 'ישראל', 'email' => 'visitor@example.com'])
+        ->call('requestPrivacyConfirmation')
+        ->assertHasNoErrors()
+        ->call('send');
 
     expect(Email::count())->toBe(1);
 });
 
-it('still requires a name and an email', function () {
-    showContactFields([]);
+it('does not send before the privacy terms are confirmed', function () {
+    Livewire::test('frontend.contact-form')->call('send')->assertForbidden();
 
-    $this->post(route('contact.store'), [])->assertSessionHasErrors(['full_name', 'email']);
+    expect(Email::count())->toBe(0);
 });

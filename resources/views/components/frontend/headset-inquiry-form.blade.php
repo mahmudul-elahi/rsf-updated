@@ -6,12 +6,6 @@ use Livewire\Component;
 
 new class extends Component
 {
-    public array $organizationTypes = StoreHeadsetInquiry::ORGANIZATION_TYPES;
-
-    public array $useCases = StoreHeadsetInquiry::USE_CASES;
-
-    public array $priorities = StoreHeadsetInquiry::PRIORITIES;
-
     public string $organization_type = '';
 
     public string $organization_type_other = '';
@@ -36,11 +30,6 @@ new class extends Component
 
     public ?string $success = null;
 
-    public function selectQuantity(int $quantity): void
-    {
-        $this->quantity = min(max($quantity, 10), 5000);
-    }
-
     public function submit(StoreHeadsetInquiry $submission): void
     {
         $validated = $this->validate([
@@ -63,7 +52,6 @@ new class extends Component
         $this->reset(['organization_type', 'organization_type_other', 'use_case', 'use_case_other', 'priority', 'full_name', 'company_name', 'email', 'phone', 'privacy']);
         $this->quantity = 100;
     }
-
 };
 ?>
 
@@ -86,49 +74,44 @@ new class extends Component
                 <div class="alert alert-danger" role="alert">אנא השלימו את כל השדות המסומנים כדי שנוכל לשלוח את הבקשה.</div>
             @endif
 
-            <form action="{{ route('headsets.store') }}" method="post" wire:submit="submit" id="headsetForm" novalidate>
-                @csrf
+            <form method="post" wire:submit="submit" id="headsetForm" novalidate>
                 <div class="headset-question @error('organization_type') has-error @enderror" data-group="organization_type">
                     <h3 class="headset-question-title"><span class="headset-question-num">1</span>באיזה סוג ארגון אתם עובדים?</h3>
                     <div class="headset-options">
-                        @foreach ($organizationTypes as $option)
-                            <label class="headset-option {{ $organization_type === $option ? 'is-selected' : '' }}" wire:key="organization-{{ $loop->index }}">
-                                <input type="radio" name="organization_type" wire:model.live="organization_type" value="{{ $option }}"><span>{{ $option }}</span>
+                        @foreach (StoreHeadsetInquiry::ORGANIZATION_TYPES as $option)
+                            <label class="headset-option" wire:key="organization-{{ $loop->index }}">
+                                <input type="radio" name="organization_type" wire:model="organization_type" value="{{ $option }}"><span>{{ $option }}</span>
                             </label>
                         @endforeach
                     </div>
-                    @if ($organization_type === 'אחר')
-                        <input type="text" name="organization_type_other" wire:model="organization_type_other" class="form-control headset-other-input" placeholder="פרטו את סוג הארגון">
-                    @endif
+                    <input type="text" name="organization_type_other" wire:model="organization_type_other" wire:show="organization_type === 'אחר'" wire:cloak class="form-control headset-other-input" placeholder="פרטו את סוג הארגון" aria-label="פרטו את סוג הארגון">
                     @error('organization_type_other')<div class="text-danger">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="headset-question @error('use_case') has-error @enderror" data-group="use_case">
                     <h3 class="headset-question-title"><span class="headset-question-num">2</span>למה ישמשו האוזניות?</h3>
                     <div class="headset-options">
-                        @foreach ($useCases as $option)
-                            <label class="headset-option {{ $use_case === $option ? 'is-selected' : '' }}" wire:key="use-case-{{ $loop->index }}">
-                                <input type="radio" name="use_case" wire:model.live="use_case" value="{{ $option }}"><span>{{ $option }}</span>
+                        @foreach (StoreHeadsetInquiry::USE_CASES as $option)
+                            <label class="headset-option" wire:key="use-case-{{ $loop->index }}">
+                                <input type="radio" name="use_case" wire:model="use_case" value="{{ $option }}"><span>{{ $option }}</span>
                             </label>
                         @endforeach
                     </div>
-                    @if ($use_case === 'אחר')
-                        <input type="text" name="use_case_other" wire:model="use_case_other" class="form-control headset-other-input" placeholder="פרטו את השימוש">
-                    @endif
+                    <input type="text" name="use_case_other" wire:model="use_case_other" wire:show="use_case === 'אחר'" wire:cloak class="form-control headset-other-input" placeholder="פרטו את השימוש" aria-label="פרטו את השימוש">
                     @error('use_case_other')<div class="text-danger">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="headset-question" data-group="quantity">
                     <h3 class="headset-question-title"><span class="headset-question-num">3</span>כמה אוזניות דרושות?</h3>
-                    <div class="headset-quantity">
-                        <div class="headset-quantity-value"><span><bdi dir="ltr">{{ $quantity >= 5000 ? '5000+' : $quantity }}</bdi></span><small>אוזניות</small></div>
-                        <input type="range" name="quantity" wire:model.live.debounce.200ms="quantity" min="10" max="5000" step="10" class="headset-slider">
+                    <div class="headset-quantity" x-data>
+                        <div class="headset-quantity-value"><span><bdi dir="ltr" wire:text="quantity >= 5000 ? '5000+' : quantity">{{ $quantity >= 5000 ? '5000+' : $quantity }}</bdi></span><small>אוזניות</small></div>
+                        <input type="range" name="quantity" wire:model.number="quantity" min="10" max="5000" step="10" class="headset-slider" aria-label="כמות אוזניות">
                         <div class="headset-slider-scale"><span>10</span><span><bdi dir="ltr">5000+</bdi></span></div>
                         <div class="headset-quick">
-                            <button type="button" class="headset-quick-btn {{ $quantity === 100 ? 'is-active' : '' }}" wire:click="selectQuantity(100)">עד 100</button>
-                            <button type="button" class="headset-quick-btn {{ $quantity === 500 ? 'is-active' : '' }}" wire:click="selectQuantity(500)"><bdi dir="ltr">100–500</bdi></button>
-                            <button type="button" class="headset-quick-btn {{ $quantity === 2000 ? 'is-active' : '' }}" wire:click="selectQuantity(2000)"><bdi dir="ltr">500–2000</bdi></button>
-                            <button type="button" class="headset-quick-btn {{ $quantity === 5000 ? 'is-active' : '' }}" wire:click="selectQuantity(5000)">מעל 2000</button>
+                            <button type="button" class="headset-quick-btn" x-bind:class="{ 'is-active': $wire.quantity == 100 }" x-on:click="$wire.quantity = 100">עד 100</button>
+                            <button type="button" class="headset-quick-btn" x-bind:class="{ 'is-active': $wire.quantity == 500 }" x-on:click="$wire.quantity = 500"><bdi dir="ltr">100–500</bdi></button>
+                            <button type="button" class="headset-quick-btn" x-bind:class="{ 'is-active': $wire.quantity == 2000 }" x-on:click="$wire.quantity = 2000"><bdi dir="ltr">500–2000</bdi></button>
+                            <button type="button" class="headset-quick-btn" x-bind:class="{ 'is-active': $wire.quantity == 5000 }" x-on:click="$wire.quantity = 5000">מעל 2000</button>
                         </div>
                     </div>
                     @error('quantity')<div class="text-danger">{{ $message }}</div>@enderror
@@ -137,9 +120,9 @@ new class extends Component
                 <div class="headset-question @error('priority') has-error @enderror" data-group="priority">
                     <h3 class="headset-question-title"><span class="headset-question-num">4</span>מה חשוב לכם?</h3>
                     <div class="headset-options">
-                        @foreach ($priorities as $option)
-                            <label class="headset-option {{ $priority === $option ? 'is-selected' : '' }}" wire:key="priority-{{ $loop->index }}">
-                                <input type="radio" name="priority" wire:model.live="priority" value="{{ $option }}"><span>{{ $option }}</span>
+                        @foreach (StoreHeadsetInquiry::PRIORITIES as $option)
+                            <label class="headset-option" wire:key="priority-{{ $loop->index }}">
+                                <input type="radio" name="priority" wire:model="priority" value="{{ $option }}"><span>{{ $option }}</span>
                             </label>
                         @endforeach
                     </div>

@@ -5,7 +5,7 @@ namespace App\View\Composers;
 use App\Models\Menu;
 use App\Models\Page;
 use App\Models\Project;
-use App\Models\Setting;
+use App\View\SiteSettings;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
@@ -13,19 +13,13 @@ use Illuminate\View\View;
 class FrontendComposer
 {
     /**
-     * Bind data to the view.
+     * Share the settings and menus with a layout and everything it includes.
      */
     public function compose(View $view): void
     {
-        $settings = $view->getData()['settings'] ?? $view->getFactory()->shared('settings');
+        $settings = $view->getData()['settings'] ?? null;
         if (! is_array($settings)) {
-            $settings = Cache::rememberForever('frontend_settings', function () {
-                if (! Schema::hasTable('settings')) {
-                    return [];
-                }
-
-                return Setting::select('key', 'value')->pluck('value', 'key')->toArray();
-            });
+            $settings = SiteSettings::all();
         }
 
         $pages = $view->getData()['pages'] ?? $view->getFactory()->shared('pages');

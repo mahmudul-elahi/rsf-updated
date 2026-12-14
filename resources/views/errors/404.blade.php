@@ -1,12 +1,4 @@
-@extends('frontend.master')
-
-@section('title', 'העמוד לא נמצא')
-
-@section('robots', 'noindex, follow')
-
-@section('hideEventContact', 'true')
-
-@section('content')
+@component('layouts::app', ['title' => 'העמוד לא נמצא', 'robots' => 'noindex, follow', 'eventContact' => false])
     <section class="product-details-page text-center">
         <div class="container">
             <h1>העמוד לא נמצא</h1>
@@ -14,4 +6,4 @@
             <a class="button button-primary" href="{{ route('home') }}" wire:navigate>חזרה לדף הבית</a>
         </div>
     </section>
-@endsection
+@endcomponent

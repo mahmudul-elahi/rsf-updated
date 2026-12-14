@@ -4,16 +4,12 @@ use App\Mail\TranslationInquiryNotification;
 use App\Models\Email;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
-
-/*
- * This project runs feature tests with the real CSRF middleware enabled.
- */
-const TRANSLATE_TEST_CSRF_TOKEN = 'translate-test-token';
+use Livewire\Features\SupportTesting\Testable;
+use Livewire\Livewire;
 
 function validTranslatePayload(array $overrides = []): array
 {
     return array_merge([
-        '_token' => TRANSLATE_TEST_CSRF_TOKEN,
         'full_name' => 'ישראל ישראלי',
         'company_name' => 'חברת בדיקה',
         'email' => 'lead@example.com',
@@ -23,11 +19,9 @@ function validTranslatePayload(array $overrides = []): array
     ], $overrides);
 }
 
-function postTranslate(array $payload)
+function submitTranslationForm(array $answers): Testable
 {
-    return test()
-        ->withSession(['_token' => TRANSLATE_TEST_CSRF_TOKEN])
-        ->post(route('translate.store'), $payload);
+    return Livewire::test('frontend.translation-inquiry-form')->set($answers)->call('submit');
 }
 
 it('renders the translation landing page', function () {
@@ -35,7 +29,7 @@ it('renders the translation landing page', function () {
         ->assertOk()
         ->assertSee('תרגום סימולטני בזמן אמת')
         ->assertSee('שליחת בקשה')
-        ->assertSee(route('translate.store'), escape: false);
+        ->assertSeeLivewire('frontend.translation-inquiry-form');
 });
 
 it('renders configured social links in the footer', function () {
@@ -66,9 +60,9 @@ it('omits the social links block when no urls are configured', function () {
 it('stores a submission, composes the details and queues the notification', function () {
     Mail::fake();
 
-    postTranslate(validTranslatePayload())
-        ->assertRedirect(route('translate.index'))
-        ->assertSessionHas('success');
+    submitTranslationForm(validTranslatePayload())
+        ->assertHasNoErrors()
+        ->assertSee('הבקשה נשלחה!');
 
     $email = Email::sole();
 
@@ -83,8 +77,8 @@ it('stores a submission, composes the details and queues the notification', func
 });
 
 it('validates required fields', function () {
-    postTranslate(['_token' => TRANSLATE_TEST_CSRF_TOKEN])
-        ->assertSessionHasErrors([
+    submitTranslationForm(['need_type' => ''])
+        ->assertHasErrors([
             'full_name',
             'email',
             'phone',
@@ -95,9 +89,9 @@ it('validates required fields', function () {
 });
 
 it('rejects a need type outside the allowed list', function () {
-    postTranslate(validTranslatePayload([
+    submitTranslationForm(validTranslatePayload([
         'need_type' => 'משהו אחר לגמרי',
-    ]))->assertSessionHasErrors('need_type');
+    ]))->assertHasErrors('need_type');
 
     expect(Email::count())->toBe(0);
 });

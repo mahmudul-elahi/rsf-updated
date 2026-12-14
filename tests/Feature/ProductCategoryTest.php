@@ -25,7 +25,7 @@ it('shows a renamed and reordered category on the products page', function () {
         ->put(route('product-categories.update', $first), ['name' => 'שם מעודכן', 'sort_order' => 3])
         ->assertSessionHasNoErrors();
 
-    Livewire::test('frontend.product-search')->assertSeeInOrder(['שנייה', 'שם מעודכן'])->assertDontSee('ראשונה');
+    Livewire::test('pages::products.index')->assertSeeInOrder(['שנייה', 'שם מעודכן'])->assertDontSee('ראשונה');
 });
 
 it('keeps the order and accepts the same name when only the category is saved again', function () {
@@ -45,7 +45,7 @@ it('keeps the products of a deleted category under the other solutions', functio
     $this->actingAs(admin())->delete(route('product-categories.destroy', $category));
 
     expect($product->fresh()->product_category_id)->toBeNull();
-    Livewire::test('frontend.product-search')->assertSeeInOrder(['פתרונות נוספים', 'מוצר שנשאר'])->assertDontSee('קטגוריה למחיקה');
+    Livewire::test('pages::products.index')->assertSeeInOrder(['פתרונות נוספים', 'מוצר שנשאר'])->assertDontSee('קטגוריה למחיקה');
 });
 
 it('rejects a missing or repeated name and a negative order', function () {

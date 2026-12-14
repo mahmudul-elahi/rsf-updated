@@ -7,6 +7,7 @@ use App\Models\Page;
 use App\Models\Project;
 use App\Models\Setting;
 use App\View\Composers\FrontendComposer;
+use App\View\SiteSettings;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -31,25 +32,17 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         Paginator::useBootstrapFive();
 
-        // Bind FrontendComposer to all frontend views
-        View::composer('frontend.*', FrontendComposer::class);
+        // Bind FrontendComposer to the public layouts; their partials inherit the data
+        View::composer('layouts::*', FrontendComposer::class);
 
         // Share cached settings with backend and auth layouts for logo/name
         View::composer(['backend.*', 'auth.*'], function ($view) {
-            $settings = Cache::rememberForever('frontend_settings', function () {
-                if (! Schema::hasTable('settings')) {
-                    return [];
-                }
-
-                return Setting::select('key', 'value')->pluck('value', 'key')->toArray();
-            });
-
-            $view->with('settings', $settings);
+            $view->with('settings', SiteSettings::all());
         });
 
         // Invalidate caches on model mutation
-        Setting::saved(fn () => Cache::forget('frontend_settings'));
-        Setting::deleted(fn () => Cache::forget('frontend_settings'));
+        Setting::saved(fn () => Cache::forget(SiteSettings::CACHE_KEY));
+        Setting::deleted(fn () => Cache::forget(SiteSettings::CACHE_KEY));
 
         Page::saved(fn () => Cache::forget('frontend_pages'));
         Page::deleted(fn () => Cache::forget('frontend_pages'));

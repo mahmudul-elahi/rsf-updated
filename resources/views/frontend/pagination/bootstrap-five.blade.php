@@ -1,6 +1,3 @@
-<div>
-    <!-- The only way to do great work is to love what you do. - Steve Jobs -->
-</div>
 @if ($paginator->hasPages())
     <nav class="d-flex justify-items-center justify-content-between" aria-label="ניווט בין עמודים">
         <div class="d-flex justify-content-between flex-fill d-sm-none">

@@ -5,6 +5,6 @@
 <link rel="stylesheet" href="{{ asset('frontend/lib/bootstrap/css/bootstrap.rtl.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/bootstrap-icons/bootstrap-icons.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}" />
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.17/dist/lenis.css">
+<link rel="stylesheet" href="{{ asset('frontend/lib/lenis/lenis.css') }}">
 <link rel="stylesheet" href="{{ asset('frontend/css/style.css').'?v='.filemtime(public_path('frontend/css/style.css')) }}" />
 <link rel="stylesheet" href="{{ asset('frontend/css/responsive.css').'?v='.filemtime(public_path('frontend/css/responsive.css')) }}">
