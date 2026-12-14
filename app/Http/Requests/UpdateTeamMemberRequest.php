@@ -22,7 +22,7 @@ class UpdateTeamMemberRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'role' => ['nullable', 'required_if_accepted:is_published', 'string', 'max:255'],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'summary' => ['nullable', 'required_if_accepted:is_published', 'string', 'max:1000'],
             'background' => ['nullable', 'string'],
             'expertise' => ['nullable', 'string', 'max:2000'],

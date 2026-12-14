@@ -23,7 +23,7 @@ class StoreProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => 'required|image|mimes:jpg,png,jpeg,gif,webp|max:2048',
+            'image' => 'required|image|mimes:jpg,png,jpeg,gif,webp|max:10240',
             'title' => 'required|string|max:255',
             'description' => 'required',
             'is_featured' => 'sometimes|boolean',

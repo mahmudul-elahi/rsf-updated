@@ -37,7 +37,7 @@
             <div class="mb-3">
                 <label for="image" class="form-label">Project Image</label>
                 <input type="file" name="image" id="image" class="dropify @error('image') is-invalid @enderror"
-                    data-default-file="{{ asset($project->image) }}" data-max-file-size="2M"
+                    data-default-file="{{ asset($project->image) }}" data-max-file-size="10M"
                     data-allowed-file-extensions="jpg png jpeg gif webp">
 
                 @error('image')

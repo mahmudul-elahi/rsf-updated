@@ -36,7 +36,7 @@
             <div class="mb-3">
                 <label for="image" class="form-label">Blog Image</label>
                 <input type="file" name="image" id="image" class="dropify @error('image') is-invalid @enderror"
-                    data-max-file-size="2M" data-allowed-file-extensions="jpg png jpeg gif webp">
+                    data-max-file-size="10M" data-allowed-file-extensions="jpg png jpeg gif webp">
                 @error('image')
                     <div class="text-danger mt-1">{{ $message }}</div>
                 @enderror

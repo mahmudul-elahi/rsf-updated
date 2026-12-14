@@ -26,12 +26,12 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:10240',
             'heading' => 'required|string|max:255',
             'product_category_id' => ['nullable', 'integer', Rule::exists('product_categories', 'id')],
             'summary' => 'nullable|string|max:255',
             'gallery' => 'nullable|array|max:6',
-            'gallery.*' => 'image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'gallery.*' => 'image|mimes:jpg,jpeg,png,webp,gif|max:10240',
             ...$this->questionRules(max: 3),
             'description' => 'required|string',
             'meta_title' => 'nullable|string|max:255',

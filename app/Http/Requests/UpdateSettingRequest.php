@@ -30,7 +30,7 @@ class UpdateSettingRequest extends FormRequest
             'accessibility_title' => ['nullable', 'string', 'max:150'],
             'accessibility_intro' => ['nullable', 'string', 'max:1500'],
             'accessibility_solutions' => ['nullable', 'string', 'max:2000'],
-            'site_logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:2048'],
+            'site_logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:10240'],
             'site_favicon' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,svg,ico', 'max:2048'],
             'contact_phone' => ['nullable', 'string', 'max:255'],
             'whatsapp_number' => ['nullable', 'string', 'max:255'],
@@ -42,7 +42,7 @@ class UpdateSettingRequest extends FormRequest
             'seo_title' => ['nullable', 'string', 'max:255'],
             'seo_keywords' => ['nullable', 'string', 'max:255'],
             'seo_description' => ['nullable', 'string'],
-            'og_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'og_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
             'maintenance_mode' => ['nullable', 'in:true,false,0,1'],
         ];
     }

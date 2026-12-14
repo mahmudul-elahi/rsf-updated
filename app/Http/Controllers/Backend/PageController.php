@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePageRequest;
 use App\Http\Requests\UpdatePageRequest;
@@ -11,6 +12,8 @@ use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     public function index()
     {
         $pages = Page::latest()->paginate(10);
@@ -36,7 +39,7 @@ class PageController extends Controller
         $data['slug'] = $this->generateUniqueSlug($request->title);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
-            $path = $request->file('image')->store('pages', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'pages');
             $data['image'] = 'storage/'.$path;
         }
 
@@ -82,7 +85,7 @@ class PageController extends Controller
                 Storage::disk('public')->delete(Str::after($page->image, 'storage/'));
             }
 
-            $path = $request->file('image')->store('pages', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'pages');
             $data['image'] = 'storage/'.$path;
         }
 

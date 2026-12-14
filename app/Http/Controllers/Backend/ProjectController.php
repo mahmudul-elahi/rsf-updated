@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
@@ -11,6 +12,8 @@ use Illuminate\Support\Str;
 
 class ProjectController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     public function index()
     {
         $projects = Project::latest()->paginate(10);
@@ -30,7 +33,7 @@ class ProjectController extends Controller
         $data['slug'] = $this->generateUniqueSlug($request->title);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
-            $path = $request->file('image')->store('projects', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'projects');
             $data['image'] = 'storage/'.$path;
         }
 
@@ -67,7 +70,7 @@ class ProjectController extends Controller
                 Storage::disk('public')->delete(str_replace('storage/', '', $project->image));
             }
 
-            $path = $request->file('image')->store('projects', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'projects');
             $data['image'] = 'storage/'.$path;
         }
 

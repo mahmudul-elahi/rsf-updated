@@ -65,7 +65,7 @@
                             <label for="avatar" class="form-label fw-semibold">Profile Photo</label>
                             <input type="file" name="avatar" id="avatar" accept="image/*"
                                 class="form-control @error('avatar') is-invalid @enderror">
-                            <div class="form-text">JPG, PNG or WebP — max 2MB</div>
+                            <div class="form-text">JPG, PNG or WebP — max 10MB</div>
                             @error('avatar')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreClientRequest;
 use App\Http\Requests\UpdateClientRequest;
@@ -13,6 +14,8 @@ use Illuminate\Support\Str;
 
 class ClientController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     public function index(): View
     {
         $clients = Client::ordered()->get();
@@ -26,7 +29,7 @@ class ClientController extends Controller
         $data['sort_order'] ??= Client::max('sort_order') + 1;
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = 'storage/'.$request->file('logo')->store('clients', 'public');
+            $data['logo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('logo'), 'clients');
         }
 
         Client::create($data);
@@ -44,7 +47,7 @@ class ClientController extends Controller
                 Storage::disk('public')->delete(Str::after($client->logo, 'storage/'));
             }
 
-            $data['logo'] = 'storage/'.$request->file('logo')->store('clients', 'public');
+            $data['logo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('logo'), 'clients');
         }
 
         $client->update($data);

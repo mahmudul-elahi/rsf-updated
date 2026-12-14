@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
@@ -13,6 +14,8 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     public function index()
     {
         $products = Product::latest()->paginate(10);
@@ -34,7 +37,7 @@ class ProductController extends Controller
         $data['slug'] = $this->generateUniqueSlug($request->heading);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
-            $path = $request->file('image')->store('products', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'products');
             $data['image'] = 'storage/'.$path;
         }
 
@@ -79,7 +82,7 @@ class ProductController extends Controller
                 }
             }
 
-            $path = $request->file('image')->store('products', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'products');
             $data['image'] = 'storage/'.$path;
         }
 
@@ -125,7 +128,7 @@ class ProductController extends Controller
      */
     private function storeGallery(array $images): array
     {
-        return array_map(fn (UploadedFile $image): string => 'storage/'.$image->store('products', 'public'), array_values($images));
+        return array_map(fn (UploadedFile $image): string => 'storage/'.$this->storeUploadedImage->handle($image, 'products'), array_values($images));
     }
 
     private function generateUniqueSlug(string $heading, ?int $ignoreId = null): string

@@ -39,7 +39,7 @@
     @endif
     <input type="file" name="gallery[]" id="gallery" multiple accept="image/*"
         class="form-control @if ($errors->has('gallery') || $errors->has('gallery.*')) is-invalid @endif">
-    <small class="form-text text-muted">Shown beside the topics of the product page, in this order. Up to 6 images per upload, 2 MB each.</small>
+    <small class="form-text text-muted">Shown beside the topics of the product page, in this order. Up to 6 images per upload, 10 MB each.</small>
     @if ($errors->has('gallery') || $errors->has('gallery.*'))
         <div class="invalid-feedback">{{ $errors->first('gallery') ?: $errors->first('gallery.*') }}</div>
     @endif

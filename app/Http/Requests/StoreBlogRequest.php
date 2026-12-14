@@ -21,7 +21,7 @@ class StoreBlogRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:10240',
             'author_id' => ['nullable', Rule::exists('team_members', 'id')->where('has_profile', true)],
             'heading' => 'required|string|max:255',
             'description' => 'required|string',

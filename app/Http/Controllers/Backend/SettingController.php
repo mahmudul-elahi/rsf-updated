@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateSettingRequest;
 use App\Models\Setting;
@@ -12,6 +13,8 @@ use Illuminate\Support\Str;
 
 class SettingController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     /**
      * Display a listing of the resource.
      */
@@ -41,7 +44,11 @@ class SettingController extends Controller
                         }
                     }
 
-                    $path = $request->file($key)->store('settings', 'public');
+                    $path = match ($key) {
+                        'site_favicon' => $request->file($key)->store('settings', 'public'),
+                        'og_image' => $this->storeUploadedImage->handle($request->file($key), 'settings', 'jpg'),
+                        default => $this->storeUploadedImage->handle($request->file($key), 'settings'),
+                    };
 
                     Setting::updateOrCreate(
                         ['key' => $key],

@@ -26,12 +26,12 @@ class UpdateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:10240',
             'heading' => 'required|string|max:255',
             'product_category_id' => ['nullable', 'integer', Rule::exists('product_categories', 'id')],
             'summary' => 'nullable|string|max:255',
             'gallery' => 'nullable|array|max:6',
-            'gallery.*' => 'image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'gallery.*' => 'image|mimes:jpg,jpeg,png,webp,gif|max:10240',
             'remove_gallery' => 'nullable|array',
             'remove_gallery.*' => 'string',
             ...$this->questionRules(max: 3),

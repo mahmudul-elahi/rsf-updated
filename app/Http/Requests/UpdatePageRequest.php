@@ -26,7 +26,7 @@ class UpdatePageRequest extends FormRequest
             'related_items.*' => ['nullable', Rule::in(ContentLink::keys(['product', 'blog']))],
             'show_contact' => ['sometimes', 'boolean'],
             'redirect_to' => ['nullable', Rule::in(ContentLink::keys(['page', 'blog', 'product'], $this->route('page')))],
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:10240',
             'schema_type' => ['sometimes', 'required', Rule::enum(PageSchemaType::class)],
             ...$this->questionRules(max: 100),
             'meta_title' => 'nullable|string|max:255',

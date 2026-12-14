@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreBlogRequest;
 use App\Http\Requests\UpdateBlogRequest;
@@ -13,6 +14,8 @@ use Illuminate\Support\Str;
 
 class BlogController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     public function index()
     {
         $blogs = Blog::latest()->paginate(10);
@@ -33,7 +36,7 @@ class BlogController extends Controller
         $data['slug'] = $this->generateUniqueSlug($request->heading);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
-            $path = $request->file('image')->store('blogs', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'blogs');
             $data['image'] = 'storage/'.$path;
         }
 
@@ -74,7 +77,7 @@ class BlogController extends Controller
                 Storage::disk('public')->delete(Str::after($blog->image, 'storage/'));
             }
 
-            $path = $request->file('image')->store('blogs', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'blogs');
             $data['image'] = 'storage/'.$path;
         }
 

@@ -46,7 +46,7 @@
                 @endif
 
                 <input type="file" name="image" class="dropify @error('image') is-invalid @enderror"
-                    data-max-file-size="2M" data-allowed-file-extensions="jpg png jpeg gif webp">
+                    data-max-file-size="10M" data-allowed-file-extensions="jpg png jpeg gif webp">
 
                 @error('image')
                     <div class="text-danger mt-1">{{ $message }}</div>

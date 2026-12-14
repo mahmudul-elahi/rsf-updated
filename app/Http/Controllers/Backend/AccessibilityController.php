@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAccessibilityRequest;
 use App\Http\Requests\UpdateAccessibilityRequest;
@@ -11,6 +12,8 @@ use Illuminate\Support\Str;
 
 class AccessibilityController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     /**
      * Display a listing of the resource.
      */
@@ -48,7 +51,7 @@ class AccessibilityController extends Controller
         $data['slug'] = $slug;
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
-            $path = $request->file('image')->store('accessibilities', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'accessibilities');
             $data['image'] = 'storage/'.$path;
         }
 
@@ -109,7 +112,7 @@ class AccessibilityController extends Controller
                 Storage::disk('public')->delete($oldImagePath);
             }
 
-            $path = $request->file('image')->store('accessibilities', 'public');
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'accessibilities');
             $data['image'] = 'storage/'.$path;
         }
 

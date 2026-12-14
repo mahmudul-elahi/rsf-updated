@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreTeamMemberRequest;
 use App\Http\Requests\UpdateTeamMemberRequest;
@@ -13,6 +14,8 @@ use Illuminate\Support\Str;
 
 class TeamMemberController extends Controller
 {
+    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+
     public function index(): View
     {
         $members = TeamMember::ordered()->withCount('blogs')->get();
@@ -32,7 +35,7 @@ class TeamMemberController extends Controller
         $data['slug'] = $this->generateUniqueSlug($data['name']);
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = 'storage/'.$request->file('photo')->store('team', 'public');
+            $data['photo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('photo'), 'team');
         }
 
         TeamMember::create($data);
@@ -59,7 +62,7 @@ class TeamMemberController extends Controller
                 Storage::disk('public')->delete(Str::after($teamMember->photo, 'storage/'));
             }
 
-            $data['photo'] = 'storage/'.$request->file('photo')->store('team', 'public');
+            $data['photo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('photo'), 'team');
         }
 
         $teamMember->update($data);
