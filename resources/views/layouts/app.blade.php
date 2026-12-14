@@ -10,6 +10,7 @@
     'modifiedAt' => null,
     'schema' => [],
     'eventContact' => true,
+    'showProjects' => true,
 ])
 
 @php

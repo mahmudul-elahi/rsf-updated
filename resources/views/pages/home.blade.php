@@ -4,6 +4,7 @@ use App\Enums\ClientType;
 use App\Models\Client;
 use App\Models\Page;
 use App\Models\Product;
+use App\Models\Project;
 use App\View\Excerpt;
 use App\View\HomepageContent;
 use App\View\ImageSize;
@@ -21,7 +22,9 @@ new class extends Component
         return $this->view([
             'homepage' => HomepageContent::from($settings),
             'products' => Product::latest()->take(3)->get(),
+            'projects' => Project::orderByDesc('is_featured')->latest()->take(3)->get(),
             'rentalPage' => Page::where('slug', 'השכרת-מערכות')->first(),
+            'visitorPage' => Page::where('slug', 'חוויית-מבקר')->first(),
             'clients' => Client::ordered()->where('type', ClientType::CLIENT)->get(),
         ])->layoutData([
             'schema' => [
@@ -29,6 +32,7 @@ new class extends Component
                     'about' => ['@id' => url('/').'#organization'],
                 ]),
             ],
+            'showProjects' => false,
         ]);
     }
 };
@@ -66,23 +70,45 @@ new class extends Component
 
     <x-frontend.client-logos :title="$homepage['clients_title']" :clients="$clients" />
 
+    @if ($projects->isNotEmpty())
+        <section class="home-projects" dir="rtl">
+            <div class="container">
+                <div class="product-heading">
+                    <h2>פרויקטים</h2>
+                    <a class="button button-outline-primary" href="{{ route('projects.all') }}" wire:navigate>לכל הפרויקטים</a>
+                </div>
+
+                <div class="home-projects-list">
+                    @foreach ($projects as $project)
+                        <a href="{{ route('projects.show_detail', $project) }}" class="home-project" wire:navigate>
+                            <img src="{{ asset($project->image) }}" {{ ImageSize::attributes($project->image) }} alt="" loading="lazy">
+                            <h3>{{ $project->title }}</h3>
+                            <p>{{ $project->meta_description ?: Excerpt::fromHtml($project->description, 160) }}</p>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     @if ($homepage['summary'] !== '' || $homepage['advantages'] !== [])
-        <section class="home-overview" dir="rtl">
+        <section class="home-overview home-why" dir="rtl">
             <div class="container">
                 @if ($homepage['summary'] !== '')
                     <p class="home-summary">{{ $homepage['summary'] }}</p>
                 @endif
 
                 @if ($homepage['advantages'] !== [])
-                    <h2>{{ $homepage['advantages_title'] }}</h2>
-                    <div class="advantages">
-                        @foreach ($homepage['advantages'] as $advantage)
-                            <div class="advantage">
-                                <i class="bi bi-check2-circle" aria-hidden="true"></i>
-                                <h3>{{ $advantage['title'] }}</h3>
-                                <p>{{ $advantage['text'] ?? '' }}</p>
-                            </div>
-                        @endforeach
+                    <div class="home-split">
+                        <h2>{{ $homepage['advantages_title'] }}</h2>
+                        <div class="home-why-list">
+                            @foreach ($homepage['advantages'] as $advantage)
+                                <div>
+                                    <h3>{{ $advantage['title'] }}</h3>
+                                    <p>{{ $advantage['text'] ?? '' }}</p>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 @endif
             </div>
@@ -93,7 +119,7 @@ new class extends Component
         <div class="container">
             <div class="product-heading">
                 <h2>מוצרים</h2>
-                <a class="button button-primary" href="{{ route('products.all') }}" wire:navigate>צפה בהכל</a>
+                <a class="button button-outline-primary" href="{{ route('products.all') }}" wire:navigate>לכל המוצרים</a>
             </div>
 
             <div class="row g-4">
@@ -105,7 +131,7 @@ new class extends Component
                             </div>
                             <h3>{{ $product->heading }}</h3>
                             <p>{{ $product->summary ?: Excerpt::fromHtml($product->description, 110) }}</p>
-                            <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                            <a href="{{ route('products.show_detail', $product) }}" class="button button-outline-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 @empty
@@ -134,18 +160,19 @@ new class extends Component
 
                 <div class="col-md-6">
                     <div class="d-flex flex-column justify-content-between h-100 w-100">
-                        <div class="item item-2">
-                            <a href="{{ route('products.all') }}" class="full-href" wire:navigate>
-                                <div class="d-flex align-items-end justify-content-between w-100">
-                                    <span class="tile-title">מוצרים</span>
+                        @if ($visitorPage)
+                            <div class="item item-2 item-visitors">
+                                <a href="{{ route('pages.show_detail', $visitorPage) }}" class="full-href" wire:navigate>
+                                    <div class="d-flex align-items-end justify-content-between w-100">
+                                        <span class="tile-title">חוויית המבקר</span>
 
-                                    <div class="button-rounded button-rounded-sm button-rounded-primary">
-                                        <i class="bi bi-arrow-left-short"></i>
+                                        <div class="button-rounded button-rounded-sm button-rounded-primary">
+                                            <i class="bi bi-arrow-left-short"></i>
+                                        </div>
                                     </div>
-                                </div>
-                            </a>
-                        </div>
-
+                                </a>
+                            </div>
+                        @endif
 
                         <div class="item item-3">
                             <a href="{{ $rentalPage ? route('pages.show_detail', $rentalPage) : '#' }}" class="full-href" @if ($rentalPage) wire:navigate @endif>
@@ -166,5 +193,5 @@ new class extends Component
         </div>
     </section>
 
-    <x-frontend.faq :title="$homepage['faq_title']" :items="$homepage['faq']" />
+    <x-frontend.faq class="home-faq" :title="$homepage['faq_title']" :items="$homepage['faq']" />
 </div>

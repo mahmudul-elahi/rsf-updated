@@ -7,7 +7,6 @@ use App\View\SiteSettings;
 use App\View\StructuredData;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -65,7 +64,7 @@ new class extends Component
         <div class="product-heading">
             <div>
                 <h1>הפרויקטים שלנו</h1>
-                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">פרויקט</li></ol></nav>
+                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">פרויקטים</li></ol></nav>
             </div>
             <div class="product-search">
                 <input type="search" class="form-control form-control-lg" wire:model.live.debounce.300ms="search" placeholder="חיפוש לפי שם פרויקט..." autocomplete="off" aria-label="חיפוש פרויקטים">
@@ -80,7 +79,7 @@ new class extends Component
                 <div class="products-item" dir="rtl" wire:key="project-{{ $project->id }}">
                     <div class="row g-5 align-items-center">
                         <div class="col-md-7 order-2 {{ $isEven ? 'order-md-2' : 'order-md-1' }}">
-                            <h3>{{ Str::limit($project->title, 25) }}</h3>
+                            <h3>{{ $project->title }}</h3>
                             <p>{{ Excerpt::fromHtml($project->description, 150, '...') }}</p>
                             <div class="text-center text-md-start">
                                 <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>

@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Page;
 use App\Models\Product;
+use App\Models\Project;
 use App\Models\Setting;
 use App\View\HomepageContent;
 
@@ -91,4 +93,29 @@ it('shows the saved texts in the admin form', function () {
     $this->actingAs(admin())->put(route('homepage.update'), homepageInput());
 
     $this->get(route('homepage.edit'))->assertOk()->assertSee('value="כותרת חדשה"', false)->assertSee('value="שאלה חדשה?"', false);
+});
+
+it('shows three projects with full titles and puts the featured ones first', function () {
+    $title = 'סיור קולי בקריית המוזיאונים פתח תקווה';
+    Project::factory()->create(['title' => $title, 'is_featured' => true, 'created_at' => now()->subYear()]);
+    Project::factory()->count(3)->sequence(fn ($sequence) => ['title' => "פרויקט רגיל {$sequence->index}"])->create(['is_featured' => false]);
+
+    $html = $this->get(route('home'))->assertSeeInOrder(['home-projects', $title, 'פרויקט רגיל'], false)->getContent();
+
+    expect(substr_count($html, 'class="home-project"'))->toBe(3)
+        ->and($html)->not->toContain('class="event-item"');
+});
+
+it('links to the visitor experience page only when it exists', function () {
+    $this->get(route('home'))->assertDontSee('item-visitors', false);
+
+    $page = Page::factory()->create(['slug' => 'חוויית-מבקר']);
+
+    $this->get(route('home'))->assertSeeInOrder(['item-visitors', route('pages.show_detail', $page)], false);
+});
+
+it('keeps the projects beside the contact form on other pages', function () {
+    Project::factory()->create(['title' => 'סיור קולי בקריית המוזיאונים פתח תקווה']);
+
+    $this->get(route('blogs.all'))->assertSeeInOrder(['class="event-item"', 'סיור קולי בקריית המוזיאונים פתח תקווה', 'eventContactForm'], false);
 });

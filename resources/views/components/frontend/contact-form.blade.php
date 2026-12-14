@@ -71,7 +71,9 @@ new class extends Component
 @php($fields = array_keys($this->rules()))
 
 <div class="contact-form-section" dir="rtl">
-    <h2>{{ $title }}</h2>
+    @if ($title !== '')
+        <h2>{{ $title }}</h2>
+    @endif
 
     @if ($intro !== '')
         <p class="contact-form-intro">{{ $intro }}</p>

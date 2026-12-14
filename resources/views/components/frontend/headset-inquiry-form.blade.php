@@ -141,7 +141,7 @@ new class extends Component
                     </div>
                     <div class="form-check headset-privacy">
                         <input class="form-check-input @error('privacy') is-invalid @enderror" type="checkbox" name="privacy" value="1" wire:model="privacy" id="headset_privacy">
-                        <label class="form-check-label" for="headset_privacy">אני מאשר/ת את <a href="{{ route('contact.index') }}" wire:navigate>מדיניות הפרטיות</a> ואת עיבוד המידע שמסרתי לצורך יצירת קשר ומתן שירות.</label>
+                        <label class="form-check-label" for="headset_privacy">אני מאשר/ת את <a href="{{ route('pages.show_detail', 'פרטיות') }}" target="_blank">מדיניות הפרטיות</a> ואת עיבוד המידע שמסרתי לצורך יצירת קשר ומתן שירות.</label>
                         @error('privacy')<div class="text-danger">{{ $message }}</div>@enderror
                     </div>
                 </div>

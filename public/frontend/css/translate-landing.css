@@ -236,8 +236,8 @@ body.translate-landing {
 
 .caption-tag {
     font-family: var(--font-family);
-    font-size: 0.68rem;
-    color: rgba(247, 243, 236, 0.45);
+    font-size: 0.8rem;
+    color: rgba(247, 243, 236, 0.8);
     min-width: 38px;
     text-align: left;
     direction: ltr;
@@ -302,11 +302,11 @@ body.translate-landing {
     gap: 10px;
     font-family: var(--font-family);
     font-size: 16px;
-    color: rgba(247, 243, 236, 0.55);
+    color: rgba(247, 243, 236, 0.8);
 }
 
 .caption-foot b {
-    color: var(--amber);
+    color: #7cc4ff;
     font-weight: 500;
 }
 
@@ -329,7 +329,7 @@ body.translate-landing {
 .section-head .tag {
     font-family: var(--font-family);
     font-size: 16px;
-    color: var(--amber);
+    color: var(--ink-soft);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     display: block;
@@ -485,7 +485,7 @@ body.translate-landing {
 }
 
 .how .tag {
-    color: var(--amber);
+    color: #7cc4ff;
 }
 
 .steps {
@@ -502,7 +502,7 @@ body.translate-landing {
 
 .step .step-n {
     font-family: var(--font-family);
-    color: var(--amber);
+    color: #7cc4ff;
     font-size: 0.85rem;
 }
 
@@ -721,7 +721,7 @@ body.translate-landing {
 
 .form-note {
     font-size: 16px;
-    color: #777777;
+    color: #5f6b78;
     margin-top: 10px;
     text-align: center;
 }

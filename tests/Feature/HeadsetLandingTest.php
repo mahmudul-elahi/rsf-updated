@@ -30,7 +30,8 @@ it('renders the landing page', function () {
     $this->get(route('headsets.index'))
         ->assertOk()
         ->assertSee('אוזניות אישיות')
-        ->assertSee('טופס התאמת פתרון');
+        ->assertSee('טופס התאמת פתרון')
+        ->assertSee(route('pages.show_detail', 'פרטיות'));
 });
 
 it('stores a submission, composes the answers and queues the notification', function () {

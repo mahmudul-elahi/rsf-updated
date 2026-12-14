@@ -62,7 +62,7 @@ new #[Layout('layouts::landing')] class extends Component
         <div class="wrap">
             <span class="eyebrow"><span class="dot"></span> המפיץ הרשמי של Nubart TRANSLATE בישראל</span>
             <h1>הדובר מדבר בעברית.<br>הקהל שומע <em>בשפה שלו</em>.<br>בלי דיליי, בלי מתורגמן.</h1>
-            תרגום סימולטני מבוסס AI לכנסים, אירועי חברה והדרכות פנימיות — ביותר מ-35 שפות, בזמן אמת, ישירות לנייד של כל משתתף. תמיכה מקומית בעברית .
+            <p class="lede">תרגום סימולטני מבוסס AI לכנסים, אירועי חברה והדרכות פנימיות — ביותר מ-35 שפות, בזמן אמת, ישירות לנייד של כל משתתף. תמיכה מקומית בעברית.</p>
 
             <div class="caption-rig" aria-hidden="true">
                 <div class="caption-row">

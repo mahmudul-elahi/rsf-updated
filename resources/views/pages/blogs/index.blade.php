@@ -7,7 +7,6 @@ use App\View\SiteSettings;
 use App\View\StructuredData;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -80,7 +79,7 @@ new class extends Component
                     <div class="blog-card">
                         <img src="{{ asset($blog->image) }}" {{ ImageSize::attributes($blog->image) }} alt="{{ $blog->heading }}" class="blog-card-image" loading="lazy">
                         <div class="blog-card-body">
-                            <h3 class="blog-card-title">{{ Str::limit($blog->heading, 60) }}</h3>
+                            <h3 class="blog-card-title">{{ $blog->heading }}</h3>
                             <p class="blog-card-excerpt">{{ Excerpt::fromHtml($blog->description, 120) }}</p>
                             <a href="{{ route('blogs.show_detail', $blog) }}" class="button button-primary w-100" aria-label="לקריאת המאמר: {{ $blog->heading }}" wire:navigate>לקריאת המאמר</a>
                         </div>
