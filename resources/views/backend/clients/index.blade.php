@@ -14,7 +14,7 @@
                 </ol>
             </nav>
             <h2 class="h4">Client Logos</h2>
-            <p class="mb-0">Clients are shown on the homepage and the About page; partners and brands on the About page only. Add only logos RSF has permission to show.</p>
+            <p class="mb-0">Clients are shown on the homepage and the About page; partners and brands on the About page only. A client without a logo is shown by name. Add only logos RSF has permission to show.</p>
         </div>
     </div>
 
@@ -40,7 +40,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-3"><input type="file" name="logo" class="form-control" accept="image/*" aria-label="Logo" required></div>
+                <div class="col-md-3"><input type="file" name="logo" class="form-control" accept="image/*" aria-label="Logo"></div>
                 <div class="col-md-2"><input type="url" name="website" class="form-control" placeholder="Website (optional)" aria-label="Website" value=""></div>
                 <div class="col-md-1"><input type="number" min="0" name="sort_order" class="form-control" placeholder="Order" aria-label="Order" value=""></div>
                 <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Add Client</button></div>
@@ -53,7 +53,11 @@
             <form action="{{ route('clients.update', $client) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
-                <img src="{{ asset($client->logo) }}" alt="{{ $client->name }}" height="48" class="mb-3">
+                @if ($client->logo)
+                    <img src="{{ asset($client->logo) }}" alt="{{ $client->name }}" height="48" class="mb-3">
+                @else
+                    <p class="small text-muted mb-2">No logo yet. The name is shown on the site.</p>
+                @endif
                 <div class="row g-2 align-items-center">
                 <div class="col-md-2"><input type="text" name="name" class="form-control" placeholder="Client name" aria-label="Client name" value="{{ $client->name }}" required></div>
                 <div class="col-md-2">

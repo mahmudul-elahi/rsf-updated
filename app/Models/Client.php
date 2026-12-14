@@ -11,6 +11,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * @method static Builder<static> ordered()
+ */
 class Client extends Model
 {
     /** @use HasFactory<ClientFactory> */
@@ -43,13 +46,19 @@ class Client extends Model
         parent::boot();
 
         static::deleting(function ($client) {
-            Storage::disk('public')->delete(Str::after($client->logo, 'storage/'));
+            if ($client->logo) {
+                Storage::disk('public')->delete(Str::after($client->logo, 'storage/'));
+            }
         });
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     #[Scope]
-    protected function ordered(Builder $query): void
+    protected function ordered(Builder $query): Builder
     {
-        $query->orderBy('sort_order')->orderBy('id');
+        return $query->orderBy('sort_order')->orderBy('id');
     }
 }

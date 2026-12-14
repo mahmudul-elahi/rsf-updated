@@ -24,7 +24,10 @@ class ClientController extends Controller
     {
         $data = $request->validated();
         $data['sort_order'] ??= Client::max('sort_order') + 1;
-        $data['logo'] = 'storage/'.$request->file('logo')->store('clients', 'public');
+
+        if ($request->hasFile('logo')) {
+            $data['logo'] = 'storage/'.$request->file('logo')->store('clients', 'public');
+        }
 
         Client::create($data);
 
@@ -37,7 +40,10 @@ class ClientController extends Controller
         $data['sort_order'] ??= $client->sort_order;
 
         if ($request->hasFile('logo')) {
-            Storage::disk('public')->delete(Str::after($client->logo, 'storage/'));
+            if ($client->logo) {
+                Storage::disk('public')->delete(Str::after($client->logo, 'storage/'));
+            }
+
             $data['logo'] = 'storage/'.$request->file('logo')->store('clients', 'public');
         }
 

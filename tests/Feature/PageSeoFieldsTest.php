@@ -33,7 +33,7 @@ it('saves the SEO fields of a page and prints them on the public page', function
 
     expect($page->schema_type)->toBe(PageSchemaType::SERVICE)
         ->and($page->tags->pluck('name')->all())->toBe(['הדרכה קולית', 'מדריך קולי']);
-    Storage::disk('public')->assertExists(str_replace('storage/', '', $page->image));
+    publicDisk()->assertExists(str_replace('storage/', '', $page->image));
 
     $this->get(route('pages.show_detail', $page))
         ->assertSee('name="keywords" content="הדרכה קולית, מדריך קולי"', false)
@@ -53,7 +53,7 @@ it('replaces the social image and clears the keywords when a page is updated', f
     $page = $page->fresh();
 
     expect($page->tags)->toBeEmpty()->and($page->image)->not->toBe('storage/pages/old.jpg');
-    Storage::disk('public')->assertMissing('pages/old.jpg')->assertExists(str_replace('storage/', '', $page->image));
+    publicDisk()->assertMissing('pages/old.jpg')->assertExists(str_replace('storage/', '', $page->image));
 });
 
 it('keeps the current social image when no new one is uploaded', function () {
@@ -72,7 +72,7 @@ it('deletes the social image with the page', function () {
 
     $this->actingAs(admin())->delete(route('pages.destroy', $page));
 
-    Storage::disk('public')->assertMissing('pages/social.jpg');
+    publicDisk()->assertMissing('pages/social.jpg');
 });
 
 it('rejects an invalid social image and page type', function () {

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Client;
+use Database\Seeders\ClientSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -20,7 +21,7 @@ it('adds a client and shows the logo on the homepage in order', function () {
     ])->assertSessionHasNoErrors();
 
     $client = Client::where('name', 'מוזיאון ראשון')->sole();
-    Storage::disk('public')->assertExists(str_replace('storage/', '', $client->logo));
+    publicDisk()->assertExists(str_replace('storage/', '', $client->logo));
 
     $this->get(route('home'))->assertSeeInOrder(['client-logos', 'alt="מוזיאון ראשון"', 'alt="מוזיאון שני"', 'home-overview'], false);
 });
@@ -34,7 +35,7 @@ it('keeps the logo when only the name changes and removes the old file when it i
     expect($client->fresh())->name->toBe('שם חדש')->logo->toBe('storage/clients/old.png');
 
     $this->put(route('clients.update', $client), ['name' => 'שם חדש', 'logo' => UploadedFile::fake()->image('new.png')]);
-    Storage::disk('public')->assertMissing('clients/old.png')->assertExists(str_replace('storage/', '', $client->fresh()->logo));
+    publicDisk()->assertMissing('clients/old.png')->assertExists(str_replace('storage/', '', $client->fresh()->logo));
 });
 
 it('deletes the logo file with the client', function () {
@@ -44,7 +45,7 @@ it('deletes the logo file with the client', function () {
     $this->actingAs(admin())->delete(route('clients.destroy', $client));
 
     expect(Client::count())->toBe(0);
-    Storage::disk('public')->assertMissing('clients/logo.png');
+    publicDisk()->assertMissing('clients/logo.png');
 });
 
 it('rejects an invalid logo and website', function () {
@@ -59,4 +60,37 @@ it('lists the clients in the admin', function () {
     Client::factory()->create(['name' => 'מוזיאון בדיקה']);
 
     $this->actingAs(admin())->get(route('clients.index'))->assertOk()->assertSee('מוזיאון בדיקה');
+});
+
+it('shows a client without a logo by name until a logo is uploaded', function () {
+    $this->actingAs(admin())->post(route('clients.store'), ['name' => 'בית בדיקה'])->assertSessionHasNoErrors();
+
+    $client = Client::sole();
+    expect($client->logo)->toBeNull();
+
+    $this->get(route('home'))->assertOk()->assertSeeInOrder(['client-logos', 'client-name', 'בית בדיקה'], false);
+    $this->get(route('clients.index'))->assertOk()->assertSee('No logo yet');
+
+    $this->put(route('clients.update', $client), ['name' => 'בית בדיקה', 'logo' => UploadedFile::fake()->image('logo.png')]);
+
+    $this->get(route('home'))->assertSee('alt="בית בדיקה"', false)->assertDontSee('client-name', false);
+});
+
+it('deletes a client without a logo', function () {
+    $client = Client::factory()->create(['logo' => null]);
+
+    $this->actingAs(admin())->delete(route('clients.destroy', $client))->assertSessionHasNoErrors();
+
+    expect(Client::count())->toBe(0);
+});
+
+it('adds the default clients once and keeps their edited details', function () {
+    $this->seed(ClientSeeder::class);
+    $count = Client::count();
+    Client::where('name', 'ראש הנקרה')->update(['sort_order' => 99]);
+
+    $this->seed(ClientSeeder::class);
+
+    expect(Client::count())->toBe($count)
+        ->and(Client::where('name', 'ראש הנקרה')->value('sort_order'))->toBe(99);
 });

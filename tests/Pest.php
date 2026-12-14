@@ -1,6 +1,8 @@
 <?php
 
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /*
@@ -58,4 +60,15 @@ function admin(): User
 function superAdmin(): User
 {
     return admin();
+}
+
+/**
+ * The public disk, typed so editors know its test assertions.
+ */
+function publicDisk(): FilesystemAdapter
+{
+    /** @var FilesystemAdapter $disk */
+    $disk = Storage::disk('public');
+
+    return $disk;
 }

@@ -109,7 +109,7 @@ it('removes chosen gallery images, keeps the rest, and adds new ones', function 
     $gallery = $product->fresh()->gallery;
 
     expect($gallery)->toHaveCount(2)->and($gallery[0])->toBe('storage/products/b.png');
-    Storage::disk('public')
+    publicDisk()
         ->assertMissing('products/a.png')
         ->assertExists(['products/b.png', 'products/other.png', str_replace('storage/', '', $gallery[1])]);
 });
@@ -120,7 +120,7 @@ it('deletes the gallery files with the product', function () {
 
     $this->actingAs(admin())->delete(route('products.destroy', $product));
 
-    Storage::disk('public')->assertMissing('products/a.png');
+    publicDisk()->assertMissing('products/a.png');
 });
 
 it('rejects an unknown group, an invalid image, and an incomplete question', function () {

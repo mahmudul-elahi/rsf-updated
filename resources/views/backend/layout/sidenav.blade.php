@@ -63,14 +63,12 @@
         <ul class="nav flex-column pt-3 pt-md-0">
             <li class="nav-item">
                 <a href="{{ route('dashboard') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon">
-                        @if (!empty($settings['site_logo']))
-                            <img src="{{ asset($settings['site_logo']) }}" height="30" width="30" alt="Logo">
-                        @else
-                            <i class="bi bi-shield-lock-fill fs-5 text-primary"></i>
-                        @endif
-                    </span>
-                    <span class="mt-1 ms-1 sidebar-text">{{ $settings['site_name'] ?? 'RSF Israel' }}</span>
+                    @if (!empty($settings['site_logo']))
+                        <img src="{{ asset($settings['site_logo']) }}" height="48" alt="RSF Israel" style="filter: invert(1) hue-rotate(180deg)">
+                    @else
+                        <span class="sidebar-icon"><i class="bi bi-shield-lock-fill fs-5 text-primary"></i></span>
+                        <span class="mt-1 ms-1 sidebar-text">RSF Israel</span>
+                    @endif
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">

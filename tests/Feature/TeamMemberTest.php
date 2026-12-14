@@ -43,7 +43,7 @@ it('creates an author page with matching Person data and linked articles', funct
     Blog::factory()->create(['heading' => 'מאמר אחר']);
 
     expect($author->links)->toHaveCount(1);
-    Storage::disk('public')->assertExists(str_replace('storage/', '', $author->photo));
+    publicDisk()->assertExists(str_replace('storage/', '', $author->photo));
 
     $html = $this->get(route('authors.show', $author))
         ->assertOk()
@@ -104,13 +104,13 @@ it('replaces the photo and keeps the articles when a person is deleted', functio
 
     $this->put(route('team-members.update', $author), teamMemberInput(['photo' => UploadedFile::fake()->image('new.jpg')]))->assertSessionHasNoErrors();
     $photo = str_replace('storage/', '', $author->fresh()->photo);
-    Storage::disk('public')->assertMissing('team/old.jpg')->assertExists($photo);
+    publicDisk()->assertMissing('team/old.jpg')->assertExists($photo);
 
     $this->get(route('team-members.index'))->assertOk()->assertSee('ישראל ישראלי');
     $this->get(route('team-members.edit', $author))->assertOk()->assertSee('https://example.com/podcast', false);
 
     $this->delete(route('team-members.destroy', $author));
-    Storage::disk('public')->assertMissing($photo);
+    publicDisk()->assertMissing($photo);
     expect($blog->fresh()->author_id)->toBeNull();
 });
 

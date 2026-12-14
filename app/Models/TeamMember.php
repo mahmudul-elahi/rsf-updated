@@ -11,6 +11,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * @method static Builder<static> ordered()
+ * @method static Builder<static> published()
+ * @method static Builder<static> withProfile()
+ */
 class TeamMember extends Model
 {
     /** @use HasFactory<TeamMemberFactory> */
@@ -89,22 +94,34 @@ class TeamMember extends Model
         return self::lines($this->education);
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     #[Scope]
-    protected function ordered(Builder $query): void
+    protected function ordered(Builder $query): Builder
     {
-        $query->orderBy('sort_order')->orderBy('id');
+        return $query->orderBy('sort_order')->orderBy('id');
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     #[Scope]
-    protected function published(Builder $query): void
+    protected function published(Builder $query): Builder
     {
-        $query->where('is_published', true);
+        return $query->where('is_published', true);
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     #[Scope]
-    protected function withProfile(Builder $query): void
+    protected function withProfile(Builder $query): Builder
     {
-        $query->where('has_profile', true);
+        return $query->where('has_profile', true);
     }
 
     /**

@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @method static Builder<static> ordered()
+ */
 class ProductCategory extends Model
 {
     /** @use HasFactory<ProductCategoryFactory> */
@@ -27,9 +30,13 @@ class ProductCategory extends Model
         return $this->hasMany(Product::class);
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     #[Scope]
-    protected function ordered(Builder $query): void
+    protected function ordered(Builder $query): Builder
     {
-        $query->orderBy('sort_order')->orderBy('id');
+        return $query->orderBy('sort_order')->orderBy('id');
     }
 }
