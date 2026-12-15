@@ -215,16 +215,16 @@
     }
 
     .a11y-menu .a11y-button {
-        right: 16px;
-        bottom: 16px;
-        width: 54px;
-        height: 54px;
-        font-size: 28px;
+        right: 12px;
+        bottom: 12px;
+        width: 48px;
+        height: 48px;
+        font-size: 26px;
     }
 
     .a11y-panel {
         right: 12px;
-        bottom: 82px;
+        bottom: 72px;
         max-height: calc(100vh - 96px);
         max-height: calc(100dvh - 96px);
     }

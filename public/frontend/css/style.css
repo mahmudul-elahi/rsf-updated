@@ -2552,11 +2552,11 @@ input[dir="ltr"] {
     }
 
     .whatsapp-float {
-        bottom: 16px;
-        left: 16px;
-        width: 54px;
-        height: 54px;
-        font-size: 30px;
+        bottom: 12px;
+        left: 12px;
+        width: 48px;
+        height: 48px;
+        font-size: 27px;
     }
 
     .product-details-page .rich-content h2 {
@@ -2972,11 +2972,11 @@ input[dir="ltr"] {
 
 @media (max-width: 767.98px) {
     .products-group .products-item {
-        padding: 28px 20px;
+        padding: 0;
     }
 
     .products-group .products-item .product-image {
-        height: 200px;
+        height: 190px;
     }
 
     .product-topics {
@@ -4136,5 +4136,143 @@ main:focus {
 
     .event-contact .contact-form-section input {
         padding-inline: 10px;
+    }
+}
+
+/* ******************************
+    Phone Layout
+********************************/
+@media (max-width: 767.98px) {
+    /* Room under the last lines, so the round WhatsApp and accessibility buttons do not cover them */
+    body {
+        padding-bottom: 64px;
+    }
+
+    /* Project and product cards: the picture runs edge to edge, the text below reads from the right */
+    .products-item,
+    .projects .products-item {
+        padding: 0;
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .products-item .row.g-5 {
+        --bs-gutter-x: 0;
+        --bs-gutter-y: 0;
+    }
+
+    .products-item .row > [class*="col-"]:has(.product-image) {
+        padding: 0;
+    }
+
+    .products-item .row > [class*="col-"]:not(:has(.product-image)) {
+        padding: 20px 20px 24px;
+    }
+
+    .products-item h3,
+    .products-item p {
+        text-align: start;
+    }
+
+    .products-item p {
+        margin-block: 10px 18px;
+        line-height: 1.6;
+    }
+
+    .products-item .text-center {
+        text-align: start !important;
+    }
+
+    .products-item .product-image {
+        height: 190px;
+        padding-top: 20px;
+        border-radius: 0;
+        text-align: center;
+    }
+
+    .projects .products-item .product-image {
+        height: auto;
+        padding: 0;
+        aspect-ratio: 16 / 10;
+        border-radius: 0;
+    }
+
+    /* Article cards: a normal button instead of a full-width bar */
+    .blog-card-body {
+        padding: 16px 18px 20px;
+    }
+
+    .blog-card-excerpt {
+        margin-bottom: 16px;
+    }
+
+    .blog-card .button.w-100 {
+        width: auto !important;
+        align-self: flex-start;
+    }
+
+    /* The projects list beside the form is for wide screens; on a phone the form follows the page directly */
+    .event-contact .col-md-6:has(> .event-heading) {
+        display: none;
+    }
+
+    .event-contact {
+        padding-block: 40px;
+    }
+
+    /* Footer: one reading line from the right, contact details as compact rows, site links in two columns */
+    .details {
+        padding-block: 40px 24px;
+    }
+
+    .details .row.g-5 {
+        --bs-gutter-y: 32px;
+    }
+
+    .logo-footer img {
+        margin-bottom: 16px;
+    }
+
+    .details h2 {
+        margin-bottom: 16px;
+    }
+
+    .footer-contact {
+        text-align: start;
+    }
+
+    .footer-contact ul li {
+        margin-bottom: 14px;
+    }
+
+    .footer-contact .contact-secton-right,
+    .footer-contact .contact-secton-right:has(.c-detail) {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px !important;
+    }
+
+    .footer-contact .contact-label {
+        margin-bottom: 0;
+        font-size: var(--fs-small);
+    }
+
+    .footer-contact .contact-value {
+        margin-bottom: 0;
+    }
+
+    .details ul:not(.footer-contact ul) {
+        columns: 2;
+        column-gap: 24px;
+    }
+
+    .details ul:not(.footer-contact ul) li {
+        break-inside: avoid;
+    }
+
+    .details ul:not(.footer-contact ul) li a {
+        display: inline-block;
+        padding-block: 6px;
+        margin-bottom: 0;
     }
 }

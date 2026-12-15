@@ -149,30 +149,6 @@
         margin-bottom: 40px;
     }
 
-    .products-item h3 {
-        text-align: center;
-    }
-
-    .products-item p {
-        margin-top: 14px;
-        text-align: center;
-    }
-
-    .products-item {
-        padding: 36px;
-        margin-bottom: 28px;
-    }
-
-    .products-item .product-image {
-        height: 200px;
-        text-align: center;
-    }
-
-    .products-item .product-image img {
-        height: 100%;
-        width: auto;
-    }
-
 
     .event-contact {
         padding-block: 50px;
