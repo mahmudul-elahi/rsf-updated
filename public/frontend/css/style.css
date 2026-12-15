@@ -3805,10 +3805,42 @@ main:focus {
     background: #fff;
 }
 
+/* Swiper slider: room around the cards so the keyboard focus ring is not cut off */
 .home-projects-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
+    margin: -8px;
+    padding: 8px;
+}
+
+/* Until Swiper starts, lay the cards out the way it will */
+.home-projects-list:not(.swiper-initialized) .swiper-slide {
+    width: calc((100% - 64px) / 3);
+    margin-inline-end: 32px;
+}
+
+.home-projects-list .swiper-pagination {
+    position: static;
+    margin-top: 20px;
+    --swiper-pagination-color: var(--Primary-main);
+    --swiper-pagination-bullet-size: 10px;
+    --swiper-pagination-bullet-inactive-color: #65758b;
+    --swiper-pagination-bullet-inactive-opacity: 0.5;
+    --swiper-pagination-bullet-horizontal-gap: 5px;
+}
+
+.home-project {
+    height: auto;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .home-projects-list:not(.swiper-initialized) .swiper-slide {
+        width: calc((100% - 24px) / 2);
+        margin-inline-end: 24px;
+    }
+}
+
+[data-bs-theme="dark"] .home-projects-list .swiper-pagination {
+    --swiper-pagination-color: #90caf9;
+    --swiper-pagination-bullet-inactive-color: #adb5bd;
 }
 
 .home-project img {
@@ -4003,22 +4035,9 @@ main:focus {
         gap: 28px;
     }
 
-    /* Swipe between the projects; the next one peeks in to show there is more */
-    .home-projects-list {
-        grid-template-columns: none;
-        grid-auto-columns: 82%;
-        grid-auto-flow: column;
-        gap: 16px;
-        margin-inline: -12px;
-        padding: 6px 12px 12px;
-        overflow-x: auto;
-        scroll-padding-inline: 12px;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: thin;
-    }
-
-    .home-project {
-        scroll-snap-align: start;
+    .home-projects-list:not(.swiper-initialized) .swiper-slide {
+        width: calc((100% - 2.4px) / 1.15);
+        margin-inline-end: 16px;
     }
 
     /* Each product is one compact row: photo beside the text, and the whole card opens the product */

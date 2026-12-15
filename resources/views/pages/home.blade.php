@@ -78,14 +78,17 @@ new class extends Component
                     <a class="button button-outline-primary" href="{{ route('projects.all') }}" wire:navigate>לכל הפרויקטים</a>
                 </div>
 
-                <div class="home-projects-list">
+                <div class="home-projects-list swiper" aria-label="פרויקטים נבחרים">
+                    <div class="swiper-wrapper">
                     @foreach ($projects as $project)
-                        <a href="{{ route('projects.show_detail', $project) }}" class="home-project" wire:navigate>
+                        <a href="{{ route('projects.show_detail', $project) }}" class="home-project swiper-slide" wire:key="home-project-{{ $project->id }}" wire:navigate>
                             <img src="{{ asset($project->image) }}" {{ ImageSize::attributes($project->image) }} alt="" loading="lazy">
                             <h3>{{ $project->title }}</h3>
                             <p>{{ $project->meta_description ?: Excerpt::fromHtml($project->description, 160) }}</p>
                         </a>
                     @endforeach
+                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
             </div>
         </section>

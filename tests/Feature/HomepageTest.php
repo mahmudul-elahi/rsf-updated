@@ -102,7 +102,7 @@ it('shows three projects with full titles and puts the featured ones first', fun
 
     $html = $this->get(route('home'))->assertSeeInOrder(['home-projects', $title, 'פרויקט רגיל'], false)->getContent();
 
-    expect(substr_count($html, 'class="home-project"'))->toBe(3)
+    expect(substr_count($html, 'class="home-project swiper-slide"'))->toBe(3)
         ->and($html)->not->toContain('class="event-item"');
 });
 

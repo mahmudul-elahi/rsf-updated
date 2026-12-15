@@ -53,6 +53,39 @@
     window.addEventListener('scroll', updateNavbar, { passive: true });
     document.addEventListener('livewire:navigated', updateNavbar);
 
+    // Homepage projects: one and a bit on phones, two on tablets, all three side by side on wide screens
+    const startProjectSlider = () => {
+        const slider = document.querySelector('.home-projects-list.swiper');
+
+        if (! slider || slider.swiper || typeof Swiper === 'undefined') {
+            return;
+        }
+
+        new Swiper(slider, {
+            slidesPerView: 1.15,
+            spaceBetween: 16,
+            watchOverflow: true,
+            grabCursor: true,
+            speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
+            keyboard: { enabled: true, onlyInViewport: true },
+            pagination: { el: slider.querySelector('.swiper-pagination'), clickable: true },
+            a11y: {
+                prevSlideMessage: 'הפרויקט הקודם',
+                nextSlideMessage: 'הפרויקט הבא',
+                paginationBulletMessage: 'מעבר לפרויקט {{index}}',
+                slideLabelMessage: 'פרויקט {{index}} מתוך {{slidesLength}}',
+            },
+            breakpoints: {
+                768: { slidesPerView: 2, spaceBetween: 24 },
+                992: { slidesPerView: 3, spaceBetween: 32 },
+            },
+        });
+    };
+
+    startProjectSlider();
+    document.addEventListener('livewire:navigated', startProjectSlider);
+    document.addEventListener('livewire:navigating', () => document.querySelector('.home-projects-list.swiper')?.swiper?.destroy());
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
