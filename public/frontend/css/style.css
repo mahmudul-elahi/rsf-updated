@@ -310,6 +310,17 @@ body {
         --bs-drawer-border-width: 0;
     }
 
+    /* The menu still scrolls by touch, wheel and keyboard, just without a visible scrollbar */
+    .navbar .drawer,
+    .navbar .drawer-body {
+        scrollbar-width: none;
+    }
+
+    .navbar .drawer::-webkit-scrollbar,
+    .navbar .drawer-body::-webkit-scrollbar {
+        display: none;
+    }
+
     .navbar .drawer-header {
         border-bottom: 1px solid var(--Stroke);
     }
