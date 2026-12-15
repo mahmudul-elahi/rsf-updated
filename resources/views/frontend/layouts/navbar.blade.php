@@ -26,7 +26,7 @@
                         {{ \App\View\SiteSettings::siteName() }}
                     @endisset
                 </a>
-                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="סגירת התפריט" autofocus></button>
+                <button type="button" class="drawer-close" data-bs-dismiss="drawer" aria-label="סגירת התפריט" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
             <div class="drawer-body">
             <ul class="navbar-nav w-100">

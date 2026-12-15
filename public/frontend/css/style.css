@@ -326,8 +326,38 @@ body {
         width: auto;
     }
 
-    .navbar .drawer-header .btn-close {
-        --bs-btn-close-size: 1.5rem;
+    /* A round close button with a thin X, in the site's colors */
+    .navbar .drawer-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-inline-start: auto;
+        padding: 0;
+        border: 1px solid var(--Stroke);
+        border-radius: 50%;
+        background: var(--BG);
+        color: var(--color-heading);
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .navbar .drawer-close:hover {
+        border-color: var(--Primary-main);
+        background: var(--Primary-main);
+        color: #fff;
+    }
+
+    .navbar .drawer-close:focus-visible {
+        outline: 3px solid var(--Primary-main);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .navbar .drawer-close {
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
     }
 
     .navbar .drawer-body ul {
@@ -396,6 +426,22 @@ body {
 
     [data-bs-theme="dark"] .navbar :is(.drawer-header, .drawer-body .nav-item:not(.nav-item-contact)) {
         border-color: #2b2f36;
+    }
+
+    [data-bs-theme="dark"] .navbar .drawer-close {
+        border-color: #2b2f36;
+        background: #232830;
+        color: #e6edf3;
+    }
+
+    [data-bs-theme="dark"] .navbar .drawer-close:hover {
+        border-color: #90caf9;
+        background: #90caf9;
+        color: #0f1117;
+    }
+
+    [data-bs-theme="dark"] .navbar .drawer-close:focus-visible {
+        outline-color: #90caf9;
     }
 
     [data-bs-theme="dark"] .navbar :is(.drawer-logo, .drawer-body .nav-link.active) {
