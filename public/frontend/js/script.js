@@ -64,6 +64,7 @@
         new Swiper(slider, {
             slidesPerView: 1.15,
             spaceBetween: 16,
+            loop: true,
             watchOverflow: true,
             grabCursor: true,
             speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
