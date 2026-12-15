@@ -2,7 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="{{ asset('frontend/lib/bootstrap/css/bootstrap.rtl.min.css') }}" />
+<link rel="stylesheet" href="{{ asset('frontend/lib/bootstrap/css/bootstrap.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/bootstrap-icons/bootstrap-icons.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/lib/lenis/lenis.css') }}">

@@ -41,8 +41,10 @@ new class extends Component
 
             <nav aria-label="נתיב ניווט">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('blogs.all') }}" wire:navigate>בלוג</a></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-divider" aria-hidden="true"></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('blogs.all') }}" wire:navigate>בלוג</a></li>
+                    <li class="breadcrumb-divider" aria-hidden="true"></li>
                     <li class="breadcrumb-item active" aria-current="page">{{ $blog->heading }}</li>
                 </ol>
             </nav>
@@ -59,7 +61,7 @@ new class extends Component
                 <x-frontend.rich-content class="blog-details-content" :html="$blog->description" />
 
                 @if ($blog->client_website)
-                    <a href="{{ $blog->client_website }}" class="button button-primary mt-4" target="_blank"
+                    <a href="{{ $blog->client_website }}" class="button button-primary mt-7" target="_blank"
                         rel="noopener noreferrer">
                         מעבר לאתר
                         <i class="bi bi-arrow-left-short" aria-hidden="true"></i>

@@ -71,7 +71,7 @@ new class extends Component
             </div>
 
             @if ($errors->any())
-                <div class="alert alert-danger" role="alert">אנא השלימו את כל השדות המסומנים כדי שנוכל לשלוח את הבקשה.</div>
+                <div class="alert theme-danger" role="alert">אנא השלימו את כל השדות המסומנים כדי שנוכל לשלוח את הבקשה.</div>
             @endif
 
             <form method="post" wire:submit="submit" id="headsetForm" novalidate>
@@ -85,7 +85,7 @@ new class extends Component
                         @endforeach
                     </div>
                     <input type="text" name="organization_type_other" wire:model="organization_type_other" wire:show="organization_type === 'אחר'" wire:cloak class="form-control headset-other-input" placeholder="פרטו את סוג הארגון" aria-label="פרטו את סוג הארגון">
-                    @error('organization_type_other')<div class="text-danger">{{ $message }}</div>@enderror
+                    @error('organization_type_other')<div class="fg-danger"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> {{ $message }}</div>@enderror
                 </div>
 
                 <div class="headset-question @error('use_case') has-error @enderror" data-group="use_case">
@@ -98,7 +98,7 @@ new class extends Component
                         @endforeach
                     </div>
                     <input type="text" name="use_case_other" wire:model="use_case_other" wire:show="use_case === 'אחר'" wire:cloak class="form-control headset-other-input" placeholder="פרטו את השימוש" aria-label="פרטו את השימוש">
-                    @error('use_case_other')<div class="text-danger">{{ $message }}</div>@enderror
+                    @error('use_case_other')<div class="fg-danger"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> {{ $message }}</div>@enderror
                 </div>
 
                 <div class="headset-question" data-group="quantity">
@@ -114,7 +114,7 @@ new class extends Component
                             <button type="button" class="headset-quick-btn" x-bind:class="{ 'is-active': $wire.quantity == 5000 }" x-on:click="$wire.quantity = 5000">מעל 2000</button>
                         </div>
                     </div>
-                    @error('quantity')<div class="text-danger">{{ $message }}</div>@enderror
+                    @error('quantity')<div class="fg-danger"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> {{ $message }}</div>@enderror
                 </div>
 
                 <div class="headset-question @error('priority') has-error @enderror" data-group="priority">
@@ -130,24 +130,24 @@ new class extends Component
 
                 <div class="headset-contact">
                     <h3 class="headset-question-title headset-contact-title">פרטי יצירת קשר</h3>
-                    <div class="row g-3">
+                    <div class="row g-5">
                         @foreach ([['full_name', 'headset_full_name', 'שם', 'למשל: ישראל ישראלי', 'text'], ['company_name', 'headset_company_name', 'ארגון', 'שם הארגון / החברה', 'text'], ['phone', 'headset_phone', 'טלפון', '050-0000000', 'tel'], ['email', 'headset_email', 'אימייל', 'name@example.com', 'email']] as [$field, $id, $label, $placeholder, $type])
-                            <div class="col-md-6" wire:key="headset-contact-{{ $field }}">
+                            <div class="md:col-6" wire:key="headset-contact-{{ $field }}">
                                 <label for="{{ $id }}" class="form-label">{{ $label }}</label>
                                 <input type="{{ $type }}" @if (in_array($type, ['email', 'tel'], true)) dir="ltr" @endif name="{{ $field }}" wire:model="{{ $field }}" id="{{ $id }}" class="form-control @error($field) is-invalid @enderror" placeholder="{{ $placeholder }}">
-                                @error($field)<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                @error($field)<div class="tooltip invalid-tooltip"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> {{ $message }}</div>@enderror
                             </div>
                         @endforeach
                     </div>
-                    <div class="form-check headset-privacy">
-                        <input class="form-check-input @error('privacy') is-invalid @enderror" type="checkbox" name="privacy" value="1" wire:model="privacy" id="headset_privacy">
-                        <label class="form-check-label" for="headset_privacy">אני מאשר/ת את <a href="{{ route('pages.show_detail', 'פרטיות') }}" target="_blank">מדיניות הפרטיות</a> ואת עיבוד המידע שמסרתי לצורך יצירת קשר ומתן שירות.</label>
-                        @error('privacy')<div class="text-danger">{{ $message }}</div>@enderror
+                    <div class="form-field headset-privacy">
+                        <input class="check @error('privacy') is-invalid @enderror" type="checkbox" name="privacy" value="1" wire:model="privacy" id="headset_privacy">
+                        <label for="headset_privacy">אני מאשר/ת את <a href="{{ route('pages.show_detail', 'פרטיות') }}" target="_blank">מדיניות הפרטיות</a> ואת עיבוד המידע שמסרתי לצורך יצירת קשר ומתן שירות.</label>
+                        @error('privacy')<div class="fg-danger"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> {{ $message }}</div>@enderror
                     </div>
                 </div>
 
                 <button type="submit" class="button button-primary headset-submit" wire:loading.attr="disabled" wire:target="submit">
-                    <span wire:loading.remove wire:target="submit">קבלו התאמה והצעת מחיר <i class="bi bi-send-fill ms-2"></i></span>
+                    <span wire:loading.remove wire:target="submit">קבלו התאמה והצעת מחיר <i class="bi bi-send-fill ms-3"></i></span>
                     <span wire:loading wire:target="submit">שולח...</span>
                 </button>
             </form>

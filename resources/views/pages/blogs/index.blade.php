@@ -64,7 +64,7 @@ new class extends Component
         <div class="product-heading">
             <div>
                 <h1>הבלוג שלנו</h1>
-                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">בלוג</li></ol></nav>
+                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item active" aria-current="page">בלוג</li></ol></nav>
             </div>
             <div class="product-search">
                 <input type="search" class="form-control form-control-lg" wire:model.live.debounce.300ms="search" placeholder="חיפוש בבלוג..." autocomplete="off" aria-label="חיפוש בבלוג">
@@ -73,9 +73,9 @@ new class extends Component
         </div>
 
         <h2 class="visually-hidden">רשימת המאמרים</h2>
-        <div class="row g-4" wire:loading.class="opacity-50" wire:target="search">
+        <div class="row g-7" wire:loading.class="opacity-50" wire:target="search">
             @forelse ($this->blogs as $blog)
-                <div class="col-md-6 col-lg-4" wire:key="blog-{{ $blog->id }}">
+                <div class="md:col-6 lg:col-4" wire:key="blog-{{ $blog->id }}">
                     <div class="blog-card">
                         <img src="{{ asset($blog->image) }}" {{ ImageSize::attributes($blog->image) }} alt="{{ $blog->heading }}" class="blog-card-image" loading="lazy">
                         <div class="blog-card-body">
@@ -86,12 +86,12 @@ new class extends Component
                     </div>
                 </div>
             @empty
-                <div class="col-12 text-center text-muted py-5">לא נמצאו פוסטים בבלוג</div>
+                <div class="col-12 text-center fg-secondary py-12">לא נמצאו פוסטים בבלוג</div>
             @endforelse
         </div>
 
         @if ($this->blogs->hasPages())
-            <div class="d-flex justify-content-center mt-5">
+            <div class="d-flex justify-content-center mt-12">
                 {{ $this->blogs->links('frontend.pagination.livewire-bootstrap-five') }}
             </div>
         @endif

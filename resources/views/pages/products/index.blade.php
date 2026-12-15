@@ -79,7 +79,7 @@ new class extends Component
         <div class="product-heading">
             <div>
                 <h1>המוצרים שלנו</h1>
-                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">מוצרים</li></ol></nav>
+                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item active" aria-current="page">מוצרים</li></ol></nav>
             </div>
             <div class="product-search">
                 <input type="search" class="form-control form-control-lg" wire:model.live.debounce.300ms="search" placeholder="חיפוש לפי שם מוצר..." autocomplete="off" aria-label="חיפוש מוצרים">
@@ -99,15 +99,15 @@ new class extends Component
                         <h2>{{ $products->first()->category?->name ?? 'פתרונות נוספים' }}</h2>
                         @foreach ($products as $product)
                             <div class="products-item" wire:key="product-{{ $product->id }}">
-                                <div class="row g-5 align-items-center">
-                                    <div class="col-md-7 order-2 order-md-1">
+                                <div class="row g-12 align-items-center">
+                                    <div class="md:col-7 order-2 md:order-1">
                                         <h3>{{ $product->heading }}</h3>
                                         <p>{{ $product->summary ?: Excerpt::fromHtml($product->description, 150) }}</p>
-                                        <div class="text-center text-md-start">
+                                        <div class="text-center md:text-start">
                                             <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
-                                    <div class="col-md-5 order-1 order-md-2">
+                                    <div class="md:col-5 order-1 md:order-2">
                                         <div class="product-image mx-auto text-center">
                                             <img src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
                                         </div>
@@ -117,12 +117,12 @@ new class extends Component
                         @endforeach
                     </section>
                 @empty
-                    <p class="text-center text-muted py-4">לא נמצאו מוצרים</p>
+                    <p class="text-center fg-secondary py-7">לא נמצאו מוצרים</p>
                 @endforelse
             </div>
 
             @if ($this->products->hasPages())
-                <div class="d-flex justify-content-center mt-5">
+                <div class="d-flex justify-content-center mt-12">
                     {{ $this->products->links('frontend.pagination.livewire-bootstrap-five') }}
                 </div>
             @endif

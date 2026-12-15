@@ -320,7 +320,7 @@ html[data-a11y~="motion"] ::after {
 
 /* The :not(#a11y) only adds weight, so this wins over the dark mode colors */
 html[data-a11y~="contrast"]:not(#a11y) body,
-html[data-a11y~="contrast"]:not(#a11y) body :not(img, svg, svg *, .a11y-guide, .modal-backdrop) {
+html[data-a11y~="contrast"]:not(#a11y) body :not(img, svg, svg *, .a11y-guide) {
     border-color: #fff !important;
     background-color: #000 !important;
     background-image: none !important;

@@ -1,7 +1,7 @@
-   <section class="details pt-4 pt-md-5" dir="rtl">
+   <section class="details" dir="rtl">
        <div class="container">
-           <div class="row g-5 align-items-start">
-               <div class="col-lg-5">
+           <div class="row g-12 align-items-start">
+               <div class="lg:col-5">
                    <div class="logo-footer">
                        @isset($settings['site_logo'])
                            <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }}">
@@ -9,13 +9,13 @@
                         {!! strip_tags($settings['site_description'] ?? '', '<p><br><strong><em><span><b><i>') !!}
                    </div>
                </div>
-               <div class="col-md-7 col-lg-4 footer-contact">
+               <div class="md:col-7 lg:col-4 footer-contact">
                    <h2>פרטי התקשרות</h2>
 
                    <ul class="list-unstyled">
                        @if (!empty($settings['contact_phone']))
                            <li>
-                               <div class="d-flex align-items-center gap-3 contact-secton-right">
+                               <div class="d-flex align-items-center gap-5 contact-secton-right">
                                    <div class="c-icon">
                                        <i class="bi bi-telephone"></i>
                                    </div>
@@ -30,7 +30,7 @@
 
                        @if (!empty($settings['whatsapp_number']))
                            <li>
-                               <div class="d-flex align-items-center gap-3 contact-secton-right">
+                               <div class="d-flex align-items-center gap-5 contact-secton-right">
                                    <div class="c-icon">
                                        <i class="bi bi-whatsapp"></i>
                                    </div>
@@ -45,7 +45,7 @@
 
                        @if (!empty($settings['contact_email']))
                            <li>
-                               <div class="d-flex align-items-center gap-3 contact-secton-right">
+                               <div class="d-flex align-items-center gap-5 contact-secton-right">
                                    <div class="c-icon">
                                        <i class="bi bi-envelope"></i>
                                    </div>
@@ -59,7 +59,7 @@
                        @endif
 
                        <li>
-                           <div class="d-flex align-items-center gap-3 contact-secton-right">
+                           <div class="d-flex align-items-center gap-5 contact-secton-right">
                                @if (!empty($settings['whatsapp_number']))
                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings['whatsapp_number']) }}"
                                        target="_blank" class="c-icon rounded" aria-label="וואטסאפ">
@@ -94,7 +94,7 @@
                        </li>
                    </ul>
                </div>
-               <div class="col-md-5 col-lg-3">
+               <div class="md:col-5 lg:col-3">
                    <h2>מפת אתר</h2>
                    <ul class="list-unstyled">
                        @forelse ($footerMenus as $footerMenu)
@@ -123,17 +123,17 @@
 
 
 
-   <div id="cookieConsent" class="fixed-bottom p-4" style="z-index: 1050;" dir="rtl" x-cloak
+   <div id="cookieConsent" class="fixed-bottom p-7" style="z-index: 1050;" dir="rtl" x-cloak
         x-data="{ open: false, accepted: $persist(false).as('cookie_consent_accepted') }" x-init="accepted || setTimeout(() => open = true, 1500)"
         x-show="open" x-transition.opacity.duration.400ms>
        <div class="container">
            <div class="row justify-content-start">
-               <div class="col-12 col-md-5 col-lg-4">
-                   <div class="card border-0 card-glow rounded-3 overflow-hidden">
-                       <div class="card-body p-4">
+               <div class="col-12 md:col-5 lg:col-4">
+                   <div class="card border-0 card-glow rounded-5 overflow-hidden">
+                       <div class="card-body p-7">
 
                            <div class="cookies_header">
-                               <div class="mb-3">
+                               <div class="mb-5">
                                    <img src="{{ asset('frontend/img/info-icon.png') }}" {{ \App\View\ImageSize::attributes('frontend/img/info-icon.png') }} alt="">
                                </div>
                            </div>
@@ -144,7 +144,7 @@
                                    <p>
                                        המשך הגלישה באתר מהווה הסכמה למדיניות הפרטיות.
                                    </p>
-                                   <div class="d-flex gap-2 mt-4">
+                                   <div class="d-flex gap-3 mt-7">
                                        <button type="button" id="btnAcceptCookies" x-on:click="accepted = true; open = false"
                                            class="button button-primary w-100">אני מסכים/ה</button>
                                    </div>

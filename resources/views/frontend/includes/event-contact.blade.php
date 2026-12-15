@@ -6,7 +6,7 @@
     <div class="container">
         <div class="row">
             @if ($showProjects)
-                <div class="col-md-6">
+                <div class="md:col-6">
                     <div class="event-heading">
                         <h2>פרויקטים</h2>
                         <a class="button button-primary" href="{{ route('projects.all') }}" wire:navigate>צפה בהכל</a>
@@ -25,7 +25,7 @@
                     @endforelse
                 </div>
             @else
-                <div class="col-md-6 contact-invite">
+                <div class="md:col-6 contact-invite">
                     <h2>{{ $homepage['contact_title'] }}</h2>
                     <p>{{ $homepage['contact_intro'] }}</p>
                     <ul>
@@ -39,7 +39,7 @@
                 </div>
             @endif
 
-            <div class="col-md-6">
+            <div class="md:col-6">
                 <livewire:frontend.contact-form form-id="eventContactForm" :title="$showProjects ? $homepage['contact_title'] : ''"
                     :intro="$showProjects ? $homepage['contact_intro'] : ''" :submit-text="$homepage['contact_submit']" />
             </div>

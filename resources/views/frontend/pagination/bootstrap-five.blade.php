@@ -1,6 +1,6 @@
 @if ($paginator->hasPages())
     <nav class="d-flex justify-items-center justify-content-between" aria-label="ניווט בין עמודים">
-        <div class="d-flex justify-content-between flex-fill d-sm-none">
+        <div class="d-flex justify-content-between flex-fill sm:d-none">
             <ul class="pagination">
                 @if ($paginator->onFirstPage())
                     <li class="page-item disabled" aria-disabled="true">
@@ -24,8 +24,8 @@
             </ul>
         </div>
 
-        <div class="d-none flex-sm-fill d-sm-flex align-items-sm-center justify-content-sm-between">
-            <div class="small text-muted">
+        <div class="d-none sm:flex-fill sm:d-flex sm:align-items-center sm:justify-content-between">
+            <div class="small fg-secondary">
                 מציג <bdi dir="ltr">{{ $paginator->firstItem() }}–{{ $paginator->lastItem() }}</bdi>
                 מתוך {{ $paginator->total() }} תוצאות
             </div>

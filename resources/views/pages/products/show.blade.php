@@ -43,8 +43,10 @@ new class extends Component
 
             <nav aria-label="נתיב ניווט">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('products.all') }}" wire:navigate>מוצרים</a></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-divider" aria-hidden="true"></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('products.all') }}" wire:navigate>מוצרים</a></li>
+                    <li class="breadcrumb-divider" aria-hidden="true"></li>
                     <li class="breadcrumb-item active" aria-current="page">{{ $product->heading }}</li>
                 </ol>
             </nav>

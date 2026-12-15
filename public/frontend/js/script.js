@@ -37,8 +37,8 @@
         // The fixed navbar gets its full padding back over the last 24 pixels before the top
         navbar?.style.setProperty('--navbar-scroll', `${Math.min(24, Math.max(0, window.scrollY))}px`);
 
-        // Leave it alone while the mobile menu is open, so the page does not move under the visitor
-        if (! navbar || navbar.querySelector('.navbar-collapse:is(.show, .collapsing)')) {
+        // Leave it alone while the mobile menu drawer is open, so the page does not move under the visitor
+        if (! navbar || navbar.querySelector('.drawer[open]')) {
             return;
         }
 
@@ -52,6 +52,22 @@
     updateNavbar();
     window.addEventListener('scroll', updateNavbar, { passive: true });
     document.addEventListener('livewire:navigated', updateNavbar);
+
+    // A tapped link in the mobile menu drawer closes it through its close button, before Livewire swaps in the next page
+    document.addEventListener('click', (event) => {
+        const drawer = event.target.closest?.('#site-menu[open]');
+
+        if (drawer && event.target.closest('a[href]:not([href="#"]):not([data-bs-toggle])')) {
+            drawer.querySelector('[data-bs-dismiss="drawer"]')?.click();
+        }
+    });
+
+    // Bootstrap locks page scrolling with a class on <html>, which Livewire keeps between pages. Without an open dialog, unlock it.
+    document.addEventListener('livewire:navigated', () => {
+        if (! document.querySelector('dialog[open]')) {
+            document.documentElement.classList.remove('dialog-open');
+        }
+    });
 
     // Homepage projects: one and a bit on phones, two on tablets, all three side by side on wide screens
     const startProjectSlider = () => {
@@ -78,7 +94,7 @@
             },
             breakpoints: {
                 768: { slidesPerView: 2, spaceBetween: 24 },
-                992: { slidesPerView: 3, spaceBetween: 32 },
+                1024: { slidesPerView: 3, spaceBetween: 32 },
             },
         });
     };
@@ -118,6 +134,10 @@
             lenis.start();
         }
     }, true);
+
+    // The page behind the open menu drawer stays still
+    document.addEventListener('show.bs.drawer', () => lenis.stop());
+    document.addEventListener('hidden.bs.drawer', () => lenis.start());
 
     // A scroll that is still gliding would otherwise carry on and move the next page
     document.addEventListener('livewire:navigating', () => lenis.stop());

@@ -125,9 +125,9 @@ new class extends Component
                 <a class="button button-outline-primary" href="{{ route('products.all') }}" wire:navigate>לכל המוצרים</a>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-7">
                 @forelse ($products as $product)
-                    <div class="col-md-4">
+                    <div class="md:col-4">
                         <div class="product-card">
                             <div class="product-card-image">
                                 <img src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
@@ -138,7 +138,7 @@ new class extends Component
                         </div>
                     </div>
                 @empty
-                    <p class="text-center text-muted">לא נמצאו מוצרים זמינים.</p>
+                    <p class="text-center fg-secondary">לא נמצאו מוצרים זמינים.</p>
                 @endforelse
             </div>
         </div>
@@ -146,8 +146,8 @@ new class extends Component
 
     <section class="nav-iteam-list mb-0" dir="rtl">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-md-6">
+            <div class="row g-7">
+                <div class="md:col-6">
                     <div class="item item-1">
                         <a href="{{ route('accessibility.index') }}" class="full-href" wire:navigate>
                             <div class="d-flex align-items-center justify-content-between w-100">
@@ -161,7 +161,7 @@ new class extends Component
                     </div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="md:col-6">
                     <div class="d-flex flex-column justify-content-between h-100 w-100">
                         @if ($visitorPage)
                             <div class="item item-2 item-visitors">

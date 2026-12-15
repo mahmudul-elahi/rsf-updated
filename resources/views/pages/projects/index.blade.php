@@ -64,7 +64,7 @@ new class extends Component
         <div class="product-heading">
             <div>
                 <h1>הפרויקטים שלנו</h1>
-                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-item active" aria-current="page">פרויקטים</li></ol></nav>
+                <nav aria-label="נתיב ניווט"><ol class="breadcrumb"><li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item active" aria-current="page">פרויקטים</li></ol></nav>
             </div>
             <div class="product-search">
                 <input type="search" class="form-control form-control-lg" wire:model.live.debounce.300ms="search" placeholder="חיפוש לפי שם פרויקט..." autocomplete="off" aria-label="חיפוש פרויקטים">
@@ -77,15 +77,15 @@ new class extends Component
             @forelse ($this->projects as $project)
                 @php($isEven = $loop->even)
                 <div class="products-item" dir="rtl" wire:key="project-{{ $project->id }}">
-                    <div class="row g-5 align-items-center">
-                        <div class="col-md-7 order-2 {{ $isEven ? 'order-md-2' : 'order-md-1' }}">
+                    <div class="row g-12 align-items-center">
+                        <div class="md:col-7 order-2 {{ $isEven ? 'md:order-2' : 'md:order-1' }}">
                             <h3>{{ $project->title }}</h3>
                             <p>{{ Excerpt::fromHtml($project->description, 150, '...') }}</p>
-                            <div class="text-center text-md-start">
+                            <div class="text-center md:text-start">
                                 <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                             </div>
                         </div>
-                        <div class="col-md-5 order-1 {{ $isEven ? 'order-md-1' : 'order-md-2' }}">
+                        <div class="md:col-5 order-1 {{ $isEven ? 'md:order-1' : 'md:order-2' }}">
                             <div class="product-image mx-auto text-center">
                                 <img src="{{ asset($project->image) }}" {{ ImageSize::attributes($project->image) }} alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy">
                             </div>
@@ -93,11 +93,11 @@ new class extends Component
                     </div>
                 </div>
             @empty
-                <div class="text-center text-muted py-4">לא נמצאו פרויקטים.</div>
+                <div class="text-center fg-secondary py-7">לא נמצאו פרויקטים.</div>
             @endforelse
 
             @if ($this->projects->hasPages())
-                <div class="d-flex justify-content-center mt-5">
+                <div class="d-flex justify-content-center mt-12">
                     {{ $this->projects->links('frontend.pagination.livewire-bootstrap-five') }}
                 </div>
             @endif

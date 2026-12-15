@@ -22,7 +22,7 @@ test('a parent item opens its submenu, which starts with its own page', function
 
     $this->get(route('contact.index'))
         ->assertOk()
-        ->assertSeeInOrder(['data-bs-toggle="dropdown"', 'אודות', 'class="dropdown-menu"', 'href="/pages/about"', 'href="/pages/faq"'], escape: false);
+        ->assertSeeInOrder(['data-bs-toggle="menu"', 'אודות', 'class="menu"', 'href="/pages/about"', 'href="/pages/faq"'], escape: false);
 });
 
 test('admin can hide a menu item from the top menu', function () {

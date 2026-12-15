@@ -37,7 +37,7 @@
     .accessibility-articles-title,
     .accessibility-card,
     .system-rantal :is(.contact-details-box, .contact-form-section),
-    .headset-hero .col-lg-9 > *,
+    .headset-hero .lg\:col-9 > *,
     :is(.headset-section-title, .headset-solution-card, .headset-form-head, .headset-question, .headset-contact, .headset-submit),
 
     /* Translation landing page */

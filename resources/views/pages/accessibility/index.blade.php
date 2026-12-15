@@ -71,11 +71,12 @@ new class extends Component
             <div class="section-top">
                 <div>
                     <h1>{{ $content['title'] }}</h1>
-                    <nav aria-label="נתיב ניווט" class="mt-2">
+                    <nav aria-label="נתיב ניווט" class="mt-3">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item">
-                                <a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a>
+                                <a class="breadcrumb-link" href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a>
                             </li>
+                            <li class="breadcrumb-divider" aria-hidden="true"></li>
                             <li class="breadcrumb-item active" aria-current="page">נגישות</li>
                         </ol>
                     </nav>
@@ -103,9 +104,9 @@ new class extends Component
             </div>
 
             <h2 class="accessibility-articles-title">מאמרים ופרויקטים בתחום הנגישות</h2>
-            <div class="row g-4">
+            <div class="row g-7">
                 @forelse ($accessibilities as $item)
-                    <div class="col-md-6 col-lg-4">
+                    <div class="md:col-6 lg:col-4">
                         <div class="accessibility-card">
                             @if ($item->image)
                                 <img src="{{ asset($item->image) }}" {{ ImageSize::attributes($item->image) }} alt="{{ $item->heading }}" class="accessibility-card-image" loading="lazy">
@@ -127,12 +128,12 @@ new class extends Component
                         </div>
                     </div>
                 @empty
-                    <div class="col-12 text-center text-muted py-5">לא נמצאו פריטי נגישות</div>
+                    <div class="col-12 text-center fg-secondary py-12">לא נמצאו פריטי נגישות</div>
                 @endforelse
             </div>
 
             @if ($accessibilities->hasPages())
-                <div class="d-flex justify-content-center mt-5">
+                <div class="d-flex justify-content-center mt-12">
                     {{ $accessibilities->links('frontend.pagination.bootstrap-five') }}
                 </div>
             @endif

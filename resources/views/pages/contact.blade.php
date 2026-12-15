@@ -37,19 +37,20 @@ new class extends Component
 
             <nav aria-label="נתיב ניווט">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('home') }}" wire:navigate aria-label="דף הבית"><i class="bi bi-house-door-fill"></i></a></li>
+                    <li class="breadcrumb-divider" aria-hidden="true"></li>
                     <li class="breadcrumb-item active" aria-current="page">צור קשר</li>
                 </ol>
             </nav>
 
 
-            <div class="row g-5">
-                <div class="col-lg-5">
+            <div class="row g-12">
+                <div class="lg:col-5">
                     <div class="section-contact-bottom-left contact-details-box h-100">
                         <ul class="list-unstyled">
                             @if (!empty($settings['contact_phone']))
                                 <li>
-                                    <div class="d-flex align-items-center gap-4">
+                                    <div class="d-flex align-items-center gap-7">
                                         <div class="c-icon">
                                             <i class="bi bi-telephone"></i>
                                         </div>
@@ -64,7 +65,7 @@ new class extends Component
 
                             @if (!empty($settings['whatsapp_number']))
                                 <li>
-                                    <div class="d-flex align-items-center gap-4">
+                                    <div class="d-flex align-items-center gap-7">
                                         <div class="c-icon">
                                             <i class="bi bi-whatsapp"></i>
                                         </div>
@@ -79,7 +80,7 @@ new class extends Component
 
                             @if (!empty($settings['contact_email']))
                                 <li class="mb-0">
-                                    <div class="d-flex align-items-center gap-4">
+                                    <div class="d-flex align-items-center gap-7">
                                         <div class="c-icon">
                                             <i class="bi bi-envelope"></i>
                                         </div>
@@ -94,7 +95,7 @@ new class extends Component
                         </ul>
 
                         <h2>הישארו מחוברים אלינו!</h2>
-                        <div class="d-flex align-items-center gap-3 contact-secton-right">
+                        <div class="d-flex align-items-center gap-5 contact-secton-right">
 
                             @if (!empty($settings['whatsapp_number']))
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings['whatsapp_number']) }}"
@@ -130,7 +131,7 @@ new class extends Component
                     </div>
                 </div>
 
-                <div class="col-lg-7">
+                <div class="lg:col-7">
                     <livewire:frontend.contact-form form-id="contactPageForm" :title="$homepage['contact_title']"
                         :intro="$homepage['contact_intro']" :submit-text="$homepage['contact_submit']" />
                 </div>

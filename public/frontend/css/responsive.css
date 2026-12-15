@@ -1,4 +1,4 @@
-@media (min-width: 1200px) and (max-width: 1399.98px) {
+@media (min-width: 1280px) and (max-width: 1535.98px) {
     .system-rantal {
         padding-block: 50px;
     }
@@ -9,6 +9,11 @@
 
     .nav-iteam-list {
         margin-block: 80px;
+    }
+
+    /* On the homepage the next section follows straight after */
+    .nav-iteam-list.mb-0 {
+        margin-bottom: 0;
     }
 
     .nav-iteam-list.accessibility {

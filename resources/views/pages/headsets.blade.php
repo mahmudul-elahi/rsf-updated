@@ -32,7 +32,7 @@ new class extends Component
     <section class="headset-hero" dir="rtl">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-lg-9 text-center">
+                <div class="lg:col-9 text-center">
                     <div class="headset-hero-products">
                         <figure class="headset-hero-product">
                             <img src="{{ asset('frontend/img/image1.webp') }}" {{ ImageSize::attributes('frontend/img/image1.webp') }} alt="אוזניות כפתור (In-Ear)">
@@ -65,7 +65,7 @@ new class extends Component
         <div class="container">
             <h2 class="headset-section-title">פתרונות עבור:</h2>
 
-            <div class="row g-4">
+            <div class="row g-7">
                 @php
                     $solutions = [
                         ['icon' => '🏫', 'title' => 'חינוך', 'text' => 'בתי ספר, מכללות, קורסים וחדרי מחשבים'],
@@ -77,7 +77,7 @@ new class extends Component
                 @endphp
 
                 @foreach ($solutions as $solution)
-                    <div class="col-lg-4 col-md-6">
+                    <div class="lg:col-4 md:col-6">
                         <div class="headset-solution-card h-100">
                             @if (!empty($solution['image']))
                                 <img src="{{ $solution['image'] }}" {{ ImageSize::attributes($solution['image']) }} alt="{{ $solution['title'] }}"
@@ -98,7 +98,7 @@ new class extends Component
     <section class="headset-form-section" dir="rtl">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-lg-10">
+                <div class="lg:col-10">
 
                     <livewire:frontend.headset-inquiry-form />
 
