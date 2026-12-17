@@ -2517,6 +2517,71 @@ input[dir="ltr"] {
     outline-offset: 2px;
 }
 
+.whatsapp-prompt {
+    position: fixed;
+    bottom: 96px;
+    left: 24px;
+    z-index: 1040;
+    width: min(260px, calc(100vw - 48px));
+    padding: 16px 18px;
+    border-radius: 16px 16px 16px 4px;
+    background: #fff;
+    color: #1d2b3a;
+    box-shadow: 0 10px 30px rgba(15, 30, 55, 0.25);
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    transform-origin: bottom left;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.whatsapp-prompt[hidden] {
+    display: none;
+}
+
+.whatsapp-prompt.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.whatsapp-prompt-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: inherit !important;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.whatsapp-prompt-link strong {
+    color: #128c7e;
+}
+
+.whatsapp-prompt-close {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: #6b7785;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .whatsapp-prompt {
+        bottom: 72px;
+        left: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-prompt {
+        transition: none;
+    }
+}
+
 /* ******************************
     Centered Footer Contact Details
 ********************************/

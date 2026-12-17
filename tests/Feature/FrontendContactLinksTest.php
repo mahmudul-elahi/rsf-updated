@@ -34,12 +34,14 @@ test('existing links, attributes, and unrelated numbers are left alone', functio
 ]);
 
 test('the WhatsApp button appears only when a number is set', function () {
-    $this->get(route('contact.index'))->assertOk()->assertDontSee('whatsapp-float');
+    $this->get(route('contact.index'))->assertOk()->assertDontSee('whatsapp-float')->assertDontSee('whatsapp-prompt');
 
     Setting::create(['key' => 'whatsapp_number', 'value' => '+972-54-4697447']);
 
     $this->get(route('contact.index'))
         ->assertOk()
         ->assertSee('class="whatsapp-float"', escape: false)
-        ->assertSee('https://wa.me/972544697447', escape: false);
+        ->assertSee('https://wa.me/972544697447', escape: false)
+        ->assertSee('איך נוכל לעזור לך?')
+        ->assertSee('class="whatsapp-prompt" role="status" data-delay="120" hidden', escape: false);
 });

@@ -250,7 +250,7 @@ html[data-a11y-text="3"] { --a11y-zoom: 1.5; }
     html[data-a11y-text="3"] { --a11y-zoom: 1.25; }
 }
 
-html[data-a11y-text] body > :not(.navbar, .a11y-menu, .whatsapp-float, #cookieConsent) {
+html[data-a11y-text] body > :not(.navbar, .a11y-menu, .whatsapp-float, .whatsapp-prompt, #cookieConsent) {
     zoom: var(--a11y-zoom);
     /* Bootstrap's wide gutters reach past the edge once the container fills the screen */
     overflow-x: clip;
