@@ -2944,7 +2944,6 @@ input[dir="ltr"] {
 .faq-item summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 16px;
     padding: 20px 24px;
     color: var(--Primary-main);

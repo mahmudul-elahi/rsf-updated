@@ -8,8 +8,8 @@
             @foreach ($items as $item)
                 <details class="faq-item">
                     <summary>
-                        <h3>{{ $item['question'] }}</h3>
                         <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        <h3>{{ $item['question'] }}</h3>
                     </summary>
                     <p>{{ $item['answer'] }}</p>
                 </details>
