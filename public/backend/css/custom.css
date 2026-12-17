@@ -154,25 +154,16 @@ a {
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-/* On wide screens the current page, and the one under the pointer, is a tab cut out of the sidebar and joined to the page */
+/* On wide screens the current page is a tab cut out of the sidebar, joined to the page */
 @media (min-width: 992px) {
-    .sidebar .nav-item.active > .nav-link,
-    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover {
+    .sidebar .nav-item.active > .nav-link {
         margin-right: -1.5rem;
         padding-right: 2.25rem;
         border-radius: var(--admin-radius-card) 0 0 var(--admin-radius-card);
-        background: var(--admin-paper);
-        color: var(--admin-ink);
-    }
-
-    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover .sidebar-icon {
-        color: var(--admin-brand);
     }
 
     .sidebar .nav-item.active > .nav-link::before,
-    .sidebar .nav-item.active > .nav-link::after,
-    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover::before,
-    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover::after {
+    .sidebar .nav-item.active > .nav-link::after {
         content: "";
         position: absolute;
         right: 0;
@@ -181,14 +172,12 @@ a {
         pointer-events: none;
     }
 
-    .sidebar .nav-item.active > .nav-link::before,
-    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover::before {
+    .sidebar .nav-item.active > .nav-link::before {
         top: -12px;
         background: radial-gradient(circle at 0 0, transparent 11.5px, var(--admin-paper) 12px);
     }
 
-    .sidebar .nav-item.active > .nav-link::after,
-    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover::after {
+    .sidebar .nav-item.active > .nav-link::after {
         bottom: -12px;
         background: radial-gradient(circle at 0 100%, transparent 11.5px, var(--admin-paper) 12px);
     }
