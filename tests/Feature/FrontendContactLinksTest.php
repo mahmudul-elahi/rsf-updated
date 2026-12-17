@@ -45,3 +45,12 @@ test('the WhatsApp button appears only when a number is set', function () {
         ->assertSee('איך נוכל לעזור לך?')
         ->assertSee('class="whatsapp-prompt" role="status" data-delay="120" hidden', escape: false);
 });
+
+test('the WhatsApp prompt shows the chosen photo next to the message', function () {
+    Setting::create(['key' => 'whatsapp_number', 'value' => '+972-54-4697447']);
+    Setting::create(['key' => 'whatsapp_avatar', 'value' => 'storage/settings/agent.webp']);
+
+    $this->get(route('contact.index'))
+        ->assertOk()
+        ->assertSee('<img src="'.asset('storage/settings/agent.webp').'"', escape: false);
+});

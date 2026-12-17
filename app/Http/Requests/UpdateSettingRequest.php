@@ -34,6 +34,7 @@ class UpdateSettingRequest extends FormRequest
             'site_favicon' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,svg,ico', 'max:2048'],
             'contact_phone' => ['nullable', 'string', 'max:255'],
             'whatsapp_number' => ['nullable', 'string', 'max:255'],
+            'whatsapp_avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
             'contact_email' => ['nullable', 'email', 'max:255'],
             'facebook_url' => ['nullable', 'url', 'max:255'],
             'instagram_url' => ['nullable', 'url', 'max:255'],
