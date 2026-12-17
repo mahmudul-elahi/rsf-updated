@@ -1,4 +1,4 @@
-@props(['number', 'promptDelaySeconds' => 120])
+@props(['number', 'promptDelaySeconds' => 10])
 
 @php
     $digits = preg_replace('/\D+/', '', $number ?? '');

@@ -43,7 +43,7 @@ test('the WhatsApp button appears only when a number is set', function () {
         ->assertSee('class="whatsapp-float"', escape: false)
         ->assertSee('https://wa.me/972544697447', escape: false)
         ->assertSee('איך נוכל לעזור לך?')
-        ->assertSee('class="whatsapp-prompt" role="status" data-delay="120" hidden', escape: false);
+        ->assertSee('class="whatsapp-prompt" role="status" data-delay="10" hidden', escape: false);
 });
 
 test('the WhatsApp prompt shows the chosen photo next to the message', function () {
