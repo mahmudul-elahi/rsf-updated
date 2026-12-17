@@ -21,7 +21,7 @@
             <div class="drawer-header">
                 <a class="drawer-logo" href="{{ route('home') }}" wire:navigate>
                     @isset($settings['site_logo'])
-                        <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }} – דף הבית">
+                        <img loading="lazy" src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }} – דף הבית">
                     @else
                         {{ \App\View\SiteSettings::siteName() }}
                     @endisset

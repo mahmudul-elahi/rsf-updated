@@ -18,13 +18,14 @@ new class extends Component
     public function render(): View
     {
         $settings = SiteSettings::all();
+        $linkedPages = Page::whereIn('slug', ['השכרת-מערכות', 'חוויית-מבקר'])->get()->keyBy('slug');
 
         return $this->view([
             'homepage' => HomepageContent::from($settings),
             'products' => Product::latest()->take(3)->get(),
             'projects' => Project::orderByDesc('is_featured')->latest()->take(3)->get(),
-            'rentalPage' => Page::where('slug', 'השכרת-מערכות')->first(),
-            'visitorPage' => Page::where('slug', 'חוויית-מבקר')->first(),
+            'rentalPage' => $linkedPages->get('השכרת-מערכות'),
+            'visitorPage' => $linkedPages->get('חוויית-מבקר'),
             'clients' => Client::ordered()->where('type', ClientType::CLIENT)->get(),
         ])->layoutData([
             'schema' => [

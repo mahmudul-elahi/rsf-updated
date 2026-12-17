@@ -41,8 +41,9 @@ class AppServiceProvider extends ServiceProvider
             $view->with('settings', SiteSettings::all());
         });
 
+        // Pages that already counted unread messages pass the number down, saving a query
         View::composer('backend.layout.sidenav', function ($view) {
-            $view->with('sidebarUnreadMessages', Email::where('is_read', false)->count());
+            $view->with('sidebarUnreadMessages', $view->getData()['unreadMessages'] ?? Email::where('is_read', false)->count());
         });
 
         // Invalidate caches on model mutation

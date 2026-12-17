@@ -80,7 +80,7 @@ new class extends Component
                     <div class="lg:col-4 md:col-6">
                         <div class="headset-solution-card h-100">
                             @if (!empty($solution['image']))
-                                <img src="{{ $solution['image'] }}" {{ ImageSize::attributes($solution['image']) }} alt="{{ $solution['title'] }}"
+                                <img loading="lazy" src="{{ $solution['image'] }}" {{ ImageSize::attributes($solution['image']) }} alt="{{ $solution['title'] }}"
                                     class="headset-solution-icon headset-solution-img" loading="lazy">
                             @else
                                 <span class="headset-solution-icon">{{ $solution['icon'] }}</span>

@@ -21,7 +21,7 @@ class EmailController extends Controller
 
         return view('backend.emails.index', [
             'emails' => $emails,
-            'unreadCount' => Email::where('is_read', false)->count(),
+            'unreadMessages' => Email::where('is_read', false)->count(),
         ]);
     }
 

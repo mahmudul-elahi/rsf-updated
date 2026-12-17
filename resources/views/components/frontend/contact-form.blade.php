@@ -131,7 +131,7 @@ new class extends Component
             <div class="dialog-header border-0 pb-1">
                 <h2 class="dialog-title" id="{{ $formId }}PrivacyTitle">הגנה על הפרטיות שלך חשובה לנו</h2>
                 <button class="button-close" type="button" wire:click="cancelPrivacyConfirmation" aria-label="סגירה">
-                    <img src="{{ asset('frontend/icon/close.svg') }}" width="32" height="32" alt="">
+                    <img loading="lazy" src="{{ asset('frontend/icon/close.svg') }}" width="32" height="32" alt="">
                 </button>
             </div>
             <div class="dialog-body text-start">

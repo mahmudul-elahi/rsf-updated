@@ -4,7 +4,7 @@
                <div class="lg:col-5">
                    <div class="logo-footer">
                        @isset($settings['site_logo'])
-                           <img src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }}">
+                           <img loading="lazy" src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }}">
                        @endisset
                         {!! strip_tags($settings['site_description'] ?? '', '<p><br><strong><em><span><b><i>') !!}
                    </div>
@@ -134,7 +134,7 @@
 
                            <div class="cookies_header">
                                <div class="mb-5">
-                                   <img src="{{ asset('frontend/img/info-icon.png') }}" {{ \App\View\ImageSize::attributes('frontend/img/info-icon.png') }} alt="">
+                                   <img loading="lazy" src="{{ asset('frontend/img/info-icon.png') }}" {{ \App\View\ImageSize::attributes('frontend/img/info-icon.png') }} alt="">
                                </div>
                            </div>
 
