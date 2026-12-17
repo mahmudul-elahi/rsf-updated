@@ -1308,3 +1308,52 @@ label.form-label {
         height: 48px;
     }
 }
+
+/* Account menu behind the avatar in the mobile top bar */
+button.admin-bar-avatar {
+    padding: 0;
+    border: 0;
+}
+
+.admin-account-menu {
+    min-width: 230px;
+    max-width: calc(100vw - 2rem);
+    margin-top: 0.5rem !important;
+    padding: 0.375rem;
+    border: 0;
+    border-radius: 0.875rem;
+    box-shadow: 0 12px 36px rgba(14, 42, 71, 0.22);
+}
+
+.admin-account-menu .admin-account-menu-head span {
+    width: auto;
+}
+
+.admin-account-menu-head {
+    padding: 0.625rem 0.75rem 0.75rem;
+    border-bottom: 1px solid #eef2f6;
+    margin-bottom: 0.25rem;
+}
+
+.admin-account-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.admin-account-menu .dropdown-item .bi {
+    color: #64748b;
+    font-size: 1.05rem;
+}
+
+.admin-account-menu .admin-account-signout,
+.admin-account-menu .admin-account-signout .bi {
+    color: #c81e3a;
+}
+
+.admin-account-menu .admin-account-signout:hover {
+    background: #fdecef;
+}

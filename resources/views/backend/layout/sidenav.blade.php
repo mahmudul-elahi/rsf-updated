@@ -15,13 +15,28 @@
     <a class="admin-bar-icon" href="{{ url('/') }}" target="_blank" rel="noopener" aria-label="View website" title="View website">
         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
     </a>
-    <a class="admin-bar-avatar" href="{{ route('admin.profile.edit') }}" aria-label="My profile" title="My profile">
-        @if (auth()->user()?->avatar)
-            <img src="{{ \Illuminate\Support\Facades\Storage::url(auth()->user()->avatar) }}" alt="">
-        @else
-            <span aria-hidden="true">{{ strtoupper(substr(auth()->user()?->name ?? 'A', 0, 1)) }}</span>
-        @endif
-    </a>
+    <div class="dropdown">
+        <button type="button" class="admin-bar-avatar" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+            @if (auth()->user()?->avatar)
+                <img src="{{ \Illuminate\Support\Facades\Storage::url(auth()->user()->avatar) }}" alt="">
+            @else
+                <span aria-hidden="true">{{ strtoupper(substr(auth()->user()?->name ?? 'A', 0, 1)) }}</span>
+            @endif
+        </button>
+        <div class="dropdown-menu dropdown-menu-end admin-account-menu">
+            <div class="admin-account-menu-head">
+                <span class="d-block fw-semibold text-break">{{ auth()->user()?->name }}</span>
+                <small class="d-block text-muted text-break">{{ auth()->user()?->email }}</small>
+            </div>
+            <a class="dropdown-item" href="{{ route('admin.profile.edit') }}"><i class="bi bi-person-circle" aria-hidden="true"></i> My profile</a>
+            <a class="dropdown-item" href="{{ route('settings.index') }}"><i class="bi bi-gear" aria-hidden="true"></i> Settings</a>
+            <div class="dropdown-divider" role="separator"></div>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="dropdown-item admin-account-signout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button>
+            </form>
+        </div>
+    </div>
 </nav>
 
 <div class="admin-drawer-backdrop d-lg-none" data-admin-drawer-close hidden></div>

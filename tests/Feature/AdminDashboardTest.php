@@ -16,3 +16,16 @@ test('the dashboard counts content and leaves deleted messages out', function ()
         ->assertViewHas('stats', fn (array $stats) => collect($stats)->pluck('count', 'label')->map(fn ($count) => (int) $count)->only(['Products', 'Messages'])->all() === ['Products' => 2, 'Messages' => 2])
         ->assertSee('title="Unread messages">1</span>', escape: false);
 });
+
+test('the mobile account menu offers the profile, settings and sign out', function () {
+    $this->actingAs(admin())
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeInOrder([
+            'admin-account-menu',
+            'href="'.route('admin.profile.edit').'"',
+            'href="'.route('settings.index').'"',
+            'action="'.route('logout').'"',
+            'Sign out',
+        ], escape: false);
+});
