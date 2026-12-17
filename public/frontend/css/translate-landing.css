@@ -866,14 +866,29 @@ body.translate-landing {
 
 .whatsapp-prompt {
     position: fixed;
-    bottom: 96px;
+    bottom: 100px;
     left: 24px;
     z-index: 1040;
-    max-width: calc(100vw - 48px);
-    direction: ltr;
+    max-width: min(260px, calc(100vw - 48px));
+    padding: 12px 34px 12px 16px;
+    border-radius: 14px;
+    background: #fff;
+    color: #1d2b3a;
+    box-shadow: 0 8px 24px rgba(15, 30, 55, 0.25);
     opacity: 0;
     transform: translateY(12px);
     transition: opacity 0.35s, transform 0.35s;
+}
+
+.whatsapp-prompt::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 23px;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    transform: rotate(45deg);
 }
 
 .whatsapp-prompt[hidden] {
@@ -886,96 +901,44 @@ body.translate-landing {
 }
 
 .whatsapp-prompt-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: block;
     color: inherit !important;
     text-decoration: none;
-}
-
-.whatsapp-prompt-avatar {
-    position: relative;
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: #fff;
-    color: #128c7e;
-    font-size: 30px;
-    box-shadow: 0 6px 18px rgba(15, 30, 55, 0.25);
-}
-
-.whatsapp-prompt-avatar img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.whatsapp-prompt-avatar img.is-logo {
-    padding: 8px;
-    object-fit: contain;
-}
-
-.whatsapp-prompt-online {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    width: 14px;
-    height: 14px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: #25d366;
-}
-
-.whatsapp-prompt-message {
-    direction: rtl;
-    max-width: 220px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: #fff;
-    color: #1d2b3a;
     font-size: 16px;
     line-height: 1.4;
-    box-shadow: 0 6px 18px rgba(15, 30, 55, 0.2);
 }
 
 .whatsapp-prompt-close {
     position: absolute;
-    top: -10px;
-    right: -10px;
+    top: 6px;
+    right: 6px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: #fff;
+    background: #eef1f4;
     color: #1d2b3a;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1;
-    box-shadow: 0 2px 8px rgba(15, 30, 55, 0.25);
     cursor: pointer;
 }
 
 @media (max-width: 768px) {
     .whatsapp-prompt {
-        bottom: 72px;
+        bottom: 76px;
         left: 12px;
         max-width: calc(100vw - 24px);
     }
 
-    .whatsapp-prompt-avatar {
-        width: 48px;
-        height: 48px;
+    .whatsapp-prompt::after {
+        left: 17px;
     }
 
-    .whatsapp-prompt-message {
+    .whatsapp-prompt-link {
         font-size: 15px;
     }
 }

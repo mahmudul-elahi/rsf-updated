@@ -121,13 +121,6 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">WhatsApp Message Photo</label>
-                        <input type="file" name="whatsapp_avatar" class="dropify"
-                            data-default-file="{{ isset($settings['whatsapp_avatar']) ? asset($settings['whatsapp_avatar']) : '' }}">
-                        <small class="form-text text-muted">A square photo shown next to the "How can we help you?" message. The site logo is used when empty.</small>
-                    </div>
-
-                    <div class="mb-3">
                         <label class="form-label">Facebook URL</label>
                         <input type="text" name="facebook_url" class="form-control"
                             value="{{ $settings['facebook_url'] ?? '' }}">
