@@ -50,7 +50,7 @@
                 <div class="row g-2 align-items-center">
                     <div class="col-md-8"><input type="text" name="name" dir="rtl" class="form-control" placeholder="Category name" aria-label="Category name" value="{{ $category->name }}" required></div>
                     <div class="col-md-2"><input type="number" min="0" name="sort_order" class="form-control" placeholder="Order" aria-label="Order" value="{{ $category->sort_order }}"></div>
-                    <div class="col-md-2"><button type="submit" class="btn btn-gray-800 w-100">Save</button></div>
+                    <div class="col-md-2"><button type="submit" class="btn btn-outline-gray-800 w-100">Save</button></div>
                 </div>
             </form>
             <div class="d-flex justify-content-between align-items-center mt-2">

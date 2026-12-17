@@ -10,7 +10,7 @@
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <h2 class="h4">{{ $member->exists ? 'Edit Person' : 'Add Person' }}</h2>
-        <a href="{{ route('team-members.index') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
+        <a href="{{ route('team-members.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center">
             <i class="bi bi-arrow-left me-2"></i>
             Back to Team
         </a>

@@ -92,32 +92,32 @@
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <div class="border rounded p-3 h-100">
-                                <div class="text-muted small text-uppercase mb-1">Full Name</div>
+                                <div class="text-muted small mb-1">Full name</div>
                                 <div class="fw-semibold">{{ $email->full_name }}</div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="border rounded p-3 h-100">
-                                <div class="text-muted small text-uppercase mb-1">Company</div>
+                                <div class="text-muted small mb-1">Company</div>
                                 <div class="fw-semibold">{{ $email->company_name ?: '—' }}</div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="border rounded p-3 h-100">
-                                <div class="text-muted small text-uppercase mb-1">Email</div>
+                                <div class="text-muted small mb-1">Email</div>
                                 <div class="fw-semibold">{{ $email->email }}</div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="border rounded p-3 h-100">
-                                <div class="text-muted small text-uppercase mb-1">Phone</div>
+                                <div class="text-muted small mb-1">Phone</div>
                                 <div class="fw-semibold">{{ $email->phone ?: '—' }}</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="border rounded p-4 bg-light">
-                        <div class="text-muted small text-uppercase mb-2">Message</div>
+                        <div class="text-muted small mb-2">Message</div>
                         <div style="white-space: pre-line;">{{ $email->details ?: '—' }}</div>
                     </div>
                 </div>

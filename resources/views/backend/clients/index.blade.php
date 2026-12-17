@@ -72,7 +72,7 @@
                 <div class="col-md-3"><input type="file" name="logo" class="form-control" accept="image/*" aria-label="Logo"></div>
                 <div class="col-md-2"><input type="url" name="website" class="form-control" placeholder="Website (optional)" aria-label="Website" value="{{ $client->website }}"></div>
                 <div class="col-md-1"><input type="number" min="0" name="sort_order" class="form-control" placeholder="Order" aria-label="Order" value="{{ $client->sort_order }}"></div>
-                <div class="col-md-2"><button type="submit" class="btn btn-gray-800 w-100">Save</button></div>
+                <div class="col-md-2"><button type="submit" class="btn btn-outline-gray-800 w-100">Save</button></div>
                 </div>
             </form>
             <form action="{{ route('clients.destroy', $client) }}" method="POST" class="mt-2">

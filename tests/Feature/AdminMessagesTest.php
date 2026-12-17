@@ -10,7 +10,7 @@ test('the sidebar and inbox show how many messages are unread', function () {
 
     $response->assertOk()
         ->assertSee('title="Unread messages">2</span>', escape: false)
-        ->assertSee('2 unread');
+        ->assertSee('2 of 3 messages unread.');
 });
 
 test('the sidebar shows no unread badge when every message is read', function () {

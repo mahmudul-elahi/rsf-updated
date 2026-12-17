@@ -61,108 +61,109 @@
             </div>
         </div>
         <ul class="nav flex-column pt-3 pt-md-0">
-            <li class="nav-item">
-                <a href="{{ route('dashboard') }}" class="nav-link d-flex align-items-center">
+            <li class="sidebar-brand">
+                <a href="{{ route('dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none">
                     @if (!empty($settings['site_logo']))
-                        <img src="{{ asset($settings['site_logo']) }}" height="48" alt="RSF Israel" style="filter: invert(1) hue-rotate(180deg)">
+                        <img src="{{ asset($settings['site_logo']) }}" height="40" alt="{{ $settings['site_name'] ?? 'RSF Israel' }}">
                     @else
-                        <span class="sidebar-icon"><i class="bi bi-shield-lock-fill fs-5 text-primary"></i></span>
-                        <span class="mt-1 ms-1 sidebar-text">RSF Israel</span>
+                        <span class="sidebar-brand-name">{{ $settings['site_name'] ?? 'RSF Israel' }}</span>
                     @endif
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                <a href="{{ route('dashboard') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-speedometer2 me-2"></i></span>
+                <a href="{{ route('dashboard') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('dashboard')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-speedometer2"></i></span>
                     <span class="sidebar-text">Dashboard</span>
                 </a>
             </li>
+            <li class="nav-item {{ request()->routeIs('emails.*') ? 'active' : '' }}">
+                <a href="{{ route('emails.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('emails.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-envelope"></i></span>
+                    <span class="sidebar-text">Messages</span>
+                    @if ($sidebarUnreadMessages > 0)
+                        <span class="badge rounded-pill ms-auto" title="Unread messages">{{ $sidebarUnreadMessages }}</span>
+                    @endif
+                </a>
+            </li>
+            <li class="sidebar-group">Content</li>
             <li class="nav-item {{ request()->routeIs('homepage.*') ? 'active' : '' }}">
-                <a href="{{ route('homepage.edit') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-house-door me-2"></i></span>
+                <a href="{{ route('homepage.edit') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('homepage.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-house-door"></i></span>
                     <span class="sidebar-text">Homepage</span>
                 </a>
             </li>
-            <li class="nav-item {{ request()->routeIs('clients.*') ? 'active' : '' }}">
-                <a href="{{ route('clients.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-building me-2"></i></span>
-                    <span class="sidebar-text">Client Logos</span>
-                </a>
-            </li>
-            <li class="nav-item {{ request()->routeIs('team-members.*') ? 'active' : '' }}">
-                <a href="{{ route('team-members.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-people me-2"></i></span>
-                    <span class="sidebar-text">Team</span>
-                </a>
-            </li>
-            <li class="nav-item {{ request()->routeIs('blogs.*') ? 'active' : '' }}">
-                <a href="{{ route('blogs.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-journal-text me-2"></i></span>
-                    <span class="sidebar-text">Blogs</span>
-                </a>
-            </li>
             <li class="nav-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                <a href="{{ route('products.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-box-seam me-2"></i></span>
+                <a href="{{ route('products.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('products.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-box-seam"></i></span>
                     <span class="sidebar-text">Products</span>
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('product-categories.*') ? 'active' : '' }}">
-                <a href="{{ route('product-categories.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-tags me-2"></i></span>
-                    <span class="sidebar-text">Product Categories</span>
+                <a href="{{ route('product-categories.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('product-categories.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-tags"></i></span>
+                    <span class="sidebar-text">Product categories</span>
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('projects.*') ? 'active' : '' }}">
-                <a href="{{ route('projects.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-kanban me-2"></i></span>
+                <a href="{{ route('projects.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('projects.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-kanban"></i></span>
                     <span class="sidebar-text">Projects</span>
                 </a>
             </li>
-            <li class="nav-item {{ request()->routeIs('accessibilities.*') ? 'active' : '' }}">
-                <a href="{{ route('accessibilities.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-universal-access me-2"></i></span>
-                    <span class="sidebar-text">Accessibility</span>
-                </a>
-            </li>
-            <li class="nav-item {{ request()->routeIs('emails.*') ? 'active' : '' }}">
-                <a href="{{ route('emails.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-envelope me-2"></i></span>
-                    <span class="sidebar-text">E-mail</span>
-                    @if ($sidebarUnreadMessages > 0)
-                        <span class="badge rounded-pill bg-danger ms-auto" title="Unread messages">{{ $sidebarUnreadMessages }}</span>
-                    @endif
+            <li class="nav-item {{ request()->routeIs('blogs.*') ? 'active' : '' }}">
+                <a href="{{ route('blogs.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('blogs.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-journal-text"></i></span>
+                    <span class="sidebar-text">Blog posts</span>
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('pages.*') ? 'active' : '' }}">
-                <a href="{{ route('pages.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-file-earmark-text me-2"></i></span>
+                <a href="{{ route('pages.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('pages.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-file-earmark-text"></i></span>
                     <span class="sidebar-text">Pages</span>
                 </a>
             </li>
+            <li class="nav-item {{ request()->routeIs('accessibilities.*') ? 'active' : '' }}">
+                <a href="{{ route('accessibilities.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('accessibilities.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-universal-access"></i></span>
+                    <span class="sidebar-text">Accessibility</span>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->routeIs('team-members.*') ? 'active' : '' }}">
+                <a href="{{ route('team-members.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('team-members.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-people"></i></span>
+                    <span class="sidebar-text">Team</span>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->routeIs('clients.*') ? 'active' : '' }}">
+                <a href="{{ route('clients.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('clients.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-building"></i></span>
+                    <span class="sidebar-text">Client logos</span>
+                </a>
+            </li>
+            <li class="sidebar-group">Site</li>
             <li class="nav-item {{ request()->routeIs('menus.*') ? 'active' : '' }}">
-                <a href="{{ route('menus.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-list-nested me-2"></i></span>
-                    <span class="sidebar-text">Menu Builder</span>
+                <a href="{{ route('menus.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('menus.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-list-nested"></i></span>
+                    <span class="sidebar-text">Menu builder</span>
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('settings.*') ? 'active' : '' }}">
-                <a href="{{ route('settings.index') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-gear me-2"></i></span>
+                <a href="{{ route('settings.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('settings.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-gear"></i></span>
                     <span class="sidebar-text">Settings</span>
                 </a>
             </li>
+            <li class="sidebar-group">Account</li>
             <li class="nav-item {{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
-                <a href="{{ route('admin.profile.edit') }}" class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon"><i class="bi bi-person-circle me-2"></i></span>
-                    <span class="sidebar-text">Admin Profile</span>
+                <a href="{{ route('admin.profile.edit') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('admin.profile.*')) aria-current="page" @endif>
+                    <span class="sidebar-icon"><i class="bi bi-person-circle"></i></span>
+                    <span class="sidebar-text">My profile</span>
                 </a>
             </li>
-            <li role="separator" class="dropdown-divider mt-3 mb-3 border-gray-700"></li>
-            <li class="nav-item">
-                <a href="{{ url('/') }}" class="nav-link d-flex align-items-center" target="_blank" rel="noopener">
-                    <span class="sidebar-icon"><i class="bi bi-box-arrow-up-right me-2"></i></span>
-                    <span class="sidebar-text">View Website</span>
+            <li class="nav-item mt-4">
+                <a href="{{ url('/') }}" class="nav-link sidebar-site-link d-flex align-items-center" target="_blank" rel="noopener">
+                    <span class="sidebar-icon"><i class="bi bi-box-arrow-up-right"></i></span>
+                    <span class="sidebar-text">View website</span>
                 </a>
             </li>
         </ul>

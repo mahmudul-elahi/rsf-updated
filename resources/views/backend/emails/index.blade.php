@@ -7,11 +7,11 @@
         <div>
             <h2 class="h4 mb-0">Messages</h2>
             <p class="text-muted small mb-0">
-                {{ $emails->total() }} {{ Str::plural('message', $emails->total()) }}
                 @if ($unreadCount > 0)
-                    · <span class="fw-bold text-danger">{{ $unreadCount }} unread</span>
+                    {{ $unreadCount }} of {{ $emails->total() }} {{ Str::plural('message', $emails->total()) }} unread. Starred messages stay at the top.
+                @else
+                    {{ $emails->total() }} {{ Str::plural('message', $emails->total()) }}, all read. Starred messages stay at the top.
                 @endif
-                · Starred messages stay at the top.
             </p>
         </div>
     </div>

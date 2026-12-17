@@ -22,6 +22,10 @@
             });
         }
 
+        document.querySelectorAll('input[type="text"]:not([dir]), input:not([type]):not([dir]), textarea:not([dir])').forEach(function (field) {
+            field.setAttribute('dir', 'auto');
+        });
+
         document.addEventListener('click', function (event) {
             var trigger = event.target.closest('[data-confirm]');
 

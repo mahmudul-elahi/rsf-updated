@@ -54,7 +54,7 @@
                         </td>
                         <td>{{ $member->blogs_count }}</td>
                         <td class="text-end">
-                            <a href="{{ route('team-members.edit', $member) }}" class="btn btn-sm btn-gray-800">Edit</a>
+                            <a href="{{ route('team-members.edit', $member) }}" class="btn btn-sm btn-outline-gray-800">Edit</a>
                             <form action="{{ route('team-members.destroy', $member) }}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')

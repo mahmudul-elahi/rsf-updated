@@ -26,7 +26,7 @@
         </div>
 
         <div class="btn-toolbar mb-2 mb-md-0">
-            <a href="{{ route('products.index') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
+            <a href="{{ route('products.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center">
                 <i class="bi bi-arrow-left me-2"></i>
                 Back to Products
             </a>

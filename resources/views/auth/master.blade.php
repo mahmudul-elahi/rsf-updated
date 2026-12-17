@@ -9,7 +9,7 @@
     @yield('style')
 </head>
 
-<body>
+<body class="auth-page">
 
     <main>
         @yield('content')

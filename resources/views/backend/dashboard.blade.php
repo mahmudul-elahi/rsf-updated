@@ -24,7 +24,7 @@
 
     <div class="row g-3 mb-4">
         @foreach ($stats as $stat)
-            <div class="col-12 col-sm-6 col-xl-3">
+            <div class="col-6 col-xl-3">
                 <div class="card border-0 shadow-sm h-100 admin-stat-card">
                     <div class="card-body d-flex align-items-center gap-3">
                         <div class="admin-stat-icon admin-stat-{{ $stat['color'] }}">
@@ -45,7 +45,7 @@
             </div>
         @endforeach
 
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-6 col-xl-3">
             <div class="card border-0 shadow-sm h-100 admin-stat-card">
                 <div class="card-body d-flex align-items-center gap-3">
                     <div class="admin-stat-icon admin-stat-dark">
