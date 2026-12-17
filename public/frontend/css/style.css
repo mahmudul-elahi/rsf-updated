@@ -2969,6 +2969,10 @@ input[dir="ltr"] {
 }
 
 .faq-item i {
+    flex-shrink: 0;
+    color: var(--color-heading);
+    font-size: 18px;
+    -webkit-text-stroke: 1.5px currentColor;
     transition: transform 0.2s;
 }
 
@@ -3005,6 +3009,7 @@ input[dir="ltr"] {
 }
 
 [data-bs-theme="dark"] :is(.home-overview, .faq-section, .product-card) :is(h2, h3),
+[data-bs-theme="dark"] .faq-item i,
 [data-bs-theme="dark"] .home-summary {
     color: #90caf9 !important;
 }
