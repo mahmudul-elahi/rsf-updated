@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Settings')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -86,11 +88,6 @@
                             value="{{ $settings['contact_phone'] ?? '' }}">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Fax</label>
-                        <input type="text" name="contact_fax" class="form-control"
-                            value="{{ $settings['contact_fax'] ?? '' }}">
-                    </div>
 
                     <div class="mb-3">
                         <label class="form-label">Email</label>
@@ -103,10 +100,6 @@
                         <textarea name="contact_address" rows="3" class="form-control">{{ $settings['contact_address'] ?? '' }}</textarea>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Google Map Embed</label>
-                        <textarea name="google_map_embed" rows="3" class="form-control">{{ $settings['google_map_embed'] ?? '' }}</textarea>
-                    </div>
 
                 </div>
 
@@ -190,10 +183,12 @@
 
 
 
-            <button type="submit" class="btn btn-primary mt-4">
-                <i class="bi bi-save me-1"></i>
-                Update Settings
-            </button>
+            <div class="admin-sticky-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i>
+                    Save Settings
+                </button>
+            </div>
 
         </form>
     </div>

@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Products')
+
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
@@ -16,11 +18,10 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="breadcrumb-item"><a href="#">Products</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">All Products</li>
+                    <li class="breadcrumb-item active" aria-current="page">Products</li>
                 </ol>
             </nav>
-            <h2 class="h4">List Of Products</h2>
+            <h2 class="h4">Products</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
             <a href="{{ route('products.create') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
@@ -29,7 +30,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
                     </path>
                 </svg>
-                New Products
+                New Product
             </a>
         </div>
     </div>
@@ -83,7 +84,7 @@
                                         @method('DELETE')
 
                                         <button type="submit" class="dropdown-item text-danger rounded-bottom"
-                                            onclick="return confirm('Are you sure you want to delete this product?')">
+                                            data-confirm="Delete this product?">
                                             <i class="bi bi-trash me-2"></i> Remove
                                         </button>
                                     </form>

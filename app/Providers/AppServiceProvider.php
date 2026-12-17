@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Email;
 use App\Models\Menu;
 use App\Models\Page;
 use App\Models\Project;
@@ -38,6 +39,10 @@ class AppServiceProvider extends ServiceProvider
         // Share cached settings with backend and auth layouts for logo/name
         View::composer(['backend.*', 'auth.*'], function ($view) {
             $view->with('settings', SiteSettings::all());
+        });
+
+        View::composer('backend.layout.sidenav', function ($view) {
+            $view->with('sidebarUnreadMessages', Email::where('is_read', false)->count());
         });
 
         // Invalidate caches on model mutation

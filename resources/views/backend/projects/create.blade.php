@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'New Project')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -105,14 +107,16 @@
                 <label class="form-check-label" for="is_featured">Show under selected projects on the About page</label>
             </div>
 
-            <button type="submit" class="btn btn-primary">
-                <svg class="icon icon-xs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
-                    </path>
-                </svg>
-                Create Project
-            </button>
+            <div class="admin-sticky-actions">
+                <button type="submit" class="btn btn-primary">
+                    <svg class="icon icon-xs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
+                        </path>
+                    </svg>
+                    Create Project
+                </button>
+            </div>
         </form>
     </div>
 @endsection

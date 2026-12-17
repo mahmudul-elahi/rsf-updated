@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Edit Blog Post')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -123,10 +125,12 @@
                 @enderror
             </div>
 
-            <button type="submit" class="btn btn-primary mt-4">
-                <i class="bi bi-check-lg me-1"></i>
-                Update Blog
-            </button>
+            <div class="admin-sticky-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Update Blog
+                </button>
+            </div>
         </form>
     </div>
 @endsection

@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Blogs')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -15,11 +17,10 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="breadcrumb-item"><a href="#">Blogs</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">All Blogs</li>
+                    <li class="breadcrumb-item active" aria-current="page">Blogs</li>
                 </ol>
             </nav>
-            <h2 class="h4">List Of Blogs</h2>
+            <h2 class="h4">Blogs</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
             <a href="{{ route('blogs.create') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
@@ -77,7 +78,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="dropdown-item text-danger rounded-bottom"
-                                            onclick="return confirm('Are you sure you want to delete this blog?')">
+                                            data-confirm="Delete this blog?">
                                             <i class="bi bi-trash me-2"></i> Remove
                                         </button>
                                     </form>

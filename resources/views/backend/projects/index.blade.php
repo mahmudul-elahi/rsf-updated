@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Projects')
+
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
@@ -16,11 +18,10 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="breadcrumb-item"><a href="#">Projects</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">All Projects</li>
+                    <li class="breadcrumb-item active" aria-current="page">Projects</li>
                 </ol>
             </nav>
-            <h2 class="h4">List Of Projects</h2>
+            <h2 class="h4">Projects</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
             <a href="{{ route('projects.create') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
@@ -29,7 +30,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
                     </path>
                 </svg>
-                New Projects
+                New Project
             </a>
         </div>
     </div>
@@ -88,7 +89,7 @@
                                         @method('DELETE')
 
                                         <button type="submit" class="dropdown-item text-danger rounded-bottom"
-                                            onclick="return confirm('Are you sure you want to delete this project?')">
+                                            data-confirm="Delete this project?">
                                             <i class="bi bi-trash me-2"></i> Remove
                                         </button>
                                     </form>

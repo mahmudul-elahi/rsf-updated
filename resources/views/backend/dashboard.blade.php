@@ -4,190 +4,87 @@
 
 @section('content')
 
-    <div class="py-4">
-        <h4 class="mb-0">Overview</h4>
-        <p class="text-muted small mb-0">Welcome back! Here's what's happening.</p>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 py-4">
+        <div>
+            <h4 class="mb-0">Welcome back, {{ Str::before(auth()->user()->name, ' ') }}</h4>
+            <p class="text-muted small mb-0">
+                @if ($unreadMessages > 0)
+                    You have <a href="{{ route('emails.index') }}" class="fw-bold">{{ $unreadMessages }} unread {{ Str::plural('message', $unreadMessages) }}</a>.
+                @else
+                    You're all caught up — no unread messages.
+                @endif
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('products.create') }}" class="btn btn-sm btn-gray-800"><i class="bi bi-plus-lg me-1"></i> Product</a>
+            <a href="{{ route('blogs.create') }}" class="btn btn-sm btn-outline-gray-800"><i class="bi bi-plus-lg me-1"></i> Blog Post</a>
+            <a href="{{ route('projects.create') }}" class="btn btn-sm btn-outline-gray-800"><i class="bi bi-plus-lg me-1"></i> Project</a>
+        </div>
     </div>
 
-    {{-- Stat Cards --}}
     <div class="row g-3 mb-4">
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon-box bg-primary bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px">
-                        <i class="bi bi-box-seam fs-4 text-primary"></i>
-                    </div>
-                    <div>
-                        <div class="h3 mb-0 fw-bold">{{ $totalProducts }}</div>
-                        <div class="text-muted small">Products</div>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <a href="{{ route('products.index') }}" class="text-primary small text-decoration-none">
-                        View all <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon-box bg-success bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px">
-                        <i class="bi bi-kanban fs-4 text-success"></i>
-                    </div>
-                    <div>
-                        <div class="h3 mb-0 fw-bold">{{ $totalProjects }}</div>
-                        <div class="text-muted small">Projects</div>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <a href="{{ route('projects.index') }}" class="text-success small text-decoration-none">
-                        View all <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon-box bg-warning bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px">
-                        <i class="bi bi-journal-text fs-4 text-warning"></i>
-                    </div>
-                    <div>
-                        <div class="h3 mb-0 fw-bold">{{ $totalBlogs }}</div>
-                        <div class="text-muted small">Blog Posts</div>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <a href="{{ route('blogs.index') }}" class="text-warning small text-decoration-none">
-                        View all <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon-box bg-info bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px">
-                        <i class="bi bi-envelope fs-4 text-info"></i>
-                    </div>
-                    <div>
-                        <div class="h3 mb-0 fw-bold">{{ $totalMessages }}</div>
-                        <div class="text-muted small">
-                            Messages
-                            @if ($unreadMessages > 0)
+        @foreach ($stats as $stat)
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm h-100 admin-stat-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="admin-stat-icon admin-stat-{{ $stat['color'] }}">
+                            <i class="bi {{ $stat['icon'] }}"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="h3 mb-0 fw-bold">{{ $stat['count'] }}</div>
+                            <a href="{{ route($stat['route']) }}" class="stretched-link text-muted small text-decoration-none">
+                                {{ $stat['label'] }}
+                            </a>
+                            @if ($stat['route'] === 'emails.index' && $unreadMessages > 0)
                                 <span class="badge bg-danger ms-1">{{ $unreadMessages }} new</span>
                             @endif
                         </div>
+                        <i class="bi bi-chevron-right text-gray-400"></i>
                     </div>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <a href="{{ route('emails.index') }}" class="text-info small text-decoration-none">
-                        View all <i class="bi bi-arrow-right"></i>
-                    </a>
                 </div>
             </div>
-        </div>
+        @endforeach
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
+            <div class="card border-0 shadow-sm h-100 admin-stat-card">
                 <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon-box bg-secondary bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px">
-                        <i class="bi bi-file-earmark-text fs-4 text-secondary"></i>
+                    <div class="admin-stat-icon admin-stat-dark">
+                        <i class="bi bi-house-door"></i>
                     </div>
-                    <div>
-                        <div class="h3 mb-0 fw-bold">{{ $totalPages }}</div>
-                        <div class="text-muted small">Pages</div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Edit Homepage</div>
+                        <a href="{{ route('homepage.edit') }}" class="stretched-link text-muted small text-decoration-none">Texts, images &amp; FAQ</a>
                     </div>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <a href="{{ route('pages.index') }}" class="text-secondary small text-decoration-none">
-                        View all <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon-box bg-purple bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px;background:rgba(147, 51, 234, 0.1)">
-                        <i class="bi bi-universal-access fs-4" style="color:#9333ea"></i>
-                    </div>
-                    <div>
-                        <div class="h3 mb-0 fw-bold">{{ $totalAccessibilities }}</div>
-                        <div class="text-muted small">Accessibility</div>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <a href="{{ route('accessibilities.index') }}" class="small text-decoration-none" style="color:#9333ea">
-                        View all <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon-box bg-danger bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px">
-                        <i class="bi bi-people fs-4 text-danger"></i>
-                    </div>
-                    <div>
-                        <div class="h3 mb-0 fw-bold">{{ $totalUsers }}</div>
-                        <div class="text-muted small">Users</div>
-                    </div>
+                    <i class="bi bi-chevron-right text-gray-400"></i>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Recent Messages --}}
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between align-items-center">
             <h6 class="mb-0">Recent Messages</h6>
-            <a href="{{ route('emails.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            <a href="{{ route('emails.index') }}" class="btn btn-sm btn-outline-gray-800">View All</a>
         </div>
         <div class="card-body p-0">
             @if ($recentMessages->isEmpty())
-                <p class="text-muted text-center py-4 mb-0">No messages yet.</p>
+                <div class="text-muted text-center py-5">
+                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                    No messages yet.
+                </div>
             @else
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Sender</th>
-                                <th>Preview</th>
-                                <th>Received</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($recentMessages as $message)
-                                <tr>
-                                    <td>
-                                        <span class="fw-{{ $message->is_read ? 'normal' : 'bold' }}">
-                                            {{ $message->full_name }}
-                                        </span>
-                                        @if (!$message->is_read)
-                                            <span class="badge bg-danger ms-1">New</span>
-                                        @endif
-                                    </td>
-                                    <td class="text-muted small">{{ Str::limit($message->details, 80) }}</td>
-                                    <td class="text-muted small text-nowrap">{{ $message->created_at->diffForHumans() }}</td>
-                                    <td>
-                                        <a href="{{ route('emails.show', $message) }}"
-                                            class="btn btn-sm btn-outline-secondary">
-                                            <i class="bi bi-eye"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                <div class="list-group list-group-flush">
+                    @foreach ($recentMessages as $message)
+                        <a href="{{ route('emails.show', $message) }}"
+                            class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3">
+                            <span @class(['admin-unread-dot', 'invisible' => $message->is_read]) title="Unread"></span>
+                            <span class="text-truncate" style="width: 200px">
+                                <span @class(['fw-bold' => ! $message->is_read])>{{ $message->full_name }}</span>
+                            </span>
+                            <span class="text-muted small text-truncate flex-grow-1 d-none d-md-block">{{ Str::limit($message->details, 100) }}</span>
+                            <span class="text-muted small text-nowrap ms-auto">{{ $message->created_at->diffForHumans() }}</span>
+                        </a>
+                    @endforeach
                 </div>
             @endif
         </div>

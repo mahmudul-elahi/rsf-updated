@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Accessibility')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -72,7 +74,7 @@
                                         @method('DELETE')
 
                                         <button type="submit" class="dropdown-item text-danger rounded-bottom"
-                                            onclick="return confirm('Are you sure you want to delete this item?')">
+                                            data-confirm="Delete this item?">
                                             <i class="bi bi-trash me-2"></i> Remove
                                         </button>
                                     </form>

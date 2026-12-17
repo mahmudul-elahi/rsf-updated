@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Homepage')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -120,10 +122,12 @@
                 <small class="form-text text-muted">Name and email are always shown. This applies to the contact form on every page.</small>
             </fieldset>
 
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-check-lg me-1"></i>
-                Update Homepage
-            </button>
+            <div class="admin-sticky-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Update Homepage
+                </button>
+            </div>
         </form>
     </div>
 @endsection

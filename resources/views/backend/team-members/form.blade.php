@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', $member->exists ? 'Edit Person' : 'Add Person')
+
 @php
     $links = array_values(old('links', $member->links ?? []));
     $links = array_pad($links, min(count($links) + 4, 50), []);

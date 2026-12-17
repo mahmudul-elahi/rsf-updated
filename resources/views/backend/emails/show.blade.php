@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Message')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -29,11 +31,6 @@
         </div>
     </div>
 
-    @if (session('success'))
-        <div class="alert alert-success" role="alert">
-            {{ session('success') }}
-        </div>
-    @endif
 
     <div class="row g-4">
         <div class="col-lg-5">

@@ -3,7 +3,7 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>@yield('title')</title>
+    <title>@yield('title', 'Admin') · {{ $settings['site_name'] ?? 'RSF Israel' }} Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     @include('backend.layout.style')
     @yield('style')
@@ -23,6 +23,7 @@
     </main>
 
     @include('backend.layout.script')
+    @include('backend.layout.flash')
     @yield('script')
     @stack('scripts')
 

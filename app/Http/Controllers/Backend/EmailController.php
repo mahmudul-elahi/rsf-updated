@@ -19,7 +19,10 @@ class EmailController extends Controller
         $emails = Email::orderBy('is_fav', 'desc')->latest()
             ->paginate(10);
 
-        return view('backend.emails.index', compact('emails'));
+        return view('backend.emails.index', [
+            'emails' => $emails,
+            'unreadCount' => Email::where('is_read', false)->count(),
+        ]);
     }
 
     /**

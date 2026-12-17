@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Edit Accessibility Item')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -90,10 +92,12 @@
                 @enderror
             </div>
 
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-check-lg me-1"></i>
-                Update Item
-            </button>
+            <div class="admin-sticky-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Update Item
+                </button>
+            </div>
         </form>
     </div>
 @endsection

@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Menu Builder')
+
 @section('style')
     <style>
         .menu-builder-shell {
@@ -194,12 +196,6 @@
         </div>
     </div>
 
-    @if (session('success'))
-        <div class="alert alert-success border-0 shadow-sm d-flex align-items-center gap-2 mb-4">
-            <i class="bi bi-check-circle-fill text-success"></i>
-            {{ session('success') }}
-        </div>
-    @endif
 
     @if ($errors->any())
         <div class="alert alert-danger border-0 shadow-sm mb-4">

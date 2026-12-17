@@ -1,5 +1,7 @@
 @extends('backend.master')
 
+@section('title', 'Product Categories')
+
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
         <div class="d-block mb-4 mb-md-0">
@@ -56,7 +58,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-sm btn-outline-danger"
-                        onclick="return confirm('Delete this category? Its products stay on the site under “Other solutions”.')">Delete</button>
+                        data-confirm="Delete this category? Its products stay on the site under “Other solutions”.">Delete</button>
                 </form>
                 <small class="text-muted">{{ $category->products_count }} {{ Str::plural('product', $category->products_count) }}</small>
             </div>
