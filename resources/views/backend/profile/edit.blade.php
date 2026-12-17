@@ -1,7 +1,7 @@
 @use('Illuminate\Support\Facades\Storage')
 @extends('backend.master')
 
-@section('title', 'My Profile')
+@section('title', 'My profile')
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
@@ -16,7 +16,7 @@
                     <li class="breadcrumb-item active">Admin Profile</li>
                 </ol>
             </nav>
-            <h2 class="h4">Admin Profile Settings</h2>
+            <h2 class="h4">My profile</h2>
             <p class="mb-0 text-muted">Manage your name, photo, email and password.</p>
         </div>
     </div>

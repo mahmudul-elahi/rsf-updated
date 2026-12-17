@@ -30,7 +30,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
                     </path>
                 </svg>
-                New Project
+                New project
             </a>
         </div>
     </div>
@@ -54,7 +54,7 @@
                         </td>
                         <td>
                             <div class="avatar">
-                                <img class="rounded" alt="Image placeholder" src="{{ asset($project->image) }}">
+                                <img class="rounded" alt="" src="{{ asset($project->image) }}">
                             </div>
                         </td>
                         <td>

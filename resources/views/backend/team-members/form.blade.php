@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', $member->exists ? 'Edit Person' : 'Add Person')
+@section('title', $member->exists ? 'Edit person' : 'Add person')
 
 @php
     $links = array_values(old('links', $member->links ?? []));
@@ -9,10 +9,10 @@
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
-        <h2 class="h4">{{ $member->exists ? 'Edit Person' : 'Add Person' }}</h2>
-        <a href="{{ route('team-members.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center">
+        <h2 class="h4">{{ $member->exists ? 'Edit person' : 'Add person' }}</h2>
+        <a href="{{ route('team-members.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center admin-back">
             <i class="bi bi-arrow-left me-2"></i>
-            Back to Team
+            Team
         </a>
     </div>
 

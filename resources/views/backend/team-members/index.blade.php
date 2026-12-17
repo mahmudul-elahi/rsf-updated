@@ -20,7 +20,7 @@
         </div>
         <a href="{{ route('team-members.create') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
             <i class="bi bi-plus-lg me-2"></i>
-            Add Person
+            Add person
         </a>
     </div>
 
@@ -42,9 +42,14 @@
                         <td>
                             @if ($member->photo)
                                 <img src="{{ asset($member->photo) }}" alt="" width="48" height="48" class="rounded" style="object-fit: cover">
+                            @else
+                                <span class="admin-initial" aria-hidden="true">{{ mb_substr($member->name, 0, 1) }}</span>
                             @endif
                         </td>
-                        <td>{{ $member->name }}</td>
+                        <td>
+                            {{ $member->name }}
+                            <small class="d-block d-sm-none text-muted">{{ $member->role }}</small>
+                        </td>
                         <td>{{ $member->role }}</td>
                         <td>
                             <span class="badge {{ $member->is_published ? 'bg-success' : 'bg-secondary' }}">{{ $member->is_published ? 'Published' : 'Hidden' }}</span>

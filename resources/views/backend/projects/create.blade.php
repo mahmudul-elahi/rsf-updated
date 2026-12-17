@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'New Project')
+@section('title', 'New project')
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
@@ -18,15 +18,15 @@
                         </a>
                     </li>
                     <li class="breadcrumb-item"><a href="{{ route('projects.index') }}">Projects</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Create Projects</li>
+                    <li class="breadcrumb-item active" aria-current="page">New</li>
                 </ol>
             </nav>
-            <h2 class="h4">Create New Project</h2>
+            <h2 class="h4">New project</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
-            <a href="{{ route('projects.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center">
+            <a href="{{ route('projects.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center admin-back">
                 <i class="bi bi-arrow-left me-2"></i>
-                Back to Projects
+                Projects
             </a>
         </div>
     </div>

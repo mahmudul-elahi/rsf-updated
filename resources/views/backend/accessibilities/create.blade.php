@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'New Accessibility Item')
+@section('title', 'New accessibility item')
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
@@ -13,15 +13,15 @@
                         </a>
                     </li>
                     <li class="breadcrumb-item"><a href="{{ route('accessibilities.index') }}">Accessibility</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Create</li>
+                    <li class="breadcrumb-item active" aria-current="page">New</li>
                 </ol>
             </nav>
-            <h2 class="h4">Create Accessibility Item</h2>
+            <h2 class="h4">New accessibility item</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
-            <a href="{{ route('accessibilities.index') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
+            <a href="{{ route('accessibilities.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center admin-back">
                 <i class="bi bi-arrow-left me-2"></i>
-                Back
+                Accessibility
             </a>
         </div>
     </div>

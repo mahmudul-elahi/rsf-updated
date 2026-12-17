@@ -15,7 +15,7 @@
                     <li class="breadcrumb-item active">Settings</li>
                 </ol>
             </nav>
-            <h2 class="h4">Website Settings</h2>
+            <h2 class="h4">Website settings</h2>
         </div>
     </div>
 

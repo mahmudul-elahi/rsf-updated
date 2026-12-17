@@ -15,12 +15,12 @@
                     <li class="breadcrumb-item active" aria-current="page">Accessibility</li>
                 </ol>
             </nav>
-            <h2 class="h4">Accessibility Items</h2>
+            <h2 class="h4">Accessibility</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
             <a href="{{ route('accessibilities.create') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
                 <i class="bi bi-plus-lg me-2"></i>
-                New Item
+                New item
             </a>
         </div>
     </div>
@@ -43,7 +43,7 @@
                         <td>
                             @if ($accessibility->image)
                                 <div class="avatar">
-                                    <img class="rounded" alt="{{ $accessibility->heading }}"
+                                    <img class="rounded" alt=""
                                         src="{{ asset($accessibility->image) }}">
                                 </div>
                             @endif

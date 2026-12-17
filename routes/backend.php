@@ -29,9 +29,9 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::put('homepage', [HomepageController::class, 'update'])->name('homepage.update');
     Route::resource('clients', ClientController::class)->except(['create', 'show', 'edit']);
     Route::resource('team-members', TeamMemberController::class)->except('show');
-    Route::resource('blogs', BlogController::class);
-    Route::resource('projects', ProjectController::class);
-    Route::resource('products', ProductController::class);
+    Route::resource('blogs', BlogController::class)->except('show');
+    Route::resource('projects', ProjectController::class)->except('show');
+    Route::resource('products', ProductController::class)->except('show');
     Route::resource('product-categories', ProductCategoryController::class)->except(['create', 'show', 'edit']);
     Route::resource('pages', PageController::class);
     Route::resource('menus', MenuController::class)->except(['create', 'show']);

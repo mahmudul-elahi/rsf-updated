@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Edit Blog Post')
+@section('title', 'Edit blog post')
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
@@ -20,13 +20,13 @@
                     <li class="breadcrumb-item active">Edit Blog</li>
                 </ol>
             </nav>
-            <h2 class="h4">Edit Blog</h2>
+            <h2 class="h4">Edit blog post</h2>
         </div>
 
         <div class="btn-toolbar mb-2 mb-md-0">
-            <a href="{{ route('blogs.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center">
+            <a href="{{ route('blogs.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center admin-back">
                 <i class="bi bi-arrow-left me-2"></i>
-                Back to Blogs
+                Blog posts
             </a>
         </div>
     </div>

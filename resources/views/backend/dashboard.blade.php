@@ -17,7 +17,7 @@
         </div>
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('products.create') }}" class="btn btn-sm btn-gray-800"><i class="bi bi-plus-lg me-1"></i> Product</a>
-            <a href="{{ route('blogs.create') }}" class="btn btn-sm btn-outline-gray-800"><i class="bi bi-plus-lg me-1"></i> Blog Post</a>
+            <a href="{{ route('blogs.create') }}" class="btn btn-sm btn-outline-gray-800"><i class="bi bi-plus-lg me-1"></i> Blog post</a>
             <a href="{{ route('projects.create') }}" class="btn btn-sm btn-outline-gray-800"><i class="bi bi-plus-lg me-1"></i> Project</a>
         </div>
     </div>

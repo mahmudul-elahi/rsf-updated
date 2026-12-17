@@ -15,12 +15,12 @@
                     <li class="breadcrumb-item active" aria-current="page">Pages</li>
                 </ol>
             </nav>
-            <h2 class="h4">Custom Pages</h2>
+            <h2 class="h4">Pages</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
             <a href="{{ route('pages.create') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
                 <i class="bi bi-plus-lg me-2"></i>
-                New Page
+                New page
             </a>
         </div>
     </div>

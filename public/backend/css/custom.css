@@ -1166,3 +1166,145 @@ label.form-label {
         transition: none !important;
     }
 }
+
+/* List thumbnails: a neutral tile when an image is missing, never its alt text */
+.table .avatar {
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #eef2f6;
+}
+
+.table .avatar img,
+.table td > img {
+    width: 100%;
+    height: 100%;
+    background: #eef2f6;
+    color: transparent;
+    font-size: 0;
+    object-fit: cover;
+}
+
+.table td > img {
+    width: 48px;
+    height: 48px;
+}
+
+.admin-initial,
+.admin-logo-thumb {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 0.5rem;
+    background: #e8eff7;
+    color: var(--admin-brand);
+    font-weight: 600;
+}
+
+.admin-logo-thumb {
+    padding: 4px;
+    border: 1px solid #e3e9ef;
+    background: #fff;
+    color: #94a3b8;
+    object-fit: contain;
+}
+
+.admin-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    padding-inline: 0;
+}
+
+@media (max-width: 575.98px) {
+    /* Page header: title and its one action stay on a single line */
+    main.content > .d-flex.justify-content-between.py-4 {
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        gap: 0.75rem;
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+    }
+
+    main.content > .d-flex.justify-content-between.py-4 > * {
+        margin-bottom: 0 !important;
+    }
+
+    /* A header with a group of actions puts them on their own line */
+    main.content > .d-flex.justify-content-between.py-4:has(> .d-flex.flex-wrap) {
+        flex-wrap: wrap !important;
+    }
+
+    main.content > .d-flex.justify-content-between.py-4 > :last-child:not(:first-child) {
+        flex-shrink: 0;
+    }
+
+    main.content > .d-flex.justify-content-between.py-4 h2 {
+        margin-bottom: 0.25rem;
+        font-size: 1.375rem;
+    }
+
+    main.content > .d-flex.justify-content-between.py-4 p {
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    main.content .card-body {
+        padding: 1rem !important;
+    }
+
+    /* Lists read as rows: thumbnail, title, actions */
+    .table-responsive:has(> .table) {
+        padding: 0.25rem 0.75rem !important;
+    }
+
+    .table-responsive > .table thead {
+        display: none;
+    }
+
+    .table-responsive > .table tbody tr {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #eef2f6;
+    }
+
+    .table-responsive > .table tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .table-responsive > .table tbody td {
+        padding: 0 !important;
+        border: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .table-responsive > .table tbody td:not([colspan]):has(.avatar, > img, > .admin-initial) {
+        flex-shrink: 0;
+    }
+
+    .table-responsive > .table tbody td:not([colspan]):not(:has(.avatar, > img, > .admin-initial, .row-actions)) {
+        flex: 1;
+        min-width: 0;
+        font-weight: 500;
+    }
+
+    .table-responsive > .table tbody td:has(.row-actions) {
+        margin-left: auto;
+    }
+
+    .table-responsive > .table tbody td[colspan] {
+        flex: 1;
+        padding: 1rem 0 !important;
+    }
+
+    .table-responsive > .table .avatar {
+        width: 48px;
+        height: 48px;
+    }
+}

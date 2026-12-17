@@ -25,8 +25,8 @@
         </div>
 
         <div class="btn-toolbar mb-2 mb-md-0">
-            <a href="{{ route('emails.index') }}" class="btn btn-outline-gray-600 d-inline-flex align-items-center">
-                <i class="bi bi-arrow-left me-2"></i> Back to Inbox
+            <a href="{{ route('emails.index') }}" class="btn btn-sm btn-outline-gray-800 d-inline-flex align-items-center admin-back">
+                <i class="bi bi-arrow-left me-2"></i> Messages
             </a>
         </div>
     </div>

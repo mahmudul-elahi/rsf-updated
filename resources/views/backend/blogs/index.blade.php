@@ -1,6 +1,6 @@
 @extends('backend.master')
 
-@section('title', 'Blogs')
+@section('title', 'Blog posts')
 
 @section('content')
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
@@ -17,10 +17,10 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">Blogs</li>
+                    <li class="breadcrumb-item active" aria-current="page">Blog posts</li>
                 </ol>
             </nav>
-            <h2 class="h4">Blogs</h2>
+            <h2 class="h4">Blog posts</h2>
         </div>
         <div class="btn-toolbar mb-2 mb-md-0">
             <a href="{{ route('blogs.create') }}" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center">
@@ -29,7 +29,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
                     </path>
                 </svg>
-                New Blog
+                New post
             </a>
         </div>
     </div>
@@ -51,7 +51,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>
                             <div class="avatar">
-                                <img class="rounded" alt="Image placeholder" src="{{ asset($blog->image) }}">
+                                <img class="rounded" alt="" src="{{ asset($blog->image) }}">
                             </div>
                         </td>
                         <td>
