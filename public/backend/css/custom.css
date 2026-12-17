@@ -154,32 +154,62 @@ a {
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-/* On wide screens the current page is a tab cut out of the sidebar, joined to the page */
+/* On wide screens the current page, and the one under the pointer, is a tab cut out of the sidebar and joined to the page.
+   The tab slides out toward the page and its corners fade in, then reverse when the pointer leaves */
 @media (min-width: 992px) {
-    .sidebar .nav-item.active > .nav-link {
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link) {
+        transition:
+            background-color 0.22s ease,
+            color 0.22s ease,
+            margin-right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+            padding-right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+            border-radius 0.28s ease;
+    }
+
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link) .sidebar-icon {
+        transition: color 0.22s ease;
+    }
+
+    .sidebar .nav-item.active > .nav-link,
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover {
         margin-right: -1.5rem;
         padding-right: 2.25rem;
         border-radius: var(--admin-radius-card) 0 0 var(--admin-radius-card);
+        background: var(--admin-paper);
+        color: var(--admin-ink);
     }
 
-    .sidebar .nav-item.active > .nav-link::before,
-    .sidebar .nav-item.active > .nav-link::after {
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover .sidebar-icon {
+        color: var(--admin-brand);
+    }
+
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link)::before,
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link)::after {
         content: "";
         position: absolute;
         right: 0;
         width: 12px;
         height: 12px;
+        opacity: 0;
         pointer-events: none;
+        transition: opacity 0.22s ease;
     }
 
-    .sidebar .nav-item.active > .nav-link::before {
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link)::before {
         top: -12px;
         background: radial-gradient(circle at 0 0, transparent 11.5px, var(--admin-paper) 12px);
     }
 
-    .sidebar .nav-item.active > .nav-link::after {
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link)::after {
         bottom: -12px;
         background: radial-gradient(circle at 0 100%, transparent 11.5px, var(--admin-paper) 12px);
+    }
+
+    .sidebar .nav-item.active > .nav-link::before,
+    .sidebar .nav-item.active > .nav-link::after,
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover::before,
+    .sidebar .nav-item > .nav-link:not(.sidebar-site-link):hover::after {
+        opacity: 1;
     }
 }
 
