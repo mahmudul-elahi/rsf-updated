@@ -9,6 +9,7 @@ use App\Http\Controllers\Backend\EmailController;
 use App\Http\Controllers\Backend\HomepageController;
 use App\Http\Controllers\Backend\MenuController;
 use App\Http\Controllers\Backend\PageController;
+use App\Http\Controllers\Backend\PasskeyController;
 use App\Http\Controllers\Backend\ProductCategoryController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\ProfileController;
@@ -24,6 +25,9 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::put('profile/info', [ProfileController::class, 'updateProfile'])->name('admin.profile.info');
     Route::put('profile/email', [ProfileController::class, 'updateEmail'])->name('admin.profile.email');
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('admin.profile.password');
+    Route::post('profile/passkeys/options', [PasskeyController::class, 'options'])->middleware('throttle:20,1')->name('admin.passkeys.options');
+    Route::post('profile/passkeys', [PasskeyController::class, 'store'])->middleware('throttle:20,1')->name('admin.passkeys.store');
+    Route::delete('profile/passkeys/{passkey}', [PasskeyController::class, 'destroy'])->whereNumber('passkey')->name('admin.passkeys.destroy');
 
     Route::get('homepage', [HomepageController::class, 'edit'])->name('homepage.edit');
     Route::put('homepage', [HomepageController::class, 'update'])->name('homepage.update');

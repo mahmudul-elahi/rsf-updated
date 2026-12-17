@@ -28,6 +28,8 @@ Route::middleware('guest')->group(function () {
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
+
+    Route::middleware('throttle:10,1')->group(fn () => Route::passkeys());
 });
 
 Route::middleware('auth')->group(function () {

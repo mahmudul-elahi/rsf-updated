@@ -84,9 +84,95 @@
                             </div>
                         </form>
 
+                        <div class="passkey-signin" data-passkey-signin hidden>
+                            <div class="passkey-divider"><span>or</span></div>
+                            <form id="passkey-login-form" method="POST" action="{{ route('passkeys.login') }}"
+                                data-options-url="{{ route('passkeys.authentication_options') }}">
+                                @csrf
+                                <input type="hidden" name="start_authentication_response">
+                                <input type="hidden" name="remember" value="0">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-outline-gray-800 d-inline-flex align-items-center justify-content-center">
+                                        <i class="bi bi-fingerprint me-2" aria-hidden="true"></i>Sign in with a passkey
+                                    </button>
+                                </div>
+                            </form>
+                            <p class="text-danger small text-center mt-3 mb-0" data-passkey-status role="status" aria-live="polite">{{ session('authenticatePasskey::message') ? 'That passkey didn’t work. Try again, or sign in with your password.' : '' }}</p>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </section>
+@endsection
+
+@section('style')
+    <style>
+        .passkey-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+            color: #94a3b8;
+            font-size: 0.8125rem;
+        }
+
+        .passkey-divider::before,
+        .passkey-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+    </style>
+@endsection
+
+@section('script')
+    <script src="{{ asset('backend/vendor/simplewebauthn-browser/simplewebauthn-browser.umd.min.js') }}"></script>
+    <script>
+        (function () {
+            var block = document.querySelector('[data-passkey-signin]');
+            var webauthn = window.SimpleWebAuthnBrowser;
+
+            if (!block || !webauthn || !webauthn.browserSupportsWebAuthn()) {
+                return;
+            }
+
+            block.hidden = false;
+
+            var form = document.getElementById('passkey-login-form');
+            var status = block.querySelector('[data-passkey-status]');
+            var button = form.querySelector('button[type="submit"]');
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                status.textContent = '';
+                button.disabled = true;
+
+                fetch(form.dataset.optionsUrl, { headers: { 'Accept': 'application/json' } })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('options');
+                        }
+
+                        return response.json();
+                    })
+                    .then(function (options) {
+                        return webauthn.startAuthentication({ optionsJSON: options });
+                    })
+                    .then(function (answer) {
+                        form.querySelector('[name="start_authentication_response"]').value = JSON.stringify(answer);
+                        form.querySelector('[name="remember"]').value = document.getElementById('remember').checked ? '1' : '0';
+                        form.submit();
+                    })
+                    .catch(function (error) {
+                        button.disabled = false;
+                        status.textContent = error && error.name === 'NotAllowedError'
+                            ? 'Passkey sign-in was cancelled.'
+                            : 'Passkey sign-in didn’t work. Try again, or sign in with your password.';
+                    });
+            });
+        })();
+    </script>
 @endsection

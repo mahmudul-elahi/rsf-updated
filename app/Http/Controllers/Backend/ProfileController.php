@@ -21,6 +21,7 @@ class ProfileController extends Controller
     {
         return view('backend.profile.edit', [
             'user' => $request->user(),
+            'passkeys' => $request->user()->passkeys()->latest()->get(),
         ]);
     }
 
