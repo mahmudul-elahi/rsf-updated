@@ -5,9 +5,41 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 
 class Menu extends Model
 {
+    /**
+     * What a menu item can point to, with the label the admin sees.
+     *
+     * @var array<string, string>
+     */
+    public const LINK_TYPES = [
+        'home' => 'Home page',
+        'products' => 'All products',
+        'projects' => 'All projects',
+        'blogs' => 'All articles',
+        'contact' => 'Contact page',
+        'accessibility' => 'Accessibility page',
+        'page' => 'A page',
+        'product' => 'A product',
+        'project' => 'A project',
+        'blog' => 'An article',
+        'custom' => 'Custom link',
+    ];
+
+    /**
+     * Link types that point at one record, keyed by type with that record's table.
+     *
+     * @var array<string, string>
+     */
+    public const LINKED_TYPES = [
+        'page' => 'pages',
+        'product' => 'products',
+        'project' => 'projects',
+        'blog' => 'blogs',
+    ];
+
     protected $fillable = [
         'name',
         'url',
@@ -68,6 +100,40 @@ class Menu extends Model
     public static function clearSlugCache(): void
     {
         self::$slugCache = [];
+    }
+
+    /**
+     * Forget the cached website menus so the next page shows the current ones.
+     */
+    public static function forgetFrontendCache(): void
+    {
+        Cache::forget('frontend_menus');
+        Cache::forget('frontend_footer_menus');
+        self::clearSlugCache();
+    }
+
+    public function linkTypeLabel(): string
+    {
+        return self::LINK_TYPES[$this->type] ?? ucfirst($this->type);
+    }
+
+    /**
+     * The link as the admin should read it: a decoded path for this site, the full address otherwise.
+     */
+    public function displayUrl(): string
+    {
+        $url = $this->url;
+        $siteUrl = rtrim(url('/'), '/');
+
+        if ($url === '#') {
+            return 'No link';
+        }
+
+        if (str_starts_with($url, $siteUrl)) {
+            $url = substr($url, strlen($siteUrl)) ?: '/';
+        }
+
+        return rawurldecode($url);
     }
 
     protected function resolveLinkedUrl(string $modelClass, string $routeName, string $parameter): string

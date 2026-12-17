@@ -3,101 +3,104 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ReorderMenuRequest;
+use App\Http\Requests\StoreMenuRequest;
+use App\Http\Requests\UpdateMenuRequest;
 use App\Models\Blog;
 use App\Models\Menu;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\Project;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class MenuController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $menus = Menu::with('children')->whereNull('parent_id')->orderBy('order')->get();
-        $pages = Page::all();
-        $products = Product::all();
-        $projects = Project::all();
-        $blogs = Blog::all();
 
-        return view('backend.menus.index', compact('menus', 'pages', 'products', 'projects', 'blogs'));
+        return view('backend.menus.index', [
+            'menus' => $menus,
+            'parentOptions' => $menus,
+            'linkOptions' => $this->linkOptions(),
+        ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreMenuRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'url' => 'nullable|string|max:255',
-            'parent_id' => 'nullable|exists:menus,id',
-            'type' => 'required|string|in:custom,home,products,projects,blogs,contact,accessibility,page,product,project,blog',
-            'type_id' => 'nullable|required_if:type,page,product,project,blog|integer',
-            'is_active' => 'nullable|boolean',
-            'show_in_header' => 'nullable|boolean',
-            'show_in_footer' => 'nullable|boolean',
-        ]);
-
-        $data['is_active'] = $request->boolean('is_active');
-        $data['show_in_header'] = $request->boolean('show_in_header');
-        $data['show_in_footer'] = $request->boolean('show_in_footer');
-        $maxOrder = Menu::where('parent_id', $request->parent_id)->max('order') ?? 0;
-        $data['order'] = $maxOrder + 1;
+        $data = $request->menuData();
+        $data['order'] = (Menu::where('parent_id', $data['parent_id'])->max('order') ?? 0) + 1;
 
         Menu::create($data);
 
-        return redirect()->route('menus.index')->with('success', 'Menu item created successfully.');
+        return redirect()->route('menus.index')->with('success', 'Menu item added.');
     }
 
-    public function edit(Menu $menu)
+    public function edit(Menu $menu): View
     {
-        $pages = Page::all();
-        $products = Product::all();
-        $projects = Project::all();
-        $blogs = Blog::all();
-        $menus = Menu::where('id', '!=', $menu->id)->whereNull('parent_id')->orderBy('order')->get();
-
-        return view('backend.menus.edit', compact('menu', 'pages', 'products', 'projects', 'blogs', 'menus'));
-    }
-
-    public function update(Request $request, Menu $menu)
-    {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'url' => 'nullable|string|max:255',
-            'parent_id' => 'nullable|exists:menus,id',
-            'type' => 'required|string|in:custom,home,products,projects,blogs,contact,accessibility,page,product,project,blog',
-            'type_id' => 'nullable|required_if:type,page,product,project,blog|integer',
-            'is_active' => 'nullable|boolean',
-            'show_in_header' => 'nullable|boolean',
-            'show_in_footer' => 'nullable|boolean',
+        return view('backend.menus.edit', [
+            'menu' => $menu,
+            'parentOptions' => Menu::whereNull('parent_id')->whereKeyNot($menu->id)->orderBy('order')->get(),
+            'linkOptions' => $this->linkOptions(),
         ]);
+    }
 
-        $data['is_active'] = $request->boolean('is_active');
-        $data['show_in_header'] = $request->boolean('show_in_header');
-        $data['show_in_footer'] = $request->boolean('show_in_footer');
+    public function update(UpdateMenuRequest $request, Menu $menu): RedirectResponse
+    {
+        $data = $request->menuData();
+
+        if ($data['parent_id'] !== $menu->parent_id) {
+            $data['order'] = (Menu::where('parent_id', $data['parent_id'])->max('order') ?? 0) + 1;
+        }
+
         $menu->update($data);
 
-        return redirect()->route('menus.index')->with('success', 'Menu item updated successfully.');
+        return redirect()->route('menus.index')->with('success', 'Menu item updated.');
     }
 
-    public function destroy(Menu $menu)
+    public function destroy(Menu $menu): RedirectResponse
     {
         $menu->children()->delete();
         $menu->delete();
 
-        return redirect()->route('menus.index')->with('success', 'Menu item deleted successfully.');
+        return redirect()->route('menus.index')->with('success', 'Menu item deleted.');
     }
 
-    public function reorder(Request $request)
+    public function reorder(ReorderMenuRequest $request): JsonResponse
     {
-        $items = $request->input('items', []);
+        DB::transaction(function () use ($request): void {
+            foreach ($request->validated('items') as $item) {
+                Menu::whereKey($item['id'])->update([
+                    'parent_id' => $item['parent_id'] ?? null,
+                    'order' => $item['order'],
+                ]);
+            }
+        });
 
-        foreach ($items as $index => $item) {
-            Menu::where('id', $item['id'])->update([
-                'order' => $item['order'] ?? ($index + 1),
-                'parent_id' => $item['parent_id'] ?? null,
-            ]);
-        }
+        Menu::forgetFrontendCache();
 
-        return response()->json(['success' => true]);
+        return response()->json(['message' => 'Menu order saved.']);
+    }
+
+    /**
+     * The records an item can link to, by link type, for the "Links to" picker.
+     *
+     * @return array<string, array<int, array{id: int, label: string}>>
+     */
+    private function linkOptions(): array
+    {
+        $options = fn ($query, string $column): array => $query->orderBy($column)->get(['id', $column])
+            ->map(fn ($record): array => ['id' => $record->id, 'label' => (string) $record->{$column}])
+            ->all();
+
+        return [
+            'page' => $options(Page::query(), 'title'),
+            'product' => $options(Product::query(), 'heading'),
+            'project' => $options(Project::query(), 'title'),
+            'blog' => $options(Blog::query(), 'heading'),
+        ];
     }
 }

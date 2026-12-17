@@ -53,16 +53,8 @@ class AppServiceProvider extends ServiceProvider
         Page::saved(fn () => Cache::forget('frontend_pages'));
         Page::deleted(fn () => Cache::forget('frontend_pages'));
 
-        Menu::saved(function () {
-            Cache::forget('frontend_menus');
-            Cache::forget('frontend_footer_menus');
-            Menu::clearSlugCache();
-        });
-        Menu::deleted(function () {
-            Cache::forget('frontend_menus');
-            Cache::forget('frontend_footer_menus');
-            Menu::clearSlugCache();
-        });
+        Menu::saved(fn () => Menu::forgetFrontendCache());
+        Menu::deleted(fn () => Menu::forgetFrontendCache());
 
         Project::saved(fn () => Cache::forget('frontend_event_projects'));
         Project::deleted(fn () => Cache::forget('frontend_event_projects'));

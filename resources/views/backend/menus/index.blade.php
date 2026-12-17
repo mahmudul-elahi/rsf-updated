@@ -1,589 +1,556 @@
 @extends('backend.master')
 
-@section('title', 'Menu Builder')
+@section('title', 'Menu builder')
 
 @section('style')
     <style>
-        .menu-builder-shell {
+        .menu-layout {
             display: grid;
             gap: 1.5rem;
-            grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.95fr);
+            align-items: start;
         }
 
-        .menu-panel {
+        @media (min-width: 1200px) {
+            .menu-layout {
+                grid-template-columns: minmax(0, 1fr) 360px;
+            }
+
+            .menu-add {
+                position: sticky;
+                top: 1.5rem;
+            }
+        }
+
+        .menu-card {
             border: 0;
             border-radius: 1rem;
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
-            overflow: hidden;
-        }
-
-        .menu-panel-header {
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-            padding: 1.25rem 1.5rem 1.1rem;
-        }
-
-        .menu-panel-body {
-            padding: 1.5rem;
-        }
-
-        .menu-builder {
-            min-height: 320px;
-            border: 2px dashed rgba(148, 163, 184, 0.4);
-            border-radius: 0.875rem;
-            background: linear-gradient(180deg, rgba(248, 250, 252, 0.9), #fff 100%);
-            padding: 1rem;
-        }
-
-        .menu-item {
-            border: 1px solid rgba(226, 232, 240, 0.8) !important;
-            border-radius: 0.75rem !important;
             background: #fff;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+            box-shadow: 0 1px 2px rgba(14, 42, 71, 0.06), 0 6px 20px rgba(14, 42, 71, 0.05);
         }
 
-        .menu-item:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1) !important;
-            border-color: rgba(99, 102, 241, 0.25) !important;
+        .menu-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 1rem;
+            padding: 1.125rem 1.25rem;
+            border-bottom: 1px solid #e8eef4;
+        }
+
+        .menu-card-head h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .menu-card-head p {
+            margin: 0.125rem 0 0;
+            color: #64748b;
+            font-size: 0.8125rem;
+        }
+
+        .menu-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            color: #64748b;
+            font-size: 0.8125rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-status[data-state="idle"] {
+            opacity: 0;
+        }
+
+        .menu-status[data-state="saved"] {
+            color: #0f7a4f;
+        }
+
+        .menu-status[data-state="error"] {
+            color: #c81e3a;
+        }
+
+        .menu-tree,
+        .menu-children {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .menu-tree {
+            padding: 0.5rem;
+        }
+
+        .menu-row-main {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 0.25rem 0.75rem;
+            padding: 0.625rem 0.5rem 0.625rem 0.25rem;
+            border-radius: 0.75rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-row-main:hover {
+            background: #f5f8fb;
+        }
+
+        .menu-tree > .menu-row + .menu-row {
+            border-top: 1px solid #eef2f6;
         }
 
         .menu-handle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 40px;
+            padding: 0;
+            border: 0;
+            border-radius: 0.5rem;
+            background: transparent;
+            color: #9aabbd;
+            font-size: 1.125rem;
             cursor: grab;
+            touch-action: none;
+        }
+
+        .menu-handle:hover,
+        .menu-handle:focus-visible {
+            background: #e8eff6;
+            color: var(--admin-ink, #0e2a47);
+        }
+
+        .menu-row-text {
+            min-width: 0;
+        }
+
+        .menu-row-name {
+            display: block;
+            text-align: left;
+            overflow: hidden;
+            color: var(--admin-ink, #0e2a47);
+            font-weight: 600;
+            text-decoration: none;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .menu-row-name:hover {
+            color: var(--admin-signal, #205fa4);
+        }
+
+        .menu-children .menu-row-name {
+            font-weight: 500;
+        }
+
+        .menu-row-link {
+            display: flex;
+            gap: 0.5rem;
+            min-width: 0;
+            color: #64748b;
+            font-size: 0.78rem;
+        }
+
+        .menu-row-type {
+            flex-shrink: 0;
+        }
+
+        .menu-row-url {
+            overflow: hidden;
             color: #94a3b8;
-            transition: color 0.12s ease;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .menu-handle:hover {
-            color: #6366f1;
+        .menu-row-flags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.375rem;
         }
 
-        .menu-handle:active {
-            cursor: grabbing;
+        .menu-flag {
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .menu-flag.is-top {
+            background: #e5effa;
+            color: #164778;
+        }
+
+        .menu-flag.is-footer {
+            background: #e3f4ec;
+            color: #0f6b45;
+        }
+
+        .menu-flag.is-off {
+            background: #eef1f4;
+            color: #64748b;
+        }
+
+        .menu-row.is-off > .menu-row-main .menu-row-name {
+            color: #8a99a8;
         }
 
         .menu-children {
-            border-left: 2px dashed rgba(148, 163, 184, 0.35);
-            min-height: 2rem;
-            border-radius: 0 0.5rem 0.5rem 0;
-            padding: 4px 0;
+            margin: 0 0 0.375rem 1.75rem;
+            padding-left: 0.75rem;
+            border-left: 2px solid #e3ebf3;
         }
 
-        .menu-dropzone-hint {
-            border: 1px dashed rgba(148, 163, 184, 0.45);
-            border-radius: 0.6rem;
-            padding: 0.55rem 0.9rem;
-            margin-bottom: 0.4rem;
-            background: rgba(248, 250, 252, 0.85);
-            font-size: 0.78rem;
-            color: #94a3b8;
+        /* An empty sub-item list stays a thin line so nothing shifts when a drag starts. */
+        .menu-children:not(:has(> .menu-row)) {
+            height: 6px;
+            margin: -4px 0 0 2.5rem;
+            padding: 0;
+            border: 0;
+            border-radius: 3px;
         }
 
-        /* Floating hint bar shown while dragging */
-        #dragHint {
-            position: fixed;
-            bottom: 1.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 2rem;
-            padding: 0.55rem 1.4rem;
-            font-size: 0.82rem;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
-            display: none;
-            align-items: center;
-            gap: 0.5rem;
-            z-index: 9999;
-            white-space: nowrap;
-            transition: background 0.12s, border-color 0.12s;
+        .menu-tree.is-dragging:not(.is-dragging-parent) .menu-children:not(:has(> .menu-row)) {
+            background: repeating-linear-gradient(90deg, #9fb9d4 0 6px, transparent 6px 11px) center / 100% 2px no-repeat;
         }
-        #dragHint.nest { border-color: #6366f1; background: #eef2ff; color: #4338ca; }
-        #dragHint.unnest { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
 
-        /* Highlight the item that will become the parent */
-        .menu-item.will-become-parent > .card-body {
-            outline: 2px solid #6366f1;
+        .menu-ghost > .menu-row-main {
+            background: #e8f1fb;
+            box-shadow: inset 0 0 0 1.5px var(--admin-signal, #205fa4);
+        }
+
+        .menu-ghost > .menu-row-main > * {
+            opacity: 0.35;
+        }
+
+        .menu-drag {
             border-radius: 0.75rem;
-        }
-
-        .menu-empty-state {
-            min-height: 280px;
-            border: 2px dashed rgba(148, 163, 184, 0.4);
-            border-radius: 0.875rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2.5rem 2rem;
-            background: radial-gradient(ellipse at top, rgba(219, 234, 254, 0.5), rgba(255, 255, 255, 1) 70%);
-        }
-
-        .menu-empty-icon {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, #e0e7ff, #dbeafe);
-            border-radius: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-        }
-
-        .sortable-ghost {
-            opacity: 0.4;
-            background: #f1f5f9 !important;
-        }
-
-        .type-badge {
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            padding: 0.2em 0.55em;
-            border-radius: 0.4rem;
-            text-transform: uppercase;
-        }
-
-        .form-label {
-            font-weight: 500;
-            font-size: 0.875rem;
-            color: #374151;
-            margin-bottom: 0.375rem;
-        }
-
-        .stats-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
             background: #fff;
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            border-radius: 2rem;
-            padding: 0.3rem 0.75rem;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: #475569;
+            box-shadow: 0 12px 32px rgba(14, 42, 71, 0.22);
+            opacity: 0.96 !important;
         }
 
-        .stats-pill .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #6366f1;
+        .menu-drag .menu-children {
+            display: none;
         }
 
-        @media (max-width: 991.98px) {
-            .menu-builder-shell {
-                grid-template-columns: 1fr;
+        .menu-row.is-moved > .menu-row-main {
+            animation: menu-moved 1.2s ease;
+        }
+
+        @keyframes menu-moved {
+            from {
+                background: #dcebfa;
+            }
+        }
+
+        /* Only offer the moves that make sense for where the item is. */
+        .menu-row:first-child > .menu-row-main [data-menu-move="up"],
+        .menu-row:last-child > .menu-row-main [data-menu-move="down"],
+        .menu-tree > .menu-row:first-child > .menu-row-main [data-menu-move="nest"],
+        .menu-row:has(> .menu-children > .menu-row) > .menu-row-main [data-menu-move="nest"],
+        .menu-children [data-menu-move="nest"],
+        .menu-tree > .menu-row > .menu-row-main [data-menu-move="unnest"] {
+            display: none;
+        }
+
+        .menu-empty {
+            padding: 2.5rem 1.5rem;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .menu-empty .bi {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #9aabbd;
+            font-size: 2rem;
+        }
+
+        .menu-add .menu-card-body {
+            padding: 1.25rem;
+        }
+
+        @media (max-width: 575.98px) {
+            .menu-tree {
+                padding: 0.25rem;
+            }
+
+            .menu-row-main {
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                grid-template-areas:
+                    "handle text actions"
+                    ". flags flags";
+                padding-right: 0.25rem;
+            }
+
+            .menu-handle {
+                grid-area: handle;
+            }
+
+            .menu-row-text {
+                grid-area: text;
+            }
+
+            .menu-row-flags {
+                grid-area: flags;
+                padding-bottom: 0.125rem;
+            }
+
+            .menu-row-main .row-actions {
+                grid-area: actions;
+            }
+
+            .menu-children {
+                margin-left: 1rem;
+                padding-left: 0.5rem;
+            }
+
+            .menu-row-url {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .menu-row.is-moved > .menu-row-main {
+                animation: none;
             }
         }
     </style>
 @endsection
 
 @section('content')
-    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
-        <div class="d-block mb-4 mb-md-0">
+    <div class="d-flex justify-content-between flex-wrap align-items-center gap-3 py-4">
+        <div>
             <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
                 <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
                     <li class="breadcrumb-item">
-                        <a href="{{ route('dashboard') }}"><i class="bi bi-house-door"></i></a>
+                        <a href="{{ route('dashboard') }}" aria-label="Dashboard"><i class="bi bi-house-door"></i></a>
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">Menu Builder</li>
+                    <li class="breadcrumb-item active" aria-current="page">Menu builder</li>
                 </ol>
             </nav>
-            <h2 class="h4 mb-1">Menu Builder</h2>
-            <p class="mb-0 text-muted small">Manage your website navigation with drag-and-drop ordering.</p>
+            <h2 class="h4 mb-1">Menu builder</h2>
+            <p class="mb-0 text-muted small">Choose the links in the website’s top menu and footer.</p>
         </div>
+        <a href="#add-menu-item" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center d-xl-none">
+            <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add item
+        </a>
     </div>
 
-
-    @if ($errors->any())
-        <div class="alert alert-danger border-0 shadow-sm mb-4">
-            <div class="fw-semibold mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>Menu item could not be saved.</div>
-            <ul class="mb-0 ps-3">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    @php
-        $countMenus = function ($items) use (&$countMenus) {
-            return $items->sum(fn($item) => 1 + $countMenus($item->children));
-        };
-        $totalMenuItems = $countMenus($menus);
-    @endphp
-
-    <div class="menu-builder-shell">
-
-        {{-- Left: menu structure --}}
-        <div>
-            <div class="card menu-panel mb-4">
-                <div class="menu-panel-header d-flex flex-column flex-md-row justify-content-between gap-3 align-items-md-center">
-                    <div>
-                        <h5 class="mb-1 fw-semibold">Menu Structure</h5>
-                        <p class="text-muted small mb-0">Drag items to reorder or nest them to create dropdowns.</p>
-                    </div>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <span class="stats-pill"><span class="dot"></span>Top-level: {{ $menus->count() }}</span>
-                        <span class="stats-pill"><span class="dot" style="background:#10b981"></span>Total: {{ $totalMenuItems }}</span>
-                    </div>
+    <div class="menu-layout">
+        <section class="menu-card" aria-labelledby="menu-tree-title">
+            <div class="menu-card-head">
+                <div>
+                    <h3 id="menu-tree-title">Website menu</h3>
+                    <p>Drag <i class="bi bi-grip-vertical" aria-hidden="true"></i> to reorder. Drop an item on the dotted line under another to make it a sub-item.</p>
                 </div>
-                <div class="menu-panel-body">
-                    <div class="menu-builder" id="menuBuilder">
-                        @forelse($menus as $menu)
-                            @include('backend.menus.menu-item', ['menu' => $menu, 'depth' => 0])
-                        @empty
-                            <div class="menu-empty-state">
-                                <div class="menu-empty-icon">
-                                    <i class="bi bi-diagram-3 fs-2 text-primary"></i>
-                                </div>
-                                <h5 class="mb-2 fw-semibold">No menu items yet</h5>
-                                <p class="text-muted mb-2 small">Use the panel on the right to add your first item.<br>Then drag items here to build dropdowns and reorder them.</p>
-                                <div class="small text-muted opacity-75">Suggested start: Home &bull; Blogs &bull; Products &bull; Projects &bull; Contact</div>
-                            </div>
-                        @endforelse
-                    </div>
+                <span class="menu-status" data-menu-status data-state="idle" role="status" aria-live="polite"></span>
+            </div>
+
+            @if ($menus->isEmpty())
+                <div class="menu-empty">
+                    <i class="bi bi-list-nested" aria-hidden="true"></i>
+                    No menu items yet. Add the first one with the form.
+                </div>
+            @endif
+
+            <ul class="menu-tree" data-menu-tree data-reorder-url="{{ route('menus.reorder') }}">@foreach ($menus as $menu)@include('backend.menus.menu-item', ['menu' => $menu, 'depth' => 0])@endforeach</ul>
+        </section>
+
+        <section class="menu-card menu-add" id="add-menu-item" aria-labelledby="menu-add-title">
+            <div class="menu-card-head">
+                <div>
+                    <h3 id="menu-add-title">Add a menu item</h3>
+                    <p>It goes at the end. Drag it into place after.</p>
                 </div>
             </div>
-        </div>
-
-        {{-- Right: add form --}}
-        <div>
-            <div class="card menu-panel mb-4">
-                <div class="menu-panel-header">
-                    <h5 class="mb-1 fw-semibold">Add Menu Item</h5>
-                    <p class="text-muted small mb-0">Create a new navigation item and place it in the tree.</p>
-                </div>
-                <div class="menu-panel-body">
-                    <form action="{{ route('menus.store') }}" method="POST">
-                        @csrf
-
-                        <div class="mb-3">
-                            <label class="form-label">Label</label>
-                            <input type="text" name="name" class="form-control" required
-                                placeholder="e.g. Home, About Us…" value="{{ old('name') }}">
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Link Type</label>
-                            <select name="type" id="menuType" class="form-select" required>
-                                <optgroup label="Pages">
-                                    <option value="home" @selected(old('type') === 'home')>Home</option>
-                                    <option value="products" @selected(old('type') === 'products')>Products Listing</option>
-                                    <option value="projects" @selected(old('type') === 'projects')>Projects Listing</option>
-                                    <option value="blogs" @selected(old('type') === 'blogs')>Blogs Listing</option>
-                                    <option value="contact" @selected(old('type') === 'contact')>Contact</option>
-                                    <option value="accessibility" @selected(old('type') === 'accessibility')>Accessibility</option>
-                                    <option value="page" @selected(old('type') === 'page')>Dynamic Page</option>
-                                </optgroup>
-                                <optgroup label="Single Items">
-                                    <option value="product" @selected(old('type') === 'product')>Single Product</option>
-                                    <option value="project" @selected(old('type') === 'project')>Single Project</option>
-                                    <option value="blog" @selected(old('type') === 'blog')>Single Blog Post</option>
-                                </optgroup>
-                                <optgroup label="Other">
-                                    <option value="custom" @selected(old('type', 'custom') === 'custom')>Custom URL</option>
-                                </optgroup>
-                            </select>
-                        </div>
-
-                        <div class="mb-3 d-none" id="typeIdField">
-                            <label class="form-label" id="typeIdLabel">Select</label>
-                            <select name="type_id" id="typeIdSelect" class="form-select"></select>
-                        </div>
-
-                        <div class="mb-3 d-none" id="urlField">
-                            <label class="form-label">Custom URL</label>
-                            <input type="text" name="url" class="form-control" placeholder="/custom-url"
-                                value="{{ old('url') }}">
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Parent Item</label>
-                            <select name="parent_id" class="form-select">
-                                <option value="">— None (Top Level) —</option>
-                                @foreach ($menus as $parentMenu)
-                                    <option value="{{ $parentMenu->id }}" @selected((string) old('parent_id') === (string) $parentMenu->id)>
-                                        {{ $parentMenu->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <input type="hidden" name="is_active" value="0">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" name="is_active" id="is_active"
-                                    value="1" {{ old('is_active', '1') ? 'checked' : '' }}>
-                                <label class="form-check-label" for="is_active">Active</label>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <input type="hidden" name="show_in_header" value="0">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" name="show_in_header" id="show_in_header"
-                                    value="1" {{ old('show_in_header', '1') ? 'checked' : '' }}>
-                                <label class="form-check-label" for="show_in_header">Show in Top Menu</label>
-                            </div>
-                        </div>
-
-                        <div class="mb-4">
-                            <input type="hidden" name="show_in_footer" value="0">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" name="show_in_footer" id="show_in_footer"
-                                    value="1" {{ old('show_in_footer') ? 'checked' : '' }}>
-                                <label class="form-check-label" for="show_in_footer">Show in Footer</label>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-gray-800 w-100">
-                            <i class="bi bi-plus-lg me-1"></i>Add Menu Item
-                        </button>
-                    </form>
-                </div>
+            <div class="menu-card-body">
+                <form action="{{ route('menus.store') }}" method="POST">
+                    @csrf
+                    @include('backend.menus.form', ['menu' => null])
+                    <button type="submit" class="btn btn-gray-800 w-100">
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add to menu
+                    </button>
+                </form>
             </div>
-        </div>
-    </div>
-
-    {{-- Floating drag hint bar --}}
-    <div id="dragHint">
-        <i class="bi bi-arrows-move"></i>
-        <span id="dragHintText">↕ reorder &nbsp;·&nbsp; drag <strong>right</strong> to nest &nbsp;·&nbsp; drag <strong>left</strong> to un-nest</span>
+        </section>
     </div>
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        (function () {
+            var tree = document.querySelector('[data-menu-tree]');
+            var status = document.querySelector('[data-menu-status]');
+            var notyf = window.Notyf ? new Notyf({ duration: 6000, dismissible: true, position: { x: 'right', y: 'bottom' } }) : null;
+            var queue = Promise.resolve();
+            var statusTimer;
 
-            /* ── Form type selector ── */
-            const menuType     = document.getElementById('menuType');
-            const typeIdField  = document.getElementById('typeIdField');
-            const typeIdSelect = document.getElementById('typeIdSelect');
-            const typeIdLabel  = document.getElementById('typeIdLabel');
-            const urlField     = document.getElementById('urlField');
-            const selectedTypeId = @json(old('type_id'));
-            const pages    = @json($pages->toArray());
-            const products = @json($products->toArray());
-            const projects = @json($projects->toArray());
-            const blogs    = @json($blogs->toArray());
-
-            function syncTypeFields(type) {
-                typeIdSelect.innerHTML = '';
-                if (['page', 'product', 'project', 'blog'].includes(type)) {
-                    typeIdField.classList.remove('d-none');
-                    urlField.classList.add('d-none');
-                    const map = {
-                        page:    { label: 'Select Page',      items: pages,    key: 'title' },
-                        product: { label: 'Select Product',   items: products, key: 'heading' },
-                        project: { label: 'Select Project',   items: projects, key: 'title' },
-                        blog:    { label: 'Select Blog Post',  items: blogs,    key: 'heading' },
-                    };
-                    const cfg = map[type];
-                    typeIdLabel.textContent = cfg.label;
-                    cfg.items.forEach(item => {
-                        const opt = document.createElement('option');
-                        opt.value = item.id;
-                        opt.textContent = item[cfg.key] || item.title || item.heading;
-                        opt.selected = String(selectedTypeId) === String(item.id);
-                        typeIdSelect.appendChild(opt);
-                    });
-                } else if (type === 'custom') {
-                    typeIdField.classList.add('d-none');
-                    urlField.classList.remove('d-none');
-                } else {
-                    typeIdField.classList.add('d-none');
-                    urlField.classList.add('d-none');
-                }
-            }
-            menuType.addEventListener('change', function () { syncTypeFields(this.value); });
-            syncTypeFields(menuType.value);
-
-            /* ── Drag-and-drop with horizontal nest/unnest ──────────────────────────
-             *
-             * How nesting works (same as WordPress menu builder):
-             *   • Drag UP / DOWN  → reorder at the same level
-             *   • Drag RIGHT 70px → nest under the item directly above
-             *   • Drag LEFT  70px → move back to top level
-             *
-             * The floating hint bar at the bottom guides the user in real time.
-             * ─────────────────────────────────────────────────────────────────────── */
-            const menuBuilder = document.getElementById('menuBuilder');
-            if (!menuBuilder || typeof Sortable === 'undefined') { return; }
-
-            const NEST_THRESHOLD = 70; // px
-            const dragHint     = document.getElementById('dragHint');
-            const dragHintText = document.getElementById('dragHintText');
-            let mouseX = 0;
-            let dragStartX = 0;
-
-            // Track mouse / touch position globally
-            document.addEventListener('mousemove', e => { mouseX = e.clientX; });
-            document.addEventListener('touchmove', e => {
-                if (e.touches.length) mouseX = e.touches[0].clientX;
-            }, { passive: true });
-
-            function showHint(delta) {
-                dragHint.style.display = 'flex';
-                if (delta > NEST_THRESHOLD) {
-                    dragHint.className = 'nest';
-                    dragHintText.innerHTML = '<i class="bi bi-arrow-right-circle-fill me-1"></i> Release to nest under the item above';
-                } else if (delta < -NEST_THRESHOLD) {
-                    dragHint.className = 'unnest';
-                    dragHintText.innerHTML = '<i class="bi bi-arrow-left-circle-fill me-1"></i> Release to move to top level';
-                } else {
-                    dragHint.className = '';
-                    dragHintText.innerHTML = '↕&nbsp; reorder &nbsp;·&nbsp; drag <strong>right</strong> to nest &nbsp;·&nbsp; drag <strong>left</strong> to un-nest';
-                }
+            if (!tree || !window.Sortable) {
+                return;
             }
 
-            function hideHint() {
-                dragHint.style.display = 'none';
-                dragHint.className = '';
-                document.querySelectorAll('.will-become-parent').forEach(el => el.classList.remove('will-become-parent'));
+            function rowsIn(list) {
+                return Array.prototype.filter.call(list.children, function (element) {
+                    return element.classList.contains('menu-row');
+                });
             }
 
-            function prevMenuSibling(el) {
-                let s = el.previousElementSibling;
-                while (s && !s.classList.contains('menu-item')) { s = s.previousElementSibling; }
-                return s;
+            function childList(row) {
+                return row.querySelector(':scope > .menu-children');
             }
 
-            function makeSortable(container) {
-                if (container._s) { return; }
-                container._s = true;
+            function hasChildren(row) {
+                var list = childList(row);
 
-                new Sortable(container, {
-                    group: 'nested',
-                    animation: 150,
+                return !!list && rowsIn(list).length > 0;
+            }
+
+            function makeSortable(list) {
+                Sortable.create(list, {
+                    group: 'menu',
                     handle: '.menu-handle',
-                    draggable: '.menu-item',
-                    ghostClass: 'sortable-ghost',
+                    draggable: '.menu-row',
+                    animation: 180,
+                    easing: 'cubic-bezier(.2, .8, .2, 1)',
+                    forceFallback: true,
                     fallbackOnBody: true,
-
-                    onStart() {
-                        dragStartX = mouseX;
-                        showHint(0);
+                    swapThreshold: 0.65,
+                    invertSwap: true,
+                    emptyInsertThreshold: 8,
+                    ghostClass: 'menu-ghost',
+                    dragClass: 'menu-drag',
+                    onStart: function (event) {
+                        tree.classList.add('is-dragging');
+                        tree.classList.toggle('is-dragging-parent', hasChildren(event.item));
                     },
-
-                    onMove() {
-                        const delta = mouseX - dragStartX;
-                        showHint(delta);
-
-                        // Highlight which item will become the parent
-                        document.querySelectorAll('.will-become-parent').forEach(el => el.classList.remove('will-become-parent'));
-                        if (delta > NEST_THRESHOLD) {
-                            const ghost = document.querySelector('.sortable-ghost');
-                            if (ghost) {
-                                const prev = prevMenuSibling(ghost);
-                                if (prev) { prev.classList.add('will-become-parent'); }
-                            }
-                        }
+                    onMove: function (event) {
+                        return event.to === tree || !hasChildren(event.dragged);
                     },
+                    onEnd: function (event) {
+                        tree.classList.remove('is-dragging', 'is-dragging-parent');
 
-                    onEnd(evt) {
-                        const delta = mouseX - dragStartX;
-                        hideHint();
-
-                        // Re-init any containers that may have been created
-                        document.querySelectorAll('.menu-children').forEach(makeSortable);
-                        refreshDropzones();
-
-                        const id = evt.item.dataset.id;
-
-                        if (delta > NEST_THRESHOLD) {
-                            // Nest under the item now above in the DOM
-                            const prev = prevMenuSibling(evt.item);
-                            if (prev) {
-                                moveItem(id, prev.dataset.id);
-                                return;
-                            }
-                        } else if (delta < -NEST_THRESHOLD) {
-                            // Move to top level
-                            moveItem(id, null);
-                            return;
+                        if (event.from !== event.to || event.oldIndex !== event.newIndex) {
+                            settle(event.item);
                         }
-
-                        // Normal reorder — save current DOM order
-                        saveOrder();
                     },
                 });
             }
 
-            document.querySelectorAll('#menuBuilder, .menu-children').forEach(makeSortable);
-            refreshDropzones();
+            /** Top-level items keep a list for sub-items; sub-items never hold one. */
+            function normalize() {
+                rowsIn(tree).forEach(function (row) {
+                    if (!childList(row)) {
+                        var list = document.createElement('ul');
+                        list.className = 'menu-children';
+                        row.appendChild(list);
+                        makeSortable(list);
+                    }
+                });
 
-            /* ── Indent / Outdent buttons (alternative to drag) ── */
-            document.addEventListener('click', function (e) {
-                const indentBtn  = e.target.closest('.indent-btn');
-                const outdentBtn = e.target.closest('.outdent-btn');
-
-                if (indentBtn) {
-                    const item = indentBtn.closest('.menu-item');
-                    let prev = item.previousElementSibling;
-                    while (prev && !prev.classList.contains('menu-item')) { prev = prev.previousElementSibling; }
-                    if (!prev) { showToast('No item above to nest under. Reorder first.', 'warning'); return; }
-                    moveItem(item.dataset.id, prev.dataset.id);
-                }
-
-                if (outdentBtn) {
-                    moveItem(e.target.closest('.menu-item').dataset.id, null);
-                }
-            });
-
-            /* ── Delete confirm ── */
-            document.addEventListener('click', function (e) {
-                const btn = e.target.closest('.delete-menu-btn');
-                if (btn && !confirm('Delete this item and all its children?')) { e.preventDefault(); }
-            });
-
-            /* ── API helpers ── */
-            function moveItem(itemId, newParentId) {
-                fetch('{{ route('menus.reorder') }}', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-                    body: JSON.stringify({ items: [{ id: itemId, parent_id: newParentId, order: 999 }] })
-                }).then(() => window.location.reload());
+                tree.querySelectorAll('.menu-children .menu-row > .menu-children').forEach(function (list) {
+                    list.remove();
+                });
             }
 
-            function saveOrder() {
-                fetch('{{ route('menus.reorder') }}', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-                    body: JSON.stringify({ items: serializeMenu(menuBuilder) })
-                }).then(() => window.location.reload());
+            function settle(row) {
+                normalize();
+                row.classList.remove('is-moved');
+                void row.offsetWidth;
+                row.classList.add('is-moved');
+                save();
             }
 
-            function serializeMenu(container, parentId = null) {
-                return Array.from(container.children)
-                    .filter(el => el.classList.contains('menu-item'))
-                    .flatMap((el, i) => {
-                        const cc = el.querySelector(':scope > .card-body > .menu-children');
-                        const item = { id: el.dataset.id, parent_id: parentId, order: i + 1 };
-                        return cc ? [item, ...serializeMenu(cc, el.dataset.id)] : [item];
+            function setStatus(state, text) {
+                clearTimeout(statusTimer);
+                status.dataset.state = state;
+                status.innerHTML = text;
+
+                if (state === 'saved') {
+                    statusTimer = setTimeout(function () { status.dataset.state = 'idle'; }, 2500);
+                }
+            }
+
+            function serialize() {
+                var items = [];
+
+                rowsIn(tree).forEach(function (row, index) {
+                    items.push({ id: Number(row.dataset.id), parent_id: null, order: index + 1 });
+
+                    rowsIn(childList(row)).forEach(function (child, childIndex) {
+                        items.push({ id: Number(child.dataset.id), parent_id: Number(row.dataset.id), order: childIndex + 1 });
                     });
+                });
+
+                return items;
             }
 
-            function refreshDropzones() {
-                document.querySelectorAll('.menu-children').forEach(c => {
-                    const hint = c.querySelector(':scope > .menu-dropzone-hint');
-                    const hasItems = Array.from(c.children).some(ch => ch.classList?.contains('menu-item'));
-                    if (hint) { hint.style.display = hasItems ? 'none' : 'block'; }
+            function save() {
+                var items = serialize();
+                setStatus('saving', '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Saving…');
+
+                queue = queue.then(function () {
+                    return fetch(tree.dataset.reorderUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': @json(csrf_token()),
+                        },
+                        body: JSON.stringify({ items: items }),
+                    }).then(function (response) {
+                        return response.json().catch(function () { return {}; }).then(function (body) {
+                            if (!response.ok) {
+                                throw new Error(body.message || 'The new order could not be saved.');
+                            }
+
+                            setStatus('saved', '<i class="bi bi-check2-circle" aria-hidden="true"></i> Saved');
+                        });
+                    }).catch(function (error) {
+                        setStatus('error', '<i class="bi bi-exclamation-circle" aria-hidden="true"></i> Not saved');
+
+                        if (notyf) {
+                            notyf.error(error.message + ' The page will reload with the last saved order.');
+                        }
+
+                        setTimeout(function () { window.location.reload(); }, 2500);
+                    });
                 });
             }
 
-            function showToast(msg, type = 'info') {
-                const el = document.createElement('div');
-                el.className = `alert alert-${type} border-0 shadow-sm position-fixed bottom-0 end-0 m-3`;
-                el.style.cssText = 'z-index:9999;max-width:320px';
-                el.textContent = msg;
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 3000);
+            function move(row, direction) {
+                var previous = row.previousElementSibling;
+                var next = row.nextElementSibling;
+
+                if (direction === 'up' && previous) {
+                    previous.before(row);
+                } else if (direction === 'down' && next) {
+                    next.after(row);
+                } else if (direction === 'nest' && previous && !hasChildren(row)) {
+                    childList(previous).appendChild(row);
+                } else if (direction === 'unnest') {
+                    row.parentElement.closest('.menu-row').after(row);
+                } else {
+                    return;
+                }
+
+                settle(row);
+                row.querySelector('.row-actions-toggle').focus();
             }
-        });
+
+            tree.addEventListener('click', function (event) {
+                var button = event.target.closest('[data-menu-move]');
+
+                if (button) {
+                    move(button.closest('.menu-row'), button.dataset.menuMove);
+                }
+            });
+
+            [tree].concat(Array.prototype.slice.call(tree.querySelectorAll('.menu-children'))).forEach(makeSortable);
+        })();
     </script>
 @endpush

@@ -1,88 +1,52 @@
-<div class="menu-item card mb-2" data-id="{{ $menu->id }}" data-parent-id="{{ $menu->parent_id ?? '' }}">
-    <div class="card-body p-3">
-        <div class="d-flex flex-column flex-lg-row align-items-lg-start justify-content-between gap-2">
-            <div class="d-flex align-items-start gap-3">
-                <button type="button" class="btn btn-sm btn-light menu-handle mt-1" title="Drag to reorder">
-                    <i class="bi bi-grip-vertical"></i>
-                </button>
+{{-- One item in the menu builder; a top-level item also holds the list of its sub-items. --}}
+<li class="menu-row {{ $menu->is_active ? '' : 'is-off' }}" data-id="{{ $menu->id }}">
+    <div class="menu-row-main">
+        <button type="button" class="menu-handle" aria-label="Drag {{ $menu->name }} to move it" title="Drag to move">
+            <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+        </button>
 
-                <div>
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                        <span class="fw-semibold">{{ $menu->name }}</span>
-                        <span class="badge text-bg-primary" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.03em">{{ $menu->type }}</span>
+        <div class="menu-row-text">
+            <a href="{{ route('menus.edit', $menu) }}" class="menu-row-name" dir="auto">{{ $menu->name }}</a>
+            <span class="menu-row-link">
+                <span class="menu-row-type">{{ $menu->linkTypeLabel() }}</span>
+                <span class="menu-row-url" dir="ltr">{{ $menu->displayUrl() }}</span>
+            </span>
+        </div>
 
-                        @if ($menu->is_active)
-                            <span class="badge text-bg-success" style="font-size:.68rem">Active</span>
-                        @else
-                            <span class="badge text-bg-secondary" style="font-size:.68rem">Inactive</span>
-                        @endif
-
-                        @if ($menu->show_in_header)
-                            <span class="badge text-bg-info" style="font-size:.68rem">Top Menu</span>
-                        @endif
-
-                        @if ($menu->show_in_footer)
-                            <span class="badge text-bg-info" style="font-size:.68rem">Footer</span>
-                        @endif
-
-                        @if ($depth > 0)
-                            <span class="badge text-bg-light text-muted" style="font-size:.68rem">Sub-item</span>
-                        @endif
-                    </div>
-
-                    <div class="small text-muted">
-                        <i class="bi bi-link-45deg me-1"></i>
-                        <span class="text-truncate" style="max-width:260px;display:inline-block;vertical-align:middle">{{ $menu->url ?: '—' }}</span>
-                    </div>
-
-                    @if ($menu->children->count() > 0)
-                        <div class="small text-muted mt-1">
-                            <i class="bi bi-diagram-2 me-1"></i>{{ $menu->children->count() }} child {{ Str::plural('item', $menu->children->count()) }}
-                        </div>
-                    @endif
-                </div>
-            </div>
-
-            <div class="d-flex align-items-center gap-1 ms-auto flex-wrap">
-                {{-- Indent / Outdent --}}
-                @if ($depth === 0)
-                    <button type="button"
-                        class="btn btn-sm btn-outline-secondary indent-btn"
-                        title="Make sub-item (indent right)"
-                        data-id="{{ $menu->id }}">
-                        <i class="bi bi-arrow-bar-right"></i>
-                    </button>
-                @else
-                    <button type="button"
-                        class="btn btn-sm btn-outline-secondary outdent-btn"
-                        title="Move to top level (outdent left)"
-                        data-id="{{ $menu->id }}"
-                        data-parent-id="{{ $menu->parent_id }}">
-                        <i class="bi bi-arrow-bar-left"></i>
-                    </button>
+        <div class="menu-row-flags">
+            @if (! $menu->is_active)
+                <span class="menu-flag is-off">Turned off</span>
+            @else
+                @if ($menu->show_in_header)
+                    <span class="menu-flag is-top">Top menu</span>
                 @endif
-
-                <a href="{{ route('menus.edit', $menu) }}" class="btn btn-sm btn-outline-primary">
-                    <i class="bi bi-pencil me-1"></i>Edit
-                </a>
-                <form action="{{ route('menus.destroy', $menu) }}" method="POST" class="d-inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-sm btn-outline-danger delete-menu-btn">
-                        <i class="bi bi-trash me-1"></i>Delete
-                    </button>
-                </form>
-            </div>
+                @if ($menu->show_in_footer)
+                    <span class="menu-flag is-footer">Footer</span>
+                @endif
+                @if (! $menu->show_in_header && ! $menu->show_in_footer)
+                    <span class="menu-flag is-off">Not shown</span>
+                @endif
+            @endif
         </div>
 
-        <div class="menu-children ms-lg-5 mt-3 ps-lg-3" data-parent-id="{{ $menu->id }}">
-            <div class="menu-dropzone-hint">
-                <i class="bi bi-arrow-right-short me-1"></i>Drag here or use <i class="bi bi-arrow-bar-right"></i> to nest sub-items
-            </div>
-
-            @foreach ($menu->children as $child)
-                @include('backend.menus.menu-item', ['menu' => $child, 'depth' => $depth + 1])
-            @endforeach
-        </div>
+        <x-admin.row-actions :edit="route('menus.edit', $menu)" :delete="route('menus.destroy', $menu)"
+            confirm="Delete “{{ $menu->name }}”{{ $menu->children->isNotEmpty() ? ' and its sub-items' : '' }}?">
+            <button type="button" class="dropdown-item" data-menu-move="up">
+                <i class="bi bi-arrow-up" aria-hidden="true"></i> Move up
+            </button>
+            <button type="button" class="dropdown-item" data-menu-move="down">
+                <i class="bi bi-arrow-down" aria-hidden="true"></i> Move down
+            </button>
+            <button type="button" class="dropdown-item" data-menu-move="nest">
+                <i class="bi bi-arrow-return-right" aria-hidden="true"></i> Put under the item above
+            </button>
+            <button type="button" class="dropdown-item" data-menu-move="unnest">
+                <i class="bi bi-arrow-bar-left" aria-hidden="true"></i> Move to the top level
+            </button>
+        </x-admin.row-actions>
     </div>
-</div>
+
+    @if ($depth === 0)
+        <ul class="menu-children" aria-label="Sub-items of {{ $menu->name }}">@foreach ($menu->children as $child)@include('backend.menus.menu-item', ['menu' => $child, 'depth' => 1])@endforeach</ul>
+    @endif
+</li>
