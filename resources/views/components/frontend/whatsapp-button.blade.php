@@ -16,9 +16,7 @@
     <script>
         (function () {
             var prompt = document.currentScript.parentElement.querySelector('.whatsapp-prompt');
-            var dismissedKey = 'whatsappPromptDismissedAt';
-            var startedKey = 'whatsappPromptStartedAt';
-            var hideForMs = 7 * 24 * 60 * 60 * 1000;
+            var closedKey = 'whatsappPromptClosed';
 
             clearTimeout(window.whatsappPromptTimer);
 
@@ -27,30 +25,15 @@
             }
 
             try {
-                if (Date.now() - Number(localStorage.getItem(dismissedKey) || 0) < hideForMs) {
+                if (localStorage.getItem(closedKey)) {
                     return;
                 }
+            } catch (e) {}
 
-                if (!sessionStorage.getItem(startedKey)) {
-                    sessionStorage.setItem(startedKey, String(Date.now()));
-                }
-            } catch (e) {
-                return;
-            }
-
-            function remember() {
-                try {
-                    localStorage.setItem(dismissedKey, String(Date.now()));
-                } catch (e) {}
-            }
-
-            function close() {
+            function hide() {
                 prompt.classList.remove('is-visible');
                 setTimeout(function () { prompt.hidden = true; }, 300);
             }
-
-            var elapsed = Date.now() - Number(sessionStorage.getItem(startedKey));
-            var remaining = Math.max(0, Number(prompt.dataset.delay) * 1000 - elapsed);
 
             function show() {
                 var cookieConsent = document.getElementById('cookieConsent');
@@ -61,16 +44,21 @@
                     return;
                 }
 
-                remember();
                 prompt.hidden = false;
                 void prompt.offsetWidth;
                 prompt.classList.add('is-visible');
             }
 
-            window.whatsappPromptTimer = setTimeout(show, remaining);
+            window.whatsappPromptTimer = setTimeout(show, Number(prompt.dataset.delay) * 1000);
 
-            prompt.querySelector('.whatsapp-prompt-close').addEventListener('click', close);
-            prompt.querySelector('.whatsapp-prompt-link').addEventListener('click', close);
+            prompt.querySelector('.whatsapp-prompt-link').addEventListener('click', hide);
+            prompt.querySelector('.whatsapp-prompt-close').addEventListener('click', function () {
+                try {
+                    localStorage.setItem(closedKey, '1');
+                } catch (e) {}
+
+                hide();
+            });
         })();
     </script>
 @endif
