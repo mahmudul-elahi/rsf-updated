@@ -71,30 +71,8 @@
                             <span class="fw-normal">{{ $project->created_at->format('Y-m-d') }}</span>
                         </td>
                         <td>
-                            <div class="btn-group">
-                                <button class="btn btn-link text-dark dropdown-toggle dropdown-toggle-split m-0 p-0"
-                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="icon icon-sm">
-                                        <i class="bi bi-three-dots"></i>
-                                    </span>
-                                    <span class="visually-hidden">Toggle Dropdown</span>
-                                </button>
-                                <div class="dropdown-menu py-0">
-                                    <a class="dropdown-item" href="{{ route('projects.edit', $project->id) }}">
-                                        <i class="bi bi-pencil-square me-2"></i> Edit
-                                    </a>
-                                    <form action="{{ route('projects.destroy', $project->id) }}" method="POST"
-                                        class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button type="submit" class="dropdown-item text-danger rounded-bottom"
-                                            data-confirm="Delete this project?">
-                                            <i class="bi bi-trash me-2"></i> Remove
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
+                            <x-admin.row-actions :edit="route('projects.edit', $project->id)"
+                                :delete="route('projects.destroy', $project->id)" confirm="Delete this project?" />
                         </td>
 
                     </tr>

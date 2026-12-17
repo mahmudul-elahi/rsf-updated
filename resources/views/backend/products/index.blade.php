@@ -65,31 +65,8 @@
                             <span class="fw-normal">{{ $product->created_at->format('Y-m-d') }}</span>
                         </td>
                         <td>
-                            <div class="btn-group dropstart">
-                                <button
-                                    class="btn btn-outline-gray-500 dropdown-toggle dropdown-toggle-split m-0 rounded-circle"
-                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="icon icon-sm">
-                                        <i class="bi bi-three-dots"></i>
-                                    </span>
-                                    <span class="visually-hidden">Toggle Dropdown</span>
-                                </button>
-                                <div class="dropdown-menu py-0">
-                                    <a class="dropdown-item" href="{{ route('products.edit', $product) }}">
-                                        <i class="bi bi-pencil-square me-2"></i> Edit
-                                    </a>
-                                    <form action="{{ route('products.destroy', $product) }}" method="POST"
-                                        class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button type="submit" class="dropdown-item text-danger rounded-bottom"
-                                            data-confirm="Delete this product?">
-                                            <i class="bi bi-trash me-2"></i> Remove
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
+                            <x-admin.row-actions :edit="route('products.edit', $product)"
+                                :delete="route('products.destroy', $product)" confirm="Delete this product?" />
                         </td>
 
                     </tr>

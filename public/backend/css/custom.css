@@ -403,10 +403,94 @@ main.content {
     }
 }
 
-/* Round "more" buttons in table rows */
-.table .btn-link,
-.table .dropdown-toggle.btn {
+/* Row actions: the "more" button and menu at the end of every list row (x-admin.row-actions) */
+.row-actions {
+    position: relative;
+    z-index: 2; /* above a row's stretched link */
+    display: inline-flex;
+}
+
+/* The open menu sits above the rows that follow it */
+.row-actions:has(.dropdown-menu.show),
+.row-actions.is-open {
+    z-index: 1080;
+}
+
+.row-actions-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--admin-radius-control);
+    background: transparent;
     color: var(--admin-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.row-actions-toggle:hover,
+.row-actions-toggle[aria-expanded="true"] {
+    border-color: var(--admin-line);
+    background: var(--admin-surface);
+    color: var(--admin-ink);
+}
+
+.row-actions-toggle:focus-visible {
+    outline: 0;
+    box-shadow: var(--admin-focus);
+}
+
+.row-actions-menu {
+    min-width: 11rem;
+    z-index: 1080;
+}
+
+.row-actions-menu form {
+    margin: 0;
+}
+
+.row-actions-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    color: var(--admin-text);
+    font-weight: 500;
+}
+
+.row-actions-menu .dropdown-item .bi {
+    width: 1rem;
+    color: var(--admin-muted);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.row-actions-menu .dropdown-item:hover .bi {
+    color: var(--admin-ink);
+}
+
+.row-actions-menu .dropdown-divider {
+    margin: 0.3rem 0.25rem;
+    border-color: var(--admin-line-soft);
+}
+
+.row-actions-menu .row-actions-danger,
+.row-actions-menu .row-actions-danger .bi {
+    color: var(--admin-danger);
+}
+
+.row-actions-menu .row-actions-danger:hover,
+.row-actions-menu .row-actions-danger:focus {
+    background: #fcecee;
+    color: var(--admin-danger);
+}
+
+.row-actions-menu .row-actions-danger:hover .bi {
+    color: var(--admin-danger);
 }
 
 /* --------------------------------------------------------------------------

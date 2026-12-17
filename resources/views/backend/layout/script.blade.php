@@ -16,6 +16,17 @@
 </script>
 
 <script>
+    // Row action menus open with fixed positioning, so a table that scrolls sideways never cuts them off.
+    document.querySelectorAll('.row-actions [data-bs-toggle="dropdown"]').forEach((toggle) => {
+        bootstrap.Dropdown.getOrCreateInstance(toggle, {
+            popperConfig: (config) => ({ ...config, strategy: 'fixed' }),
+        });
+        toggle.addEventListener('show.bs.dropdown', () => toggle.parentElement.classList.add('is-open'));
+        toggle.addEventListener('hidden.bs.dropdown', () => toggle.parentElement.classList.remove('is-open'));
+    });
+</script>
+
+<script>
     document.querySelectorAll('.editor').forEach((el) => {
         ClassicEditor
             .create(el)

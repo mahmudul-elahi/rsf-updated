@@ -44,32 +44,9 @@
                         <td>{{ $page->slug }}</td>
                         <td>{{ $page->created_at->format('Y-m-d') }}</td>
                         <td>
-                            <div class="btn-group dropstart">
-                                <button
-                                    class="btn btn-outline-gray-500 dropdown-toggle dropdown-toggle-split m-0 rounded-circle"
-                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="icon icon-sm">
-                                        <i class="bi bi-three-dots"></i>
-                                    </span>
-                                    <span class="visually-hidden">Toggle Dropdown</span>
-                                </button>
-                                <div class="dropdown-menu py-0">
-                                    <a class="dropdown-item" href="{{ route('pages.show_detail', $page->slug) }}" target="_blank">
-                                        <i class="bi bi-box-arrow-up-right me-2"></i> View Page
-                                    </a>
-                                    <a class="dropdown-item" href="{{ route('pages.edit', $page) }}">
-                                        <i class="bi bi-pencil-square me-2"></i> Edit
-                                    </a>
-                                    <form action="{{ route('pages.destroy', $page) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="dropdown-item text-danger rounded-bottom"
-                                            data-confirm="Delete this page?">
-                                            <i class="bi bi-trash me-2"></i> Remove
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
+                            <x-admin.row-actions :view="route('pages.show_detail', $page->slug)" view-label="View page" view-external
+                                :edit="route('pages.edit', $page)"
+                                :delete="route('pages.destroy', $page)" confirm="Delete this page?" />
                         </td>
                     </tr>
                 @empty

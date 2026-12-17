@@ -54,13 +54,8 @@
                         </td>
                         <td>{{ $member->blogs_count }}</td>
                         <td class="text-end">
-                            <a href="{{ route('team-members.edit', $member) }}" class="btn btn-sm btn-outline-gray-800">Edit</a>
-                            <form action="{{ route('team-members.destroy', $member) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger"
-                                    data-confirm="Delete this person?">Delete</button>
-                            </form>
+                            <x-admin.row-actions :edit="route('team-members.edit', $member)"
+                                :delete="route('team-members.destroy', $member)" confirm="Delete this person?" />
                         </td>
                     </tr>
                 @empty
