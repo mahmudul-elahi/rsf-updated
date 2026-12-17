@@ -1,17 +1,27 @@
-<nav class="admin-mobile-bar d-flex d-lg-none align-items-center justify-content-between">
-    <a class="admin-mobile-brand" href="{{ route('dashboard') }}">
-        @if (!empty($settings['site_logo']))
-            <img src="{{ asset($settings['site_logo']) }}" height="32" alt="{{ $settings['site_name'] ?? 'RSF Israel' }}">
-        @else
-            <span>{{ $settings['site_name'] ?? 'RSF Israel' }}</span>
-        @endif
-    </a>
+<nav class="admin-mobile-bar d-flex d-lg-none align-items-center" aria-label="Admin top bar">
     <button type="button" class="admin-menu-button" data-admin-drawer-open aria-controls="sidebarMenu" aria-expanded="false" aria-label="Open menu">
         <i class="bi bi-list" aria-hidden="true"></i>
         @if ($sidebarUnreadMessages > 0)
             <span class="admin-menu-dot" title="Unread messages"></span>
         @endif
     </button>
+    <a class="admin-mobile-brand" href="{{ route('dashboard') }}">
+        @if (!empty($settings['site_logo']))
+            <img src="{{ asset($settings['site_logo']) }}" height="32" alt="{{ $settings['site_name'] ?? 'RSF Israel' }}">
+        @else
+            <span class="text-truncate">{{ $settings['site_name'] ?? 'RSF Israel' }}</span>
+        @endif
+    </a>
+    <a class="admin-bar-icon" href="{{ url('/') }}" target="_blank" rel="noopener" aria-label="View website" title="View website">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+    </a>
+    <a class="admin-bar-avatar" href="{{ route('admin.profile.edit') }}" aria-label="My profile" title="My profile">
+        @if (auth()->user()?->avatar)
+            <img src="{{ \Illuminate\Support\Facades\Storage::url(auth()->user()->avatar) }}" alt="">
+        @else
+            <span aria-hidden="true">{{ strtoupper(substr(auth()->user()?->name ?? 'A', 0, 1)) }}</span>
+        @endif
+    </a>
 </nav>
 
 <div class="admin-drawer-backdrop d-lg-none" data-admin-drawer-close hidden></div>
@@ -196,6 +206,10 @@
                 close();
             }
         });
+        var bar = document.querySelector('.admin-mobile-bar');
+        window.addEventListener('scroll', function () {
+            bar.classList.toggle('is-scrolled', window.scrollY > 4);
+        }, { passive: true });
         window.matchMedia('(min-width: 992px)').addEventListener('change', function (query) {
             if (query.matches) {
                 close();

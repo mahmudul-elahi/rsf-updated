@@ -225,45 +225,97 @@ a {
     position: sticky;
     top: 0;
     z-index: 1030;
+    gap: 0.75rem;
     height: 60px;
-    padding: 0 1rem;
+    padding: 0 0.875rem;
     background: var(--admin-ink);
+    transition: box-shadow 0.2s ease;
+}
+
+.admin-mobile-bar.is-scrolled {
+    box-shadow: 0 6px 20px rgba(14, 42, 71, 0.22);
 }
 
 .admin-mobile-brand {
     display: inline-flex;
+    flex: 1;
+    min-width: 0;
     align-items: center;
     color: #fff !important;
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
 }
 
 .admin-mobile-brand img {
-    max-height: 32px;
+    max-height: 30px;
     width: auto;
     filter: brightness(0) invert(1);
 }
 
 .admin-menu-button,
-.admin-drawer-close {
+.admin-drawer-close,
+.admin-bar-icon {
     position: relative;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 50%;
-    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
     color: #fff;
     font-size: 1.35rem;
+    text-decoration: none;
     transition: background-color 0.2s ease;
+}
+
+.admin-bar-icon {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.05rem;
 }
 
 .admin-drawer-close {
     font-size: 1rem;
+}
+
+.admin-bar-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--admin-signal);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-bar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-bar-icon:hover,
+.admin-bar-icon:focus-visible,
+.admin-bar-avatar:hover {
+    color: #fff;
+    background: var(--admin-ink-soft);
+}
+
+.admin-bar-avatar:hover {
+    background: var(--admin-brand);
 }
 
 .admin-menu-button:hover,
