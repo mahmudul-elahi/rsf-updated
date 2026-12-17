@@ -213,6 +213,13 @@ main.content {
     padding-top: 1rem !important;
 }
 
+/* Phones get the profile and sign-out links in the menu, so the empty top bar goes */
+@media (max-width: 767.98px) {
+    .navbar-dashboard {
+        display: none !important;
+    }
+}
+
 .navbar-dashboard .nav-link .text-gray-900 {
     color: var(--admin-text) !important;
     font-weight: 500 !important;
@@ -332,6 +339,52 @@ main.content {
     max-width: 100%;
     padding: 0.5rem 1rem !important;
     overflow-x: auto;
+}
+
+/* On phones, lists drop secondary columns so the actions stay on screen */
+@media (max-width: 767.98px) {
+    .table.hide-sm-col-1 :is(th, td):nth-child(1) {
+        display: none;
+    }
+
+    .table.hide-sm-col-2 :is(th, td):nth-child(2) {
+        display: none;
+    }
+
+    .table.hide-sm-col-3 :is(th, td):nth-child(3) {
+        display: none;
+    }
+
+    .table.hide-sm-col-4 :is(th, td):nth-child(4) {
+        display: none;
+    }
+
+    .table.hide-sm-col-5 :is(th, td):nth-child(5) {
+        display: none;
+    }
+
+    .table.hide-sm-col-6 :is(th, td):nth-child(6) {
+        display: none;
+    }
+
+    .table :is(th, td) {
+        padding: 0.75rem 0.6rem;
+        white-space: normal;
+    }
+
+    .table td:last-child {
+        white-space: nowrap;
+    }
+
+    .card-body.card-body,
+    .card.card-body {
+        padding: 1rem;
+    }
+
+    .admin-sticky-actions {
+        margin: 1rem -1rem -1rem;
+        padding: 0.75rem 1rem;
+    }
 }
 
 /* Round "more" buttons in table rows */

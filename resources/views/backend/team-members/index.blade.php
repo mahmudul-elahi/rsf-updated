@@ -25,7 +25,7 @@
     </div>
 
     <div class="card card-body border-0 shadow table-responsive">
-        <table class="table align-middle mb-0">
+        <table class="table align-middle mb-0 hide-sm-col-3 hide-sm-col-4 hide-sm-col-5">
             <thead>
                 <tr>
                     <th>Photo</th>

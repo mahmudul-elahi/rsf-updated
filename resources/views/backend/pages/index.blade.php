@@ -26,7 +26,7 @@
     </div>
 
     <div class="card card-body border-0 shadow table-wrapper table-responsive">
-        <table class="table table-hover">
+        <table class="table table-hover hide-sm-col-1 hide-sm-col-3 hide-sm-col-4">
             <thead>
                 <tr>
                     <th class="border-gray-200">#</th>
