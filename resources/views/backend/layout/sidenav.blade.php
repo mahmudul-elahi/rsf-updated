@@ -1,67 +1,37 @@
-<nav class="navbar navbar-dark navbar-theme-primary px-4 col-12 d-lg-none">
-    <a class="navbar-brand me-lg-5" href="{{ route('dashboard') }}">
+<nav class="admin-mobile-bar d-flex d-lg-none align-items-center justify-content-between">
+    <a class="admin-mobile-brand" href="{{ route('dashboard') }}">
         @if (!empty($settings['site_logo']))
-            <img class="navbar-brand-dark" src="{{ asset($settings['site_logo']) }}" alt="{{ $settings['site_name'] ?? 'Logo' }}" />
-            <img class="navbar-brand-light" src="{{ asset($settings['site_logo']) }}" alt="{{ $settings['site_name'] ?? 'Logo' }}" />
+            <img src="{{ asset($settings['site_logo']) }}" height="32" alt="{{ $settings['site_name'] ?? 'RSF Israel' }}">
         @else
-            <span class="text-white fw-bold">{{ $settings['site_name'] ?? 'RSF Israel' }}</span>
+            <span>{{ $settings['site_name'] ?? 'RSF Israel' }}</span>
         @endif
     </a>
-    <div class="d-flex align-items-center">
-        <button class="navbar-toggler d-lg-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false"
-            aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
+    <button type="button" class="admin-menu-button" data-admin-drawer-open aria-controls="sidebarMenu" aria-expanded="false" aria-label="Open menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+        @if ($sidebarUnreadMessages > 0)
+            <span class="admin-menu-dot" title="Unread messages"></span>
+        @endif
+    </button>
 </nav>
 
-<nav id="sidebarMenu" class="sidebar d-lg-block bg-gray-800 text-white collapse" data-simplebar>
+<div class="admin-drawer-backdrop d-lg-none" data-admin-drawer-close hidden></div>
+
+<nav id="sidebarMenu" class="sidebar text-white" data-simplebar aria-label="Admin menu">
     <div class="sidebar-inner px-4 pt-3">
-        <div
-            class="user-card d-flex d-md-none align-items-center justify-content-between justify-content-md-center pb-4">
-            <div class="d-flex align-items-center">
-                <div class="avatar-lg me-4">
-                    @if (auth()->user()?->avatar)
-                        <img src="{{ \Illuminate\Support\Facades\Storage::url(auth()->user()->avatar) }}" class="card-img-top rounded-circle border-white"
-                            alt="{{ auth()->user()->name }}">
-                    @else
-                        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
-                            style="width:52px;height:52px;background:#6366f1;font-size:18px">
-                            {{ strtoupper(substr(auth()->user()?->name ?? 'A', 0, 1)) }}
-                        </div>
-                    @endif
-                </div>
-                <div class="d-block">
-                    <h2 class="h5 mb-3">Hi, {{ auth()->user()?->name ?? 'Admin' }}</h2>
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="btn btn-secondary btn-sm d-inline-flex align-items-center">
-                            <svg class="icon icon-xxs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                                </path>
-                            </svg>
-                            Sign Out
-                        </button>
-                    </form>
-                </div>
-            </div>
-            <div class="collapse-close d-md-none">
-                <a href="#sidebarMenu" data-bs-toggle="collapse" data-bs-target="#sidebarMenu"
-                    aria-controls="sidebarMenu" aria-expanded="true" aria-label="Toggle navigation">
-                    <svg class="icon icon-xs" fill="currentColor" viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd"
-                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                            clip-rule="evenodd"></path>
-                    </svg>
-                </a>
-            </div>
+        <div class="sidebar-mobile-head d-flex d-lg-none align-items-center justify-content-between">
+            <a class="admin-mobile-brand" href="{{ route('dashboard') }}">
+                @if (!empty($settings['site_logo']))
+                    <img src="{{ asset($settings['site_logo']) }}" height="32" alt="{{ $settings['site_name'] ?? 'RSF Israel' }}">
+                @else
+                    <span>{{ $settings['site_name'] ?? 'RSF Israel' }}</span>
+                @endif
+            </a>
+            <button type="button" class="admin-drawer-close" data-admin-drawer-close aria-label="Close menu">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
         </div>
         <ul class="nav flex-column pt-3 pt-md-0">
-            <li class="sidebar-brand">
+            <li class="sidebar-brand d-none d-lg-block">
                 <a href="{{ route('dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none">
                     @if (!empty($settings['site_logo']))
                         <img src="{{ asset($settings['site_logo']) }}" height="40" alt="{{ $settings['site_name'] ?? 'RSF Israel' }}">
@@ -167,5 +137,69 @@
                 </a>
             </li>
         </ul>
+
+        <div class="sidebar-account d-flex d-lg-none align-items-center gap-3">
+            @if (auth()->user()?->avatar)
+                <img src="{{ \Illuminate\Support\Facades\Storage::url(auth()->user()->avatar) }}" class="sidebar-account-avatar" alt="">
+            @else
+                <span class="sidebar-account-avatar" aria-hidden="true">{{ strtoupper(substr(auth()->user()?->name ?? 'A', 0, 1)) }}</span>
+            @endif
+            <a href="{{ route('admin.profile.edit') }}" class="sidebar-account-text text-decoration-none">
+                <span class="d-block text-truncate">{{ auth()->user()?->name }}</span>
+                <small class="d-block text-truncate">{{ auth()->user()?->email }}</small>
+            </a>
+            <form action="{{ route('logout') }}" method="POST" class="ms-auto">
+                @csrf
+                <button type="submit" class="sidebar-signout" aria-label="Sign out" title="Sign out">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
     </div>
 </nav>
+
+<script>
+    (function () {
+        var root = document.documentElement;
+        var drawer = document.getElementById('sidebarMenu');
+        var backdrop = document.querySelector('.admin-drawer-backdrop');
+        var openButton = document.querySelector('[data-admin-drawer-open]');
+        var closeButton = drawer.querySelector('.admin-drawer-close');
+        var hideBackdropTimer;
+
+        function open() {
+            clearTimeout(hideBackdropTimer);
+            backdrop.hidden = false;
+            void backdrop.offsetWidth;
+            root.classList.add('admin-drawer-open');
+            openButton.setAttribute('aria-expanded', 'true');
+            closeButton.focus();
+        }
+
+        function close() {
+            if (!root.classList.contains('admin-drawer-open')) {
+                return;
+            }
+
+            root.classList.remove('admin-drawer-open');
+            openButton.setAttribute('aria-expanded', 'false');
+            hideBackdropTimer = setTimeout(function () { backdrop.hidden = true; }, 300);
+            openButton.focus();
+        }
+
+        openButton.addEventListener('click', open);
+        document.querySelectorAll('[data-admin-drawer-close]').forEach(function (element) {
+            element.addEventListener('click', close);
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                close();
+            }
+        });
+        window.matchMedia('(min-width: 992px)').addEventListener('change', function (query) {
+            if (query.matches) {
+                close();
+            }
+        });
+    })();
+</script>

@@ -30,7 +30,7 @@ test('each inbox message links to the message and asks before deleting it', func
 
     $response->assertOk()
         ->assertSee('href="'.route('emails.show', $email).'"', escape: false)
-        ->assertSee('data-confirm="Delete this message?" data-confirm-form="delete-form-'.$email->id.'"', escape: false);
+        ->assertSeeInOrder(['action="'.route('emails.destroy', $email).'"', 'data-confirm="Delete this message?"'], escape: false);
 });
 
 test('an empty inbox explains where messages come from', function () {
