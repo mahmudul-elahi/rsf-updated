@@ -428,8 +428,25 @@ body {
         white-space: normal;
     }
 
+    /* The contact button sits at the bottom of the menu. When open submenus make the list taller than the screen,
+       it stays in view at the bottom while the links scroll under it. */
+    .navbar .drawer-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navbar .drawer-body > .navbar-nav {
+        flex-grow: 1;
+    }
+
     .navbar .drawer-body .nav-item-contact {
-        margin-top: 24px;
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        margin-top: auto;
+        padding-top: 24px;
+        padding-bottom: env(safe-area-inset-bottom);
+        background: var(--bs-drawer-bg);
     }
 
     .navbar .drawer-body .nav-item-contact .button {
