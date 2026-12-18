@@ -6,7 +6,7 @@
                        @isset($settings['site_logo'])
                            <img loading="lazy" src="{{ asset($settings['site_logo']) }}" {{ \App\View\ImageSize::attributes($settings['site_logo']) }} alt="{{ \App\View\SiteSettings::siteName() }}">
                        @endisset
-                        {!! strip_tags($settings['site_description'] ?? '', '<p><br><strong><em><span><b><i>') !!}
+                        {!! \App\View\RichText::clean(strip_tags($settings['site_description'] ?? '', '<p><br><strong><em><span><b><i>')) !!}
                    </div>
                </div>
                <div class="md:col-7 lg:col-4 footer-contact">

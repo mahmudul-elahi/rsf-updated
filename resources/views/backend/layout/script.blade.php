@@ -5,7 +5,7 @@
 <script src="{{ asset('backend/vendor/notyf/notyf.min.js') }}"></script>
 <script src="{{ asset('backend/vendor/simplebar/dist/simplebar.min.js') }}"></script>
 <script src="{{ asset('backend/vendor/dropify/dist/js/dropify.min.js') }}"></script>
-<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+<script src="{{ asset('backend/vendor/ckeditor5/ckeditor5.umd.js') }}"></script>
 <script src="{{ asset('backend/js/volt.js') }}"></script>
 <script>
     $('.dropify').dropify();
@@ -23,20 +23,42 @@
 </script>
 
 <script>
-    document.querySelectorAll('.editor').forEach((el) => {
-        ClassicEditor
-            .create(el)
-            .then(editor => {
-                editor.editing.view.change(writer => {
-                    writer.setStyle(
-                        'min-height',
-                        '200px',
-                        editor.editing.view.document.getRoot()
-                    );
+    (() => {
+        // CKEditor 5, served from the admin vendor folder under its GPL licence. The toolbar matches the classic build used before.
+        const {
+            ClassicEditor, Essentials, Autoformat, BlockQuote, Bold, Heading, Indent, Italic, Link, List,
+            Paragraph, PasteFromOffice, Table, TableToolbar, TextTransformation,
+        } = CKEDITOR;
+
+        document.querySelectorAll('.editor').forEach((el) => {
+            ClassicEditor
+                .create(el, {
+                    licenseKey: 'GPL',
+                    plugins: [
+                        Essentials, Autoformat, BlockQuote, Bold, Heading, Indent, Italic, Link, List,
+                        Paragraph, PasteFromOffice, Table, TableToolbar, TextTransformation,
+                    ],
+                    toolbar: [
+                        'undo', 'redo', '|', 'heading', '|', 'bold', 'italic', 'link', '|',
+                        'bulletedList', 'numberedList', 'outdent', 'indent', '|', 'blockQuote', 'insertTable',
+                    ],
+                    // The site is in Hebrew, so text is typed right to left; the editor's own buttons stay in English
+                    language: { ui: 'en', content: 'he' },
+                    link: { defaultProtocol: 'https://' },
+                    table: { contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'] },
+                })
+                .then(editor => {
+                    editor.editing.view.change(writer => {
+                        writer.setStyle(
+                            'min-height',
+                            '200px',
+                            editor.editing.view.document.getRoot()
+                        );
+                    });
+                })
+                .catch(error => {
+                    console.error(error);
                 });
-            })
-            .catch(error => {
-                console.error(error);
-            });
-    });
+        });
+    })();
 </script>

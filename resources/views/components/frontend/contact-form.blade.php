@@ -78,6 +78,7 @@ new class extends Component
 ?>
 
 @php($fields = array_keys($this->rules()))
+@php($privacyEmail = (\App\View\SiteSettings::all()['contact_email'] ?? null) ?: 'udi@rsf-israel.com')
 
 <div class="contact-form-section" dir="rtl">
     @if ($title !== '')
@@ -153,7 +154,7 @@ new class extends Component
             </div>
             <div class="dialog-body text-start">
                 <p>אנו ב-RSF Israel AV מכבדים את פרטיותך ופועלים בהתאם לחוק הגנת הפרטיות. הפרטים ישמשו למענה על פנייתך, ליצירת קשר ולמתן שירות.</p>
-                <p>בלחיצה על "אישור והמשך" אני מאשר/ת את מדיניות הפרטיות ואת עיבוד המידע שמסרתי. ניתן לבקש לעיין, לתקן או למחוק את המידע באמצעות פנייה לכתובת <a href="mailto:udi@rsf-israel.com">udi@rsf-israel.com</a>.</p>
+                <p>בלחיצה על "אישור והמשך" אני מאשר/ת את מדיניות הפרטיות ואת עיבוד המידע שמסרתי. ניתן לבקש לעיין, לתקן או למחוק את המידע באמצעות פנייה לכתובת <x-frontend.email-link :address="$privacyEmail" />.</p>
             </div>
             <div class="dialog-footer pb-0 pt-5">
                 <div class="row w-100">

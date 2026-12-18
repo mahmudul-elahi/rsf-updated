@@ -3,6 +3,7 @@
 use App\Actions\Frontend\GuardPublicForm;
 use App\Mail\ContactSubmissionNotification;
 use App\Models\Email;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Features\SupportTesting\Testable;
@@ -70,4 +71,14 @@ it('stops a visitor after too many contact messages', function () {
         ->assertSet('showPrivacyConfirmation', false);
 
     expect(Email::count())->toBe(GuardPublicForm::MAX_SUBMISSIONS);
+});
+
+it('gives the contact email from the settings for privacy requests', function () {
+    Setting::create(['key' => 'contact_email', 'value' => 'privacy@example.com']);
+
+    Livewire::test('frontend.contact-form')
+        ->set(['full_name' => 'ישראל', 'company_name' => 'חברה', 'email' => 'visitor@example.com', 'phone' => '050-1234567', 'details' => 'שאלה'])
+        ->call('requestPrivacyConfirmation')
+        ->assertSee('mailto:privacy@example.com', false)
+        ->assertDontSee('udi@rsf-israel.com');
 });
