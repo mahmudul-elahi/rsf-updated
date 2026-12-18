@@ -157,7 +157,7 @@ class StructuredData
             'headline' => $blog->heading,
             'description' => $blog->meta_description ?: Excerpt::fromHtml($blog->description, 160),
             'image' => asset($blog->image),
-            'datePublished' => $blog->created_at->toIso8601String(),
+            'datePublished' => ($blog->published_at ?? $blog->created_at)->toIso8601String(),
             'dateModified' => $blog->updated_at->toIso8601String(),
             'keywords' => $blog->tags->pluck('name')->implode(', '),
             'inLanguage' => 'he',

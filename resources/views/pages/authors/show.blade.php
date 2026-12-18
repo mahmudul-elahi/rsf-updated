@@ -26,7 +26,7 @@ new class extends Component
 
         return $this->view([
             'author' => $author,
-            'blogs' => $author->blogs()->latest()->get(['id', 'heading', 'slug']),
+            'blogs' => $author->blogs()->published()->latest('published_at')->get(['id', 'heading', 'slug']),
             'linkGroups' => collect($author->links)->groupBy('type'),
         ])->title($title)->layoutData([
             'description' => Str::limit($author->summary ?? $title, 160),

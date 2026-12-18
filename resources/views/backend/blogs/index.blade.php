@@ -41,7 +41,7 @@
                     <th class="border-gray-200">#</th>
                     <th class="border-gray-200">Image</th>
                     <th class="border-gray-200">Heading</th>
-                    <th class="border-gray-200">Created At</th>
+                    <th class="border-gray-200">Status</th>
                     <th class="border-gray-200">Action</th>
                 </tr>
             </thead>
@@ -58,10 +58,17 @@
                             <span class="fw-normal">{{ Str::limit($blog->heading, 70) }}</span>
                         </td>
                         <td>
-                            <span class="fw-normal">{{ $blog->created_at->format('Y-m-d') }}</span>
+                            @if ($blog->isPublished())
+                                <span class="badge bg-success">Published {{ $blog->published_at->format('Y-m-d') }}</span>
+                            @elseif ($blog->isScheduled())
+                                <span class="badge bg-info">Scheduled for {{ $blog->published_at->format('Y-m-d') }}</span>
+                            @else
+                                <span class="badge bg-secondary">Draft</span>
+                            @endif
                         </td>
                         <td>
-                            <x-admin.row-actions :edit="route('blogs.edit', $blog)"
+                            <x-admin.row-actions :view="route('blogs.show_detail', $blog)" :view-label="$blog->isPublished() ? 'View on site' : 'Preview'" view-external
+                                :edit="route('blogs.edit', $blog)"
                                 :delete="route('blogs.destroy', $blog)" confirm="Delete this blog?" />
                         </td>
                     </tr>

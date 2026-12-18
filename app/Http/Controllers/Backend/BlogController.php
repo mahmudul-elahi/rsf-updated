@@ -37,6 +37,7 @@ class BlogController extends Controller
         $data = $request->validated();
 
         $data['faq'] = $request->questions();
+        $data['published_at'] = $request->publishedAt();
         $data['slug'] = $this->generateUniqueSlug->handle(Blog::class, $request->heading, 'blog');
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
@@ -71,6 +72,8 @@ class BlogController extends Controller
         if ($request->has('faq')) {
             $data['faq'] = $request->questions();
         }
+
+        $data['published_at'] = $request->publishedAt($blog->published_at);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             if ($blog->image) {

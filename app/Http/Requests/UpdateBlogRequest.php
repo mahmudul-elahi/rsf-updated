@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 
 class UpdateBlogRequest extends FormRequest
 {
-    use HandlesQuestions;
+    use HandlesPublishDate, HandlesQuestions;
 
     public function authorize(): bool
     {
@@ -27,6 +27,7 @@ class UpdateBlogRequest extends FormRequest
             'description' => 'required|string',
             'client_website' => 'nullable|url|max:255',
             ...$this->questionRules(max: 3),
+            ...$this->publishRules(),
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
             'meta_keyword' => 'nullable|string',

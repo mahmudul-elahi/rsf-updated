@@ -94,6 +94,8 @@
                 @enderror
             </div>
 
+            @include('backend.blogs.publishing', ['blog' => $blog])
+
             @include('backend.includes.questions', [
                 'items' => $blog->faq,
                 'hint' => 'Optional. Shown at the end of the article.',

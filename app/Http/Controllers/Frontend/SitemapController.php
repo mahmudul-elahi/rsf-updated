@@ -28,7 +28,7 @@ class SitemapController extends Controller
         $sitemap->add(Url::create('/headsets')->setPriority(0.8)->setLastModificationDate(now()));
         $sitemap->add(Url::create('/translate')->setPriority(0.8)->setLastModificationDate(now()));
 
-        foreach (Blog::select(['slug', 'updated_at'])->cursor() as $blog) {
+        foreach (Blog::published()->select(['slug', 'updated_at'])->cursor() as $blog) {
             $sitemap->add(Url::create("/blogs/{$blog->slug}")->setPriority(0.7)->setLastModificationDate($blog->updated_at));
         }
 

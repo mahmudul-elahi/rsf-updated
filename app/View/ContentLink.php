@@ -19,7 +19,7 @@ class ContentLink
     ];
 
     /**
-     * Items that were deleted since are left out.
+     * Items that were deleted since, and articles visitors cannot see yet, are left out.
      *
      * @param  array<int, string>  $keys
      * @return array<int, array{title: string, url: string, image: string|null}>
@@ -32,7 +32,9 @@ class ContentLink
             ->flatMap(function ($keys, string $type): array {
                 [$model, $title, $route] = self::TYPES[$type];
 
-                return $model::findMany($keys->map(fn (string $key): string => Str::after($key, ':')))
+                return $model::query()
+                    ->when($model === Blog::class, fn ($query) => $query->published())
+                    ->findMany($keys->map(fn (string $key): string => Str::after($key, ':')))
                     ->mapWithKeys(fn ($item): array => ["{$type}:{$item->id}" => [
                         'title' => $item->{$title},
                         'url' => route($route, $item),

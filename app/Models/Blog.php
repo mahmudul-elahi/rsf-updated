@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,6 +25,7 @@ class Blog extends Model
         'meta_title',
         'meta_description',
         'slug',
+        'published_at',
     ];
 
     /**
@@ -32,6 +35,7 @@ class Blog extends Model
     {
         return [
             'faq' => 'array',
+            'published_at' => 'datetime',
         ];
     }
 
@@ -41,6 +45,28 @@ class Blog extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(TeamMember::class, 'author_id');
+    }
+
+    /**
+     * Articles visitors can see: not drafts, and not scheduled for later.
+     *
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
+    #[Scope]
+    protected function published(Builder $query): Builder
+    {
+        return $query->whereNotNull('published_at')->where('published_at', '<=', now());
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->published_at !== null && $this->published_at->isPast();
+    }
+
+    public function isScheduled(): bool
+    {
+        return $this->published_at !== null && $this->published_at->isFuture();
     }
 
     /**

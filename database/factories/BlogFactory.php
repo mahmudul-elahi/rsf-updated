@@ -25,6 +25,23 @@ class BlogFactory extends Factory
             'client_website' => $this->faker->url(),
             'meta_title' => $this->faker->sentence(5),
             'slug' => Str::slug($this->faker->unique()->sentence(3)),
+            'published_at' => now()->subDay(),
         ];
+    }
+
+    /**
+     * An article saved as a draft, hidden from visitors.
+     */
+    public function draft(): static
+    {
+        return $this->state(['published_at' => null]);
+    }
+
+    /**
+     * An article that goes live on a later day.
+     */
+    public function scheduled(): static
+    {
+        return $this->state(['published_at' => now()->addWeek()]);
     }
 }

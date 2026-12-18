@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Models\Blog;
 use App\View\Excerpt;
 use App\View\ImageSize;
@@ -13,6 +14,14 @@ new class extends Component
     #[Locked]
     public Blog $blog;
 
+    /**
+     * Drafts and scheduled articles stay hidden, except for the admin, who can preview them.
+     */
+    public function mount(): void
+    {
+        abort_unless($this->blog->isPublished() || auth()->user()?->hasRole(UserRole::ADMIN->value), 404);
+    }
+
     public function render(): View
     {
         $title = $this->blog->meta_title ?: $this->blog->heading;
@@ -23,7 +32,7 @@ new class extends Component
             'image' => $this->blog->image,
             'type' => 'article',
             'keywords' => $this->blog->tags->pluck('name')->implode(', '),
-            'publishedAt' => $this->blog->created_at,
+            'publishedAt' => $this->blog->published_at ?? $this->blog->created_at,
             'modifiedAt' => $this->blog->updated_at,
             'schema' => [
                 StructuredData::blogPosting($this->blog),

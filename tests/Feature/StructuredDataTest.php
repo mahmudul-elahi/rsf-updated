@@ -89,7 +89,7 @@ it('describes articles and projects and credits the company', function () {
     expect($article['BlogPosting'])
         ->headline->toBe($blog->heading)
         ->description->toBe('תיאור המאמר')
-        ->datePublished->toBe($blog->created_at->toIso8601String())
+        ->datePublished->toBe($blog->published_at->toIso8601String())
         ->and($article['BlogPosting']['author']['@id'])->toBe($article['Organization']['@id'])
         ->and($work['CreativeWork']['name'])->toBe($project->title);
 });

@@ -28,6 +28,7 @@ new class extends Component
     public function blogs(): LengthAwarePaginator
     {
         return Blog::query()
+            ->published()
             ->when(trim($this->search) !== '', function ($query): void {
                 $search = trim($this->search);
 
@@ -36,7 +37,7 @@ new class extends Component
                         ->orWhere('description', 'like', "%{$search}%");
                 });
             })
-            ->latest()
+            ->latest('published_at')
             ->paginate(9)
             ->withPath(route('blogs.all'))
             ->appends(array_filter(['q' => trim($this->search)]));
