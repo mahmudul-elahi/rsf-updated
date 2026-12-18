@@ -38,9 +38,13 @@ return [
             'report' => false,
         ],
 
+        /*
+         * Uploads are saved straight into public/storage, the folder the website serves them from.
+         * The host may not allow the usual symlink, and writing here works with or without one.
+         */
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => public_path('storage'),
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
             'throw' => false,
@@ -73,8 +77,6 @@ return [
     |
     */
 
-    'links' => [
-        public_path('storage') => storage_path('app/public'),
-    ],
+    'links' => [],
 
 ];

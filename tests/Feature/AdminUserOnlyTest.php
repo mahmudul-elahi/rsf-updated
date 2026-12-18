@@ -3,6 +3,7 @@
 use App\Enums\UserRole;
 use App\Models\User;
 use Database\Seeders\RoleAndSuperAdminSeeder;
+use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
 test('system only defines the admin role', function () {
@@ -27,6 +28,12 @@ test('seeder creates only one user with role admin and no other users', function
     $admin = $users->first();
     expect($admin->hasRole('admin'))->toBeTrue()
         ->and($admin->roles)->toHaveCount(1);
+});
+
+test('seeder gives the admin a random password outside a local copy', function () {
+    $this->seed(RoleAndSuperAdminSeeder::class);
+
+    expect(Hash::check('12345678', User::sole()->password))->toBeFalse();
 });
 
 test('admin can access backend dashboard', function () {
