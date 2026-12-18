@@ -26,9 +26,9 @@
                         {{ \App\View\SiteSettings::siteName() }}
                     @endisset
                 </a>
-                <button type="button" class="drawer-close" data-bs-dismiss="drawer" aria-label="סגירת התפריט" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                <button type="button" class="drawer-close" data-bs-dismiss="drawer" aria-label="סגירת התפריט"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
-            <div class="drawer-body">
+            <div class="drawer-body" tabindex="-1" autofocus>
             <ul class="navbar-nav w-100">
                 @forelse($menus as $menu)
                     @if ($menu->children->count() > 0)
