@@ -67,7 +67,7 @@ class FrontendComposer
                     return collect();
                 }
 
-                return Project::select('id', 'title', 'description', 'slug')->latest()->take(2)->get();
+                return Project::select('id', 'title', 'description', 'slug')->latest()->take(3)->get();
             });
         }
 
