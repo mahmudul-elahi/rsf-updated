@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
 class Menu extends Model
@@ -110,6 +111,37 @@ class Menu extends Model
         Cache::forget('frontend_menus');
         Cache::forget('frontend_footer_menus');
         self::clearSlugCache();
+    }
+
+    /**
+     * Whether this item leads to the page being shown: its own address, a page under it (a project under
+     * the projects list), or, for an item with a submenu, any of its loaded children unless $withChildren
+     * is false. Links to other sites never match, and the home page matches only itself.
+     */
+    public function isCurrent(Request $request, bool $withChildren = true): bool
+    {
+        if ($withChildren && $this->relationLoaded('children') && $this->children->contains(fn (Menu $child): bool => $child->isCurrent($request))) {
+            return true;
+        }
+
+        $url = $this->url;
+        if ($url === '#' || str_starts_with($url, '#')) {
+            return false;
+        }
+
+        $host = parse_url($url, PHP_URL_HOST);
+        if (is_string($host) && strcasecmp($host, $request->getHost()) !== 0 && $this->type === 'custom') {
+            return false;
+        }
+
+        $itemPath = trim(rawurldecode((string) parse_url($url, PHP_URL_PATH)), '/');
+        $currentPath = trim(rawurldecode($request->getPathInfo()), '/');
+
+        if ($itemPath === '') {
+            return $currentPath === '';
+        }
+
+        return $currentPath === $itemPath || str_starts_with($currentPath, $itemPath.'/');
     }
 
     public function linkTypeLabel(): string

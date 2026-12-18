@@ -223,7 +223,8 @@ body {
     color: #adb5bd;
 }
 
-[data-bs-theme="dark"] .navbar .nav-link:hover {
+[data-bs-theme="dark"] .navbar .nav-link:hover,
+[data-bs-theme="dark"] .navbar .nav-link.active {
     color: #90caf9;
 }
 
@@ -528,6 +529,12 @@ body {
 
 .navbar .nav-link:hover {
     color: var(--Primary-main);
+}
+
+/* The item for the page being shown, or for the section it belongs to */
+.navbar .nav-link.active {
+    color: var(--Primary-main);
+    font-weight: 700;
 }
 
 /* Menu toggle chevron */
