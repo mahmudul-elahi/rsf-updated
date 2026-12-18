@@ -31,3 +31,6 @@ yarn-error.log
 /.mcp.json
 /AGENTS.md
 /boost.json
+
+# Server PHP error logs
+error_log
