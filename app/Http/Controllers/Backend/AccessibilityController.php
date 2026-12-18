@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\GenerateUniqueSlug;
 use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAccessibilityRequest;
 use App\Http\Requests\UpdateAccessibilityRequest;
 use App\Models\Accessibility;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class AccessibilityController extends Controller
 {
-    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+    public function __construct(
+        private readonly StoreUploadedImage $storeUploadedImage,
+        private readonly GenerateUniqueSlug $generateUniqueSlug,
+    ) {}
 
     /**
      * Display a listing of the resource.
@@ -39,16 +42,7 @@ class AccessibilityController extends Controller
     {
         $data = $request->validated();
 
-        $slug = Str::slug($request->heading, '-', null);
-        $originalSlug = $slug;
-        $counter = 1;
-
-        while (Accessibility::where('slug', $slug)->exists()) {
-            $slug = $originalSlug.'-'.$counter;
-            $counter++;
-        }
-
-        $data['slug'] = $slug;
+        $data['slug'] = $this->generateUniqueSlug->handle(Accessibility::class, $request->heading, 'accessibility');
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             $path = $this->storeUploadedImage->handle($request->file('image'), 'accessibilities');
@@ -85,23 +79,6 @@ class AccessibilityController extends Controller
     public function update(UpdateAccessibilityRequest $request, Accessibility $accessibility)
     {
         $data = $request->validated();
-
-        if ($accessibility->heading !== $request->heading) {
-            $slug = Str::slug($request->heading, '-', null);
-            $originalSlug = $slug;
-            $counter = 1;
-
-            while (
-                Accessibility::where('slug', $slug)
-                    ->where('id', '!=', $accessibility->id)
-                    ->exists()
-            ) {
-                $slug = $originalSlug.'-'.$counter;
-                $counter++;
-            }
-
-            $data['slug'] = $slug;
-        }
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             if ($accessibility->image) {

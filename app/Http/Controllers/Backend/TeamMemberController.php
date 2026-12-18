@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\GenerateUniqueSlug;
 use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreTeamMemberRequest;
@@ -14,7 +15,10 @@ use Illuminate\Support\Str;
 
 class TeamMemberController extends Controller
 {
-    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+    public function __construct(
+        private readonly StoreUploadedImage $storeUploadedImage,
+        private readonly GenerateUniqueSlug $generateUniqueSlug,
+    ) {}
 
     public function index(): View
     {
@@ -32,7 +36,7 @@ class TeamMemberController extends Controller
     {
         $data = $this->attributes($request);
         $data['sort_order'] ??= TeamMember::max('sort_order') + 1;
-        $data['slug'] = $this->generateUniqueSlug($data['name']);
+        $data['slug'] = $this->generateUniqueSlug->handle(TeamMember::class, $data['name'], 'author');
 
         if ($request->hasFile('photo')) {
             $data['photo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('photo'), 'team');
@@ -52,10 +56,6 @@ class TeamMemberController extends Controller
     {
         $data = $this->attributes($request);
         $data['sort_order'] ??= $teamMember->sort_order;
-
-        if ($teamMember->name !== $data['name']) {
-            $data['slug'] = $this->generateUniqueSlug($data['name'], $teamMember->id);
-        }
 
         if ($request->hasFile('photo')) {
             if ($teamMember->photo) {
@@ -88,23 +88,5 @@ class TeamMemberController extends Controller
             'is_published' => $request->boolean('is_published'),
             'has_profile' => $request->boolean('has_profile'),
         ];
-    }
-
-    private function generateUniqueSlug(string $name, ?int $ignoreId = null): string
-    {
-        $originalSlug = Str::slug($name, '-', null) ?: 'author';
-        $slug = $originalSlug;
-        $counter = 1;
-
-        while (
-            TeamMember::where('slug', $slug)
-                ->when($ignoreId, fn ($query) => $query->where('id', '!=', $ignoreId))
-                ->exists()
-        ) {
-            $slug = $originalSlug.'-'.$counter;
-            $counter++;
-        }
-
-        return $slug;
     }
 }

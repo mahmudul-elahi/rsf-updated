@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\GenerateUniqueSlug;
 use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class ProjectController extends Controller
 {
-    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+    public function __construct(
+        private readonly StoreUploadedImage $storeUploadedImage,
+        private readonly GenerateUniqueSlug $generateUniqueSlug,
+    ) {}
 
     public function index()
     {
@@ -30,7 +33,7 @@ class ProjectController extends Controller
     {
         $data = $request->validated();
 
-        $data['slug'] = $this->generateUniqueSlug($request->title);
+        $data['slug'] = $this->generateUniqueSlug->handle(Project::class, $request->title, 'project');
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             $path = $this->storeUploadedImage->handle($request->file('image'), 'projects');
@@ -61,10 +64,6 @@ class ProjectController extends Controller
     {
         $data = $request->validated();
 
-        if ($project->title !== $request->title) {
-            $data['slug'] = $this->generateUniqueSlug($request->title, $project->id);
-        }
-
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             if ($project->image) {
                 Storage::disk('public')->delete(str_replace('storage/', '', $project->image));
@@ -93,32 +92,10 @@ class ProjectController extends Controller
 
     public function destroy(Project $project)
     {
-        if ($project->image) {
-            Storage::disk('public')->delete(str_replace('storage/', '', $project->image));
-        }
-
         $project->syncTags([]);
 
         $project->delete();
 
         return back()->with('success', 'Project Deleted Successfully.');
-    }
-
-    private function generateUniqueSlug(string $title, ?int $ignoreId = null): string
-    {
-        $base = Str::slug($title, '-', null) ?: 'project';
-        $slug = $base;
-        $counter = 1;
-
-        while (
-            Project::where('slug', $slug)
-                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
-                ->exists()
-        ) {
-            $slug = $base.'-'.$counter;
-            $counter++;
-        }
-
-        return $slug;
     }
 }

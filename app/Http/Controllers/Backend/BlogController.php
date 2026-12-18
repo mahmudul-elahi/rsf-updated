@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\GenerateUniqueSlug;
 use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreBlogRequest;
@@ -14,7 +15,10 @@ use Illuminate\Support\Str;
 
 class BlogController extends Controller
 {
-    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+    public function __construct(
+        private readonly StoreUploadedImage $storeUploadedImage,
+        private readonly GenerateUniqueSlug $generateUniqueSlug,
+    ) {}
 
     public function index()
     {
@@ -33,7 +37,7 @@ class BlogController extends Controller
         $data = $request->validated();
 
         $data['faq'] = $request->questions();
-        $data['slug'] = $this->generateUniqueSlug($request->heading);
+        $data['slug'] = $this->generateUniqueSlug->handle(Blog::class, $request->heading, 'blog');
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             $path = $this->storeUploadedImage->handle($request->file('image'), 'blogs');
@@ -66,10 +70,6 @@ class BlogController extends Controller
 
         if ($request->has('faq')) {
             $data['faq'] = $request->questions();
-        }
-
-        if ($blog->heading !== $request->heading) {
-            $data['slug'] = $this->generateUniqueSlug($request->heading, $blog->id);
         }
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
@@ -111,24 +111,5 @@ class BlogController extends Controller
     private function authors(): Collection
     {
         return TeamMember::withProfile()->ordered()->get(['id', 'name']);
-    }
-
-    private function generateUniqueSlug(string $heading, ?int $ignoreId = null): string
-    {
-        $slug = Str::slug($heading, '-', null);
-        $originalSlug = $slug ?: 'blog';
-        $slug = $originalSlug;
-        $counter = 1;
-
-        while (
-            Blog::where('slug', $slug)
-                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
-                ->exists()
-        ) {
-            $slug = $originalSlug.'-'.$counter;
-            $counter++;
-        }
-
-        return $slug;
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Actions\Backend\GenerateUniqueSlug;
 use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductRequest;
@@ -14,7 +15,10 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    public function __construct(private readonly StoreUploadedImage $storeUploadedImage) {}
+    public function __construct(
+        private readonly StoreUploadedImage $storeUploadedImage,
+        private readonly GenerateUniqueSlug $generateUniqueSlug,
+    ) {}
 
     public function index()
     {
@@ -34,7 +38,7 @@ class ProductController extends Controller
     {
         $data = $request->validated();
 
-        $data['slug'] = $this->generateUniqueSlug($request->heading);
+        $data['slug'] = $this->generateUniqueSlug->handle(Product::class, $request->heading, 'product');
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             $path = $this->storeUploadedImage->handle($request->file('image'), 'products');
@@ -69,10 +73,6 @@ class ProductController extends Controller
     public function update(UpdateProductRequest $request, Product $product)
     {
         $data = $request->validated();
-
-        if ($product->heading !== $request->heading) {
-            $data['slug'] = $this->generateUniqueSlug($request->heading, $product->id);
-        }
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             if ($product->image) {
@@ -129,24 +129,5 @@ class ProductController extends Controller
     private function storeGallery(array $images): array
     {
         return array_map(fn (UploadedFile $image): string => 'storage/'.$this->storeUploadedImage->handle($image, 'products'), array_values($images));
-    }
-
-    private function generateUniqueSlug(string $heading, ?int $ignoreId = null): string
-    {
-        $slug = Str::slug($heading, '-', null);
-        $originalSlug = $slug ?: 'product';
-        $slug = $originalSlug;
-        $counter = 1;
-
-        while (
-            Product::where('slug', $slug)
-                ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
-                ->exists()
-        ) {
-            $slug = $originalSlug.'-'.$counter;
-            $counter++;
-        }
-
-        return $slug;
     }
 }
