@@ -76,6 +76,12 @@ it('keeps a hidden author off the site', function () {
     $this->get(route('sitemap'))->assertDontSee('/authors/', false);
 });
 
+it('describes an author page by name and role when the summary is empty', function () {
+    $author = TeamMember::factory()->author()->create(['name' => 'ישראל ישראלי', 'role' => 'בעלים', 'summary' => '']);
+
+    $this->get(route('authors.show', $author))->assertSee('<meta name="description" content="ישראל ישראלי – בעלים">', false);
+});
+
 it('gives no author page to a team member without a profile', function () {
     $this->get(route('authors.show', TeamMember::factory()->create()))->assertNotFound();
 });

@@ -1,9 +1,15 @@
 <?php
 
+use App\Http\Controllers\Frontend\IndexNowKeyController;
+use App\Http\Controllers\Frontend\LlmsTxtController;
+use App\Http\Controllers\Frontend\RobotsController;
 use App\Http\Controllers\Frontend\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('robots.txt', RobotsController::class)->name('robots');
+Route::get('llms.txt', LlmsTxtController::class)->name('llms');
+Route::get('{indexNowKey}.txt', IndexNowKeyController::class)->where('indexNowKey', '[A-Za-z0-9-]{8,128}')->name('indexnow.key');
 
 Route::livewire('/', 'pages::home')->name('home');
 Route::livewire('accessibility', 'pages::accessibility.index')->name('accessibility.index');

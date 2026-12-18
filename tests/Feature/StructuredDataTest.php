@@ -34,6 +34,15 @@ it('describes the organization and website on every public page', function (stri
         ->and($nodes['WebSite']['publisher']['@id'])->toBe($nodes['Organization']['@id']);
 })->with(['home', 'contact.index', 'translate.index']);
 
+it('gives the organization the city from the settings and the country it serves', function () {
+    Setting::create(['key' => 'contact_address', 'value' => 'Tel Aviv']);
+
+    $organization = schemaNodes($this->get(route('home'))->assertOk()->getContent())['Organization'];
+
+    expect($organization['address'])->toBe(['@type' => 'PostalAddress', 'addressLocality' => 'Tel Aviv', 'addressCountry' => 'IL'])
+        ->and($organization['areaServed']['name'])->toBe('Israel');
+});
+
 it('names the company the same way in the title, link preview, and structured data', function (string $route) {
     Setting::create(['key' => 'site_name', 'value' => 'RSF Test']);
     Setting::create(['key' => 'seo_title', 'value' => 'כותרת לחיפוש']);

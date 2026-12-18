@@ -21,6 +21,17 @@ class StructuredData
     private const FOUNDING_YEAR = '2008';
 
     /**
+     * What the company works on, so search engines and AI assistants can match it to questions.
+     *
+     * @var array<int, string>
+     */
+    private const KNOWS_ABOUT = [
+        'מדריך קולי', 'אודיו גייד', 'Audio guide', 'מערכות הדרכה קולית', 'הדרכה בסמארטפון',
+        'תרגום סימולטני', 'AI simultaneous translation', 'אוזניות', 'הפקת תוכן רב-לשוני',
+        'נגישות במוזיאונים', 'חוויית מבקר', 'Museums', 'Visitor centers', 'Heritage sites',
+    ];
+
+    /**
      * @param  array<string, string|null>  $settings
      * @return array<string, mixed>
      */
@@ -40,11 +51,20 @@ class StructuredData
             'foundingDate' => self::FOUNDING_YEAR,
             'email' => $email,
             'telephone' => filled($phone) ? self::internationalPhone($phone) : null,
+            'address' => self::filled([
+                '@type' => 'PostalAddress',
+                'addressLocality' => $settings['contact_address'] ?? null,
+                'addressCountry' => 'IL',
+            ]),
+            'areaServed' => ['@type' => 'Country', 'name' => 'Israel'],
+            'knowsAbout' => self::KNOWS_ABOUT,
             'contactPoint' => filled($phone) || filled($email) ? self::filled([
                 '@type' => 'ContactPoint',
                 'contactType' => 'customer service',
                 'telephone' => filled($phone) ? self::internationalPhone($phone) : null,
                 'email' => $email,
+                'areaServed' => 'IL',
+                'availableLanguage' => ['Hebrew', 'English'],
             ]) : null,
             'sameAs' => self::companyProfiles($settings),
         ]);

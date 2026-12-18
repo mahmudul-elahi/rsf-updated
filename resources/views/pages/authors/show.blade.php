@@ -29,7 +29,7 @@ new class extends Component
             'blogs' => $author->blogs()->published()->latest('published_at')->get(['id', 'heading', 'slug']),
             'linkGroups' => collect($author->links)->groupBy('type'),
         ])->title($title)->layoutData([
-            'description' => Str::limit($author->summary ?? $title, 160),
+            'description' => Str::limit($author->summary ?: $title, 160),
             'image' => $author->photo,
             'type' => 'profile',
             'keywords' => implode(', ', $author->expertiseList()),

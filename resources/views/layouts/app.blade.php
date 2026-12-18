@@ -33,7 +33,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     @include('frontend.layouts.analytics')
-    <title>{{ filled($pageTitle) && ! str_contains($pageTitle, $siteName) ? $pageTitle.' | '.$siteName : ($pageTitle ?: $siteName) }}</title>
+    <title>{{ \App\View\PageTitle::for($pageTitle, $siteName) }}</title>
     @include('frontend.layouts.style')
     @livewireStyles
 

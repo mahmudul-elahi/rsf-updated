@@ -14,7 +14,7 @@
     @include('frontend.layouts.analytics')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title }} | {{ $siteName }}</title>
+    <title>{{ \App\View\PageTitle::for($title, $siteName) }}</title>
     @if (! empty($settings['site_favicon']))
         <link rel="icon" type="image/x-icon" href="{{ asset($settings['site_favicon']) }}">
     @endif
