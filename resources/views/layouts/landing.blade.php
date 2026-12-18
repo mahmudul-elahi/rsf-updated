@@ -44,6 +44,7 @@
     {{ $slot }}
 
     <x-frontend.accessibility-menu />
+    <x-frontend.cookie-consent />
 
     @livewireScripts
     @include('frontend.includes.json-ld', ['nodes' => [

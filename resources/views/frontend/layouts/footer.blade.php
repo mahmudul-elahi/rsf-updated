@@ -113,6 +113,10 @@
                                </li>
                            @endforeach
                        @endforelse
+                       <li>
+                           <button type="button" class="bg-transparent border-0 p-0 text-reset footer-cookie-settings" x-data
+                               x-on:click="$dispatch('open-cookie-settings')">הגדרות עוגיות</button>
+                       </li>
                    </ul>
                </div>
            </div>
@@ -123,36 +127,4 @@
 
 
 
-   <div id="cookieConsent" class="fixed-bottom p-7" style="z-index: 1050;" dir="rtl" x-cloak
-        x-data="{ open: false, accepted: $persist(false).as('cookie_consent_accepted') }" x-init="accepted || setTimeout(() => open = true, 1500)"
-        x-show="open" x-transition.opacity.duration.400ms>
-       <div class="container">
-           <div class="row justify-content-start">
-               <div class="col-12 md:col-5 lg:col-4">
-                   <div class="card border-0 card-glow rounded-5 overflow-hidden">
-                       <div class="card-body p-7">
-
-                           <div class="cookies_header">
-                               <div class="mb-5">
-                                   <img loading="lazy" src="{{ asset('frontend/img/info-icon.png') }}" {{ \App\View\ImageSize::attributes('frontend/img/info-icon.png') }} alt="">
-                               </div>
-                           </div>
-
-                           <div class="d-flex align-items-start">
-                               <div class="flex-grow-1">
-                                   <p class="cookie-title">אתר זה עושה שימוש בעוגיות לצורך תפעולו בלבד.</p>
-                                   <p>
-                                       המשך הגלישה באתר מהווה הסכמה למדיניות הפרטיות.
-                                   </p>
-                                   <div class="d-flex gap-3 mt-7">
-                                       <button type="button" id="btnAcceptCookies" x-on:click="accepted = true; open = false"
-                                           class="button button-primary w-100">אני מסכים/ה</button>
-                                   </div>
-                               </div>
-                           </div>
-                       </div>
-                   </div>
-               </div>
-           </div>
-       </div>
-   </div>
+   <x-frontend.cookie-consent />
