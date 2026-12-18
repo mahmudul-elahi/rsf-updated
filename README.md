@@ -1,66 +1,54 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# RSF Israel AV website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The Hebrew (right-to-left) website for RSF Israel AV, with an admin area for editing every page, product, project, article and setting.
 
-## About Laravel
+Built with Laravel 13 and Livewire 4. The public pages use Bootstrap, and the admin uses the Volt Bootstrap theme. Every stylesheet and script is a plain file in `public/`, so there is no Node or npm build step.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Run it locally
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The project runs in Docker through Laravel Sail (PHP 8.3, MySQL 8.4, Mailpit and phpMyAdmin).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+cp .env.example .env
+vendor/bin/sail up -d
+vendor/bin/sail artisan key:generate
+vendor/bin/sail artisan migrate --seed
+```
 
-## Learning Laravel
+The seeder creates the admin account `admin@gmail.com`. On a local copy its password is `12345678`. Anywhere else the seeder generates a random password and prints it once. The admin area is at `/admin/dashboard`, and the admin can also sign in with a passkey added under Profile.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Run the tests with:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+vendor/bin/sail artisan test --compact
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Deploy to the shared hosting
 
-## Laravel Sponsors
+The live site runs on shared hosting, with no background workers, Redis or queue daemon.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Folder layout.** The whole project sits in `public_html`. The root `.htaccess` sends every request to `public/` and blocks hidden files and package manifests.
+- **Uploads.** Images uploaded in the admin are saved straight into `public/storage`, the folder the site serves them from, so no `storage:link` symlink is needed.
+- **Email.** Contact and landing-page forms email the team during the request; nothing waits in a queue. Set the `MAIL_*` values in `.env`. The recipient is the contact email in Admin > Settings, or `MAIL_TO_ADDRESS` if that is empty. If sending fails, the message is still saved in Admin > Messages and the error is logged.
+- **Cron.** Add one cron job in the hosting panel so the scheduled clean-up runs. It currently removes messages that have been in the trash for 30 days:
 
-### Premium Partners
+  ```
+  * * * * * php /home/<account>/public_html/artisan schedule:run >> /dev/null 2>&1
+  ```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- **After uploading new code**, run `php artisan migrate --force` and `php artisan optimize`.
+- **Production `.env`**: set `APP_ENV=production`, `APP_DEBUG=false` and the real `APP_URL`.
 
-## Contributing
+## Where things are
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- `routes/frontend.php`: the public pages. Each one is a Livewire page in `resources/views/pages`.
+- `routes/backend.php`: the admin area under `/admin`, open only to users with the admin role.
+- `app/Actions`: the work behind forms and uploads, such as storing a contact message, resizing an image or making a page's web address.
+- `app/View`: helpers for the public pages: SEO structured data, excerpts, image sizes and site settings.
+- `docs/RSF-Website-Fix-Steps.md` (not in git): the checklist of client requests and what RSF still has to send.
 
-## Code of Conduct
+## Things to know when editing content
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Web addresses stay fixed.** A page, product, project, article, accessibility item or author keeps its address after its title is edited, so links and search rankings keep working. To move a page, use its *Redirect to* setting.
+- **Articles can be drafts or scheduled.** Tick *Save as a draft* to hide an article, or choose a later *Publish date* to have it appear on that day. The admin can preview a hidden article from the article list.
+- **The public forms are protected from spam.** Each visitor can send up to 5 messages an hour per form. A hidden field catches simple bots, which are shown a thank-you message while nothing is saved.
