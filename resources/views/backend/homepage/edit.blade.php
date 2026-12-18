@@ -224,7 +224,7 @@
         </a>
     </div>
 
-    <form action="{{ route('homepage.update') }}" method="POST" class="hp-editor">
+    <form action="{{ route('homepage.update') }}" method="POST" enctype="multipart/form-data" class="hp-editor">
         @csrf
         @method('PUT')
 
@@ -237,7 +237,7 @@
         <section class="hp-section" id="hp-banner" aria-labelledby="hp-banner-title">
             <div class="hp-section-head">
                 <h3 id="hp-banner-title">Banner</h3>
-                <p>The big title and buttons at the top of the homepage.</p>
+                <p>The big title, buttons and photo at the top of the homepage.</p>
             </div>
             <div class="hp-section-body">
                 <div class="mb-3">
@@ -257,6 +257,21 @@
                         <label for="solutions_label" class="form-label">Solutions button</label>
                         <input type="text" name="solutions_label" id="solutions_label" dir="rtl" class="form-control" value="{{ old('solutions_label', $content['solutions_label']) }}">
                     </div>
+                </div>
+                <div class="mt-3">
+                    <label for="hero_image" class="form-label">Background image</label>
+                    <input type="file" name="hero_image" id="hero_image" class="dropify" accept="image/jpeg,image/png,image/webp"
+                        data-allowed-file-extensions="jpg jpeg png webp" data-max-file-size="10M" data-default-file="{{ asset($heroImage) }}">
+                    @error('hero_image')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                    <small class="form-text text-muted">A wide landscape photo, at least 1920 pixels across. It is darkened behind the text so the text stays readable.</small>
+                    @if ($hasOwnHeroImage)
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="remove_hero_image" value="1" id="remove_hero_image">
+                            <label class="form-check-label" for="remove_hero_image">Go back to the original photo</label>
+                        </div>
+                    @endif
                 </div>
             </div>
         </section>

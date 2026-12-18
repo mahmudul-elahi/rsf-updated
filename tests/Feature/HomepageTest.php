@@ -5,6 +5,8 @@ use App\Models\Product;
 use App\Models\Project;
 use App\Models\Setting;
 use App\View\HomepageContent;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @return array<string, mixed>
@@ -93,6 +95,54 @@ it('shows the saved texts in the admin form', function () {
     $this->actingAs(admin())->put(route('homepage.update'), homepageInput());
 
     $this->get(route('homepage.edit'))->assertOk()->assertSee('value="כותרת חדשה"', false)->assertSee('value="שאלה חדשה?"', false);
+});
+
+it('shows an uploaded banner photo and deletes the one it replaces', function () {
+    Storage::fake('public');
+    $this->actingAs(admin());
+
+    $this->get(route('home'))->assertSee("url('".asset(HomepageContent::DEFAULT_HERO_IMAGE)."')", false);
+
+    $this->put(route('homepage.update'), homepageInput(['hero_image' => UploadedFile::fake()->image('first.jpg', 2400, 1200)]))->assertSessionHasNoErrors();
+    $first = Setting::where('key', HomepageContent::HERO_IMAGE_SETTING)->value('value');
+
+    $this->put(route('homepage.update'), homepageInput(['hero_image' => UploadedFile::fake()->image('second.jpg', 2400, 1200)]))->assertSessionHasNoErrors();
+    $second = Setting::where('key', HomepageContent::HERO_IMAGE_SETTING)->value('value');
+
+    publicDisk()->assertMissing(str_replace('storage/', '', $first));
+    publicDisk()->assertExists(str_replace('storage/', '', $second));
+    expect(getimagesize(publicDisk()->path(str_replace('storage/', '', $second)))[0])->toBe(HomepageContent::HERO_IMAGE_MAX_SIDE);
+
+    $this->get(route('home'))
+        ->assertSee("url('".asset($second)."')", false)
+        ->assertSee('<link rel="preload" href="'.asset($second).'" as="image"', false)
+        ->assertDontSee(HomepageContent::DEFAULT_HERO_IMAGE);
+    $this->get(route('homepage.edit'))->assertSee('data-default-file="'.asset($second).'"', false)->assertSee('remove_hero_image');
+});
+
+it('goes back to the original banner photo when asked', function () {
+    Storage::fake('public');
+    $this->actingAs(admin())->put(route('homepage.update'), homepageInput(['hero_image' => UploadedFile::fake()->image('photo.jpg', 1920, 1080)]));
+    $uploaded = Setting::where('key', HomepageContent::HERO_IMAGE_SETTING)->value('value');
+
+    $this->put(route('homepage.update'), homepageInput(['remove_hero_image' => '1']))->assertSessionHasNoErrors();
+
+    publicDisk()->assertMissing(str_replace('storage/', '', $uploaded));
+    $this->get(route('home'))->assertSee("url('".asset(HomepageContent::DEFAULT_HERO_IMAGE)."')", false);
+    $this->get(route('homepage.edit'))->assertDontSee('remove_hero_image');
+});
+
+it('keeps the banner photo when only the texts are saved, and refuses files that are not photos', function () {
+    Storage::fake('public');
+    $this->actingAs(admin())->put(route('homepage.update'), homepageInput(['hero_image' => UploadedFile::fake()->image('photo.jpg', 1920, 1080)]));
+    $uploaded = Setting::where('key', HomepageContent::HERO_IMAGE_SETTING)->value('value');
+
+    $this->put(route('homepage.update'), homepageInput(['hero_title' => 'כותרת אחרת']))->assertSessionHasNoErrors();
+    $this->put(route('homepage.update'), homepageInput(['hero_image' => UploadedFile::fake()->create('notes.pdf', 10, 'application/pdf')]))
+        ->assertSessionHasErrors('hero_image');
+
+    expect(Setting::where('key', HomepageContent::HERO_IMAGE_SETTING)->value('value'))->toBe($uploaded);
+    publicDisk()->assertExists(str_replace('storage/', '', $uploaded));
 });
 
 it('shows three projects with full titles and puts the featured ones first', function () {

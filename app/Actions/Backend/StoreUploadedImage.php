@@ -20,9 +20,10 @@ class StoreUploadedImage
     private const MEMORY_LIMIT = '512M';
 
     /**
+     * @param  int  $maxSide  The longest side the saved image may have, in pixels
      * @return string|false The path on the public disk
      */
-    public function handle(UploadedFile $file, string $directory, string $format = 'webp'): string|false
+    public function handle(UploadedFile $file, string $directory, string $format = 'webp', int $maxSide = self::MAX_SIDE): string|false
     {
         $size = $this->photoSize($file);
 
@@ -34,7 +35,7 @@ class StoreUploadedImage
 
         try {
             $image = Image::fromUpload($file)
-                ->scale(self::MAX_SIDE, self::MAX_SIDE)
+                ->scale($maxSide, $maxSide)
                 ->orient()
                 ->optimize($format, self::QUALITY);
 
@@ -45,7 +46,7 @@ class StoreUploadedImage
             return $file->store($directory, 'public');
         }
 
-        return $isSmaller || max($size) > self::MAX_SIDE
+        return $isSmaller || max($size) > $maxSide
             ? $image->store($directory, 'public')
             : $file->store($directory, 'public');
     }

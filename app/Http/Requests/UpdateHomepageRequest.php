@@ -22,6 +22,8 @@ class UpdateHomepageRequest extends FormRequest
         return [
             'hero_title' => ['nullable', 'string', 'max:150'],
             'hero_subtitle' => ['nullable', 'string', 'max:400'],
+            'hero_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
+            'remove_hero_image' => ['nullable', 'boolean'],
             'consultation_label' => ['nullable', 'string', 'max:60'],
             'solutions_label' => ['nullable', 'string', 'max:60'],
             'clients_title' => ['nullable', 'string', 'max:100'],

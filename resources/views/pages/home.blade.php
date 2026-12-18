@@ -22,13 +22,14 @@ new class extends Component
 
         return $this->view([
             'homepage' => HomepageContent::from($settings),
+            'heroImage' => HomepageContent::heroImage($settings),
             'products' => Product::latest()->take(3)->get(),
             'projects' => Project::orderByDesc('is_featured')->latest()->take(3)->get(),
             'rentalPage' => $linkedPages->get('השכרת-מערכות'),
             'visitorPage' => $linkedPages->get('חוויית-מבקר'),
             'clients' => Client::ordered()->where('type', ClientType::CLIENT)->get(),
         ])->layoutData([
-            'preloadImage' => 'frontend/img/hero-bg.webp',
+            'preloadImage' => HomepageContent::heroImage($settings),
             'schema' => [
                 StructuredData::webPage(($settings['seo_title'] ?? null) ?: SiteSettings::siteName(), $settings['seo_description'] ?? null, extra: [
                     'about' => ['@id' => url('/').'#organization'],
@@ -42,7 +43,7 @@ new class extends Component
 
 <div>
     <section class="hero" dir="rtl">
-        <div class="bg">
+        <div class="bg" style="background-image: url('{{ asset($heroImage) }}')">
             <div class="hero-overlay"></div>
             <div class="container position-relative">
                 <div class="hero-text">

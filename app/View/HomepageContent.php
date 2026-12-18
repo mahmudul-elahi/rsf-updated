@@ -15,6 +15,14 @@ class HomepageContent
 
     public const FAQ_COUNT = 4;
 
+    /** The setting holding the banner photo uploaded under Admin > Homepage, as a path under public/. */
+    public const HERO_IMAGE_SETTING = 'hero_image';
+
+    public const DEFAULT_HERO_IMAGE = 'frontend/img/hero-bg.webp';
+
+    /** The banner fills the screen's width, so its photo is kept larger than other uploads. */
+    public const HERO_IMAGE_MAX_SIDE = 1920;
+
     /** Contact form fields that can be switched off; name and email are always needed to reply. */
     public const OPTIONAL_CONTACT_FIELDS = ['company_name', 'phone', 'details'];
 
@@ -51,6 +59,16 @@ class HomepageContent
         'contact_submit' => 'שלחו ונחזור אליכם',
         'contact_fields' => self::OPTIONAL_CONTACT_FIELDS,
     ];
+
+    /**
+     * The banner photo: the one uploaded in the admin, or the site's own until one is.
+     *
+     * @param  array<string, string|null>  $settings
+     */
+    public static function heroImage(array $settings): string
+    {
+        return ($settings[self::HERO_IMAGE_SETTING] ?? null) ?: self::DEFAULT_HERO_IMAGE;
+    }
 
     /**
      * @param  array<string, string|null>  $settings
