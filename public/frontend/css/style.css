@@ -298,6 +298,14 @@ body {
     }
 }
 
+/* Opening the menu focuses the menu body (it has autofocus) rather than the close button: phones would otherwise
+   draw the keyboard focus ring around the X after a tap. Tab still reaches the button with its ring. This sits outside
+   the container query because on wide screens the same element is the visible menu bar, and the browser focuses it on
+   page load. */
+.navbar .drawer-body:focus {
+    outline: none;
+}
+
 /* Below the xl breakpoint the menu is Bootstrap's drawer, a native dialog that slides in from the side of the menu button.
    Bootstrap decides this from the navbar's own width with a container query, so these rules use the same query:
    a media query would disagree whenever a scrollbar makes the navbar narrower than the window. */
@@ -363,12 +371,6 @@ body {
     .navbar .drawer-close:focus-visible {
         outline: 3px solid var(--Primary-main);
         outline-offset: 2px;
-    }
-
-    /* Opening the menu focuses the menu body (it has autofocus) rather than the close button: phones would otherwise
-       draw the keyboard focus ring around the X after a tap. Tab still reaches the button with its ring. */
-    .navbar .drawer-body:focus {
-        outline: none;
     }
 
     @media (prefers-reduced-motion: no-preference) {
