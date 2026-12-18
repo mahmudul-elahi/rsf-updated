@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreEmailRequest;
 use App\Mail\AdminEmailReply;
 use App\Models\Email;
 use Illuminate\Http\RedirectResponse;
@@ -25,18 +24,6 @@ class EmailController extends Controller
             'emails' => $emails,
             'unreadMessages' => Email::where('is_read', false)->count(),
         ]);
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreEmailRequest $request)
-    {
-        $data = $request->validated();
-
-        Email::create($data);
-
-        return back()->with('success', 'Message sent successfully.');
     }
 
     /**

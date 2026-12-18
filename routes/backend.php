@@ -44,7 +44,7 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::get('emails/trash', [EmailController::class, 'trash'])->name('emails.trash');
     Route::patch('emails/{email}/restore', [EmailController::class, 'restore'])->withTrashed()->name('emails.restore');
     Route::delete('emails/{email}/forever', [EmailController::class, 'forceDestroy'])->withTrashed()->name('emails.force-destroy');
-    Route::resource('emails', EmailController::class)->except(['update', 'edit', 'create']);
+    Route::resource('emails', EmailController::class)->only(['index', 'show', 'destroy']);
     Route::post('emails/{email}/reply', [EmailController::class, 'reply'])
         ->name('emails.reply');
 
