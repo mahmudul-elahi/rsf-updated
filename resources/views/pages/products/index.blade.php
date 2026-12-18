@@ -102,7 +102,7 @@ new class extends Component
                                 <div class="row g-12 align-items-center">
                                     <div class="md:col-7 order-2 md:order-1">
                                         <h3>{{ $product->heading }}</h3>
-                                        <p>{{ $product->summary ?: Excerpt::fromHtml($product->description, 150) }}</p>
+                                        <p>{{ Excerpt::fromHtml($product->description, 150) }}</p>
                                         <div class="text-center md:text-start">
                                             <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                                         </div>

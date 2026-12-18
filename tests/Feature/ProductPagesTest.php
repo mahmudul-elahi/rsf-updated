@@ -40,16 +40,15 @@ it('groups the products in the order of the categories with ungrouped products l
     ])->assertDontSee('קבוצה ריקה');
 });
 
-it('shows the introduction and the short sentence on each card', function () {
+it('shows the introduction and the start of the description on each card', function () {
     Setting::create(['key' => 'products_intro', 'value' => 'פתיח מההגדרות']);
-    Product::factory()->create(['summary' => 'משפט קצר']);
-    Product::factory()->create(['summary' => null, 'description' => '<p>תחילת התיאור</p>']);
+    Product::factory()->create(['summary' => 'משפט קצר', 'description' => '<p>תחילת התיאור</p>']);
 
     $this->get(route('products.all'))
         ->assertOk()
         ->assertSeeInOrder(['המוצרים שלנו', 'פתיח מההגדרות'])
-        ->assertSee('משפט קצר')
         ->assertSee('תחילת התיאור')
+        ->assertDontSee('משפט קצר')
         ->assertSee('למידע נוסף');
 });
 
