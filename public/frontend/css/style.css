@@ -4180,8 +4180,9 @@ main:focus {
     line-height: 1.6;
 }
 
+/* The heading runs beside every question: the page sets --faq-rows to their number */
 .home-faq h2 {
-    grid-row: 1 / span 20;
+    grid-row: 1 / span var(--faq-rows, 1);
 }
 
 .home-faq .faq-item {

@@ -85,6 +85,34 @@ it('rejects incomplete rows and unknown contact fields', function () {
     expect(Setting::where('key', HomepageContent::SETTING_KEY)->exists())->toBeFalse();
 });
 
+it('saves as many reasons and questions as the admin adds, in their order', function () {
+    $advantages = collect(range(1, 6))->mapWithKeys(fn (int $n): array => [$n * 3 => ['title' => "יתרון $n", 'text' => "הסבר $n"]])->all();
+    $faq = collect(range(1, 7))->mapWithKeys(fn (int $n): array => [$n * 2 => ['question' => "שאלה $n?", 'answer' => "תשובה $n"]])->all();
+
+    $this->actingAs(admin())->put(route('homepage.update'), homepageInput(['advantages' => $advantages, 'faq' => $faq]))->assertSessionHasNoErrors();
+
+    $html = $this->get(route('home'))
+        ->assertSeeInOrder(['יתרון 1', 'יתרון 6', 'שאלה 1?', 'שאלה 7?'])
+        ->assertSee('style="--faq-rows: 7;"', false)
+        ->getContent();
+
+    expect(substr_count($html, '<details class="faq-item">'))->toBe(7);
+
+    $this->get(route('homepage.edit'))
+        ->assertSee('name="advantages[5][title]"', false)
+        ->assertSee('name="faq[6][question]"', false)
+        ->assertSee('value="יתרון 6"', false)
+        ->assertSee('Add a question');
+});
+
+it('refuses more reasons or questions than one form can hold', function () {
+    $row = ['question' => 'שאלה?', 'answer' => 'תשובה'];
+
+    $this->actingAs(admin())
+        ->put(route('homepage.update'), homepageInput(['faq' => array_fill(0, HomepageContent::FAQ_MAX + 1, $row)]))
+        ->assertSessionHasErrors('faq');
+});
+
 it('keeps guests out of the homepage editor', function () {
     $this->put(route('homepage.update'), homepageInput());
 

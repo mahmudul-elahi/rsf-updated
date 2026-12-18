@@ -11,9 +11,10 @@ class HomepageContent
 
     public const STATISTICS_COUNT = 5;
 
-    public const ADVANTAGES_COUNT = 4;
+    /** The admin adds and removes reasons and questions freely; these only stop a single form from growing without end. */
+    public const ADVANTAGES_MAX = 30;
 
-    public const FAQ_COUNT = 4;
+    public const FAQ_MAX = 50;
 
     /** The setting holding the banner photo uploaded under Admin > Homepage, as a path under public/. */
     public const HERO_IMAGE_SETTING = 'hero_image';

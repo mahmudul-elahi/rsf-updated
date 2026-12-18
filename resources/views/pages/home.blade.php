@@ -199,5 +199,5 @@ new class extends Component
         </div>
     </section>
 
-    <x-frontend.faq class="home-faq" :title="$homepage['faq_title']" :items="$homepage['faq']" />
+    <x-frontend.faq class="home-faq" style="--faq-rows: {{ count($homepage['faq']) }}" :title="$homepage['faq_title']" :items="$homepage['faq']" />
 </div>

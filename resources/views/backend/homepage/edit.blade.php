@@ -15,6 +15,11 @@
     $filled = fn (string $list, int $count, array $fields): int => collect(range(0, $count - 1))
         ->filter(fn (int $index): bool => collect($fields)->contains(fn (string $field): bool => trim($listValue($list, $index, $field)) !== ''))
         ->count();
+    /** The rows a growable list shows: what was just sent back with an error, else what is saved, else one empty row to fill in. */
+    $listRows = fn (string $list): array => (array) (old($list) ?? $content[$list]) ?: [[]];
+    $shownCount = fn (array $rows): int => collect($rows)->filter(fn (mixed $row): bool => trim(implode('', array_map('strval', (array) $row))) !== '')->count();
+    $advantageRows = $listRows('advantages');
+    $faqRows = $listRows('faq');
 @endphp
 
 @section('style')
@@ -136,6 +141,38 @@
         .hp-item.is-empty .hp-item-number {
             background: #eef1f4;
             color: #94a3b8;
+        }
+
+        .hp-item:has(> .hp-item-remove) {
+            padding-right: 3rem;
+        }
+
+        .hp-item-remove {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        .hp-item-remove:hover,
+        .hp-item-remove:focus-visible {
+            border-color: #fecaca;
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .hp-add {
+            margin-top: 0.75rem;
         }
 
         .hp-item .form-label {
@@ -320,49 +357,49 @@
             </div>
         </section>
 
-        <section class="hp-section" id="hp-advantages" aria-labelledby="hp-advantages-title" data-hp-list>
+        <section class="hp-section" id="hp-advantages" aria-labelledby="hp-advantages-title" data-hp-list data-hp-max="{{ \App\View\HomepageContent::ADVANTAGES_MAX }}">
             <div class="hp-section-head">
                 <h3 id="hp-advantages-title">Why work with us</h3>
-                <span class="hp-count" data-hp-count>{{ $filled('advantages', \App\View\HomepageContent::ADVANTAGES_COUNT, ['title', 'text']) }} of {{ \App\View\HomepageContent::ADVANTAGES_COUNT }} shown</span>
-                <p>The reasons to choose RSF, each with a short explanation.</p>
+                <span class="hp-count" data-hp-count>{{ $shownCount($advantageRows) }} shown</span>
+                <p>The reasons to choose RSF, each with a short explanation. Add as many as you like.</p>
             </div>
             <div class="hp-section-body">
                 <div class="mb-3">
                     <label for="advantages_title" class="form-label">Section title</label>
                     <input type="text" name="advantages_title" id="advantages_title" dir="rtl" class="form-control" value="{{ old('advantages_title', $content['advantages_title']) }}">
                 </div>
-                @for ($i = 0; $i < \App\View\HomepageContent::ADVANTAGES_COUNT; $i++)
-                    <div class="hp-item" data-hp-item>
-                        <span class="hp-item-number" aria-hidden="true">{{ $i + 1 }}</span>
-                        <label class="form-label" for="advantage-{{ $i }}-title">Title</label>
-                        <input type="text" name="advantages[{{ $i }}][title]" id="advantage-{{ $i }}-title" dir="rtl" class="form-control mb-2 @error("advantages.$i.title") is-invalid @enderror" value="{{ $listValue('advantages', $i, 'title') }}">
-                        <label class="form-label" for="advantage-{{ $i }}-text">Text</label>
-                        <textarea name="advantages[{{ $i }}][text]" id="advantage-{{ $i }}-text" dir="rtl" rows="2" class="form-control @error("advantages.$i.text") is-invalid @enderror">{{ $listValue('advantages', $i, 'text') }}</textarea>
-                    </div>
-                @endfor
+                <div data-hp-items>
+                    @foreach ($advantageRows as $index => $row)
+                        @include('backend.homepage.advantage-item', ['index' => $index, 'row' => $row, 'number' => $loop->iteration])
+                    @endforeach
+                </div>
+                <template data-hp-template>
+                    @include('backend.homepage.advantage-item', ['index' => '__INDEX__', 'row' => [], 'number' => ''])
+                </template>
+                <button type="button" class="btn btn-sm btn-outline-primary hp-add" data-hp-add><i class="bi bi-plus-lg" aria-hidden="true"></i> Add a reason</button>
             </div>
         </section>
 
-        <section class="hp-section" id="hp-faq" aria-labelledby="hp-faq-title" data-hp-list>
+        <section class="hp-section" id="hp-faq" aria-labelledby="hp-faq-title" data-hp-list data-hp-max="{{ \App\View\HomepageContent::FAQ_MAX }}">
             <div class="hp-section-head">
                 <h3 id="hp-faq-title">Questions and answers</h3>
-                <span class="hp-count" data-hp-count>{{ $filled('faq', \App\View\HomepageContent::FAQ_COUNT, ['question', 'answer']) }} of {{ \App\View\HomepageContent::FAQ_COUNT }} shown</span>
-                <p>The questions near the bottom of the homepage. A question needs an answer.</p>
+                <span class="hp-count" data-hp-count>{{ $shownCount($faqRows) }} shown</span>
+                <p>The questions near the bottom of the homepage. A question needs an answer. Add as many as you like.</p>
             </div>
             <div class="hp-section-body">
                 <div class="mb-3">
                     <label for="faq_title" class="form-label">Section title</label>
                     <input type="text" name="faq_title" id="faq_title" dir="rtl" class="form-control" value="{{ old('faq_title', $content['faq_title']) }}">
                 </div>
-                @for ($i = 0; $i < \App\View\HomepageContent::FAQ_COUNT; $i++)
-                    <div class="hp-item" data-hp-item>
-                        <span class="hp-item-number" aria-hidden="true">{{ $i + 1 }}</span>
-                        <label class="form-label" for="faq-{{ $i }}-question">Question</label>
-                        <input type="text" name="faq[{{ $i }}][question]" id="faq-{{ $i }}-question" dir="rtl" class="form-control mb-2 @error("faq.$i.question") is-invalid @enderror" value="{{ $listValue('faq', $i, 'question') }}">
-                        <label class="form-label" for="faq-{{ $i }}-answer">Answer</label>
-                        <textarea name="faq[{{ $i }}][answer]" id="faq-{{ $i }}-answer" dir="rtl" rows="3" class="form-control @error("faq.$i.answer") is-invalid @enderror">{{ $listValue('faq', $i, 'answer') }}</textarea>
-                    </div>
-                @endfor
+                <div data-hp-items>
+                    @foreach ($faqRows as $index => $row)
+                        @include('backend.homepage.faq-item', ['index' => $index, 'row' => $row, 'number' => $loop->iteration])
+                    @endforeach
+                </div>
+                <template data-hp-template>
+                    @include('backend.homepage.faq-item', ['index' => '__INDEX__', 'row' => [], 'number' => ''])
+                </template>
+                <button type="button" class="btn btn-sm btn-outline-primary hp-add" data-hp-add><i class="bi bi-plus-lg" aria-hidden="true"></i> Add a question</button>
             </div>
         </section>
 
@@ -412,41 +449,108 @@
 @push('scripts')
     <script>
         (function () {
+            /** Text boxes grow with their text, so nothing is hidden behind a scrollbar. */
+            function fitTextareas(container) {
+                container.querySelectorAll('textarea').forEach(function (textarea) {
+                    function fit() {
+                        textarea.style.height = 'auto';
+                        textarea.style.height = (textarea.scrollHeight + 2) + 'px';
+                    }
+
+                    textarea.style.overflowY = 'hidden';
+                    textarea.style.resize = 'none';
+                    textarea.addEventListener('input', fit);
+                    fit();
+                });
+            }
+
+            function hasText(item) {
+                return Array.prototype.some.call(item.querySelectorAll('input, textarea'), function (field) {
+                    return field.value.trim() !== '';
+                });
+            }
+
+            /**
+             * Keeps each list's "shown" count and item numbers current. Lists with a maximum (reasons, questions) can also
+             * add and remove items: a new item takes an unused index, and the server drops the gaps when it saves.
+             */
             document.querySelectorAll('[data-hp-list]').forEach(function (section) {
-                var items = section.querySelectorAll('[data-hp-item]');
+                var list = section.querySelector('[data-hp-items]') || section;
                 var count = section.querySelector('[data-hp-count]');
+                var template = section.querySelector('[data-hp-template]');
+                var addButton = section.querySelector('[data-hp-add]');
+                var max = parseInt(section.getAttribute('data-hp-max') || '0', 10);
+                var nextIndex = 0;
+
+                list.querySelectorAll('[name]').forEach(function (field) {
+                    var index = parseInt((field.name.match(/\[(\d+)\]/) || [])[1], 10);
+                    nextIndex = isNaN(index) ? nextIndex : Math.max(nextIndex, index + 1);
+                });
 
                 function refresh() {
+                    var items = list.querySelectorAll('[data-hp-item]');
                     var shown = 0;
 
-                    items.forEach(function (item) {
-                        var filled = Array.prototype.some.call(item.querySelectorAll('input, textarea'), function (field) {
-                            return field.value.trim() !== '';
-                        });
+                    items.forEach(function (item, position) {
+                        var filled = hasText(item);
+                        var number = item.querySelector('.hp-item-number');
 
                         item.classList.toggle('is-empty', !filled);
                         shown += filled ? 1 : 0;
+
+                        if (number) {
+                            number.textContent = position + 1;
+                        }
                     });
 
-                    count.textContent = shown + ' of ' + items.length + ' shown';
+                    count.textContent = max ? shown + ' shown' : shown + ' of ' + items.length + ' shown';
+
+                    if (addButton) {
+                        addButton.hidden = items.length >= max;
+                    }
                 }
+
+                if (addButton && template) {
+                    addButton.addEventListener('click', function () {
+                        var wrapper = document.createElement('div');
+
+                        wrapper.innerHTML = template.innerHTML.replace(/__INDEX__/g, String(nextIndex++)).trim();
+
+                        var item = wrapper.firstElementChild;
+
+                        list.appendChild(item);
+                        fitTextareas(item);
+                        refresh();
+                        item.querySelector('input, textarea').focus();
+                    });
+                }
+
+                list.addEventListener('click', function (event) {
+                    var remove = event.target.closest('[data-hp-remove]');
+
+                    if (!remove) {
+                        return;
+                    }
+
+                    var item = remove.closest('[data-hp-item]');
+
+                    if (hasText(item) && !window.confirm('Remove this item? It leaves the website when you save.')) {
+                        return;
+                    }
+
+                    item.remove();
+                    refresh();
+
+                    if (addButton) {
+                        addButton.focus();
+                    }
+                });
 
                 section.addEventListener('input', refresh);
                 refresh();
             });
 
-            /** Text boxes grow with their text, so nothing is hidden behind a scrollbar. */
-            document.querySelectorAll('.hp-editor textarea').forEach(function (textarea) {
-                function fit() {
-                    textarea.style.height = 'auto';
-                    textarea.style.height = (textarea.scrollHeight + 2) + 'px';
-                }
-
-                textarea.style.overflowY = 'hidden';
-                textarea.style.resize = 'none';
-                textarea.addEventListener('input', fit);
-                fit();
-            });
+            fitTextareas(document.querySelector('.hp-editor'));
 
             var links = document.querySelectorAll('.hp-jump a');
 
