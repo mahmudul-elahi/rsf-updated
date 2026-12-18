@@ -20,7 +20,7 @@ class MenuController extends Controller
 {
     public function index(): View
     {
-        $menus = Menu::with('children')->whereNull('parent_id')->orderBy('order')->get();
+        $menus = Menu::with('children.children')->whereNull('parent_id')->orderBy('order')->get();
 
         return view('backend.menus.index', [
             'menus' => $menus,

@@ -9,6 +9,7 @@ use App\Models\Project;
 use App\Models\Setting;
 use App\View\Composers\FrontendComposer;
 use App\View\SiteSettings;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -31,6 +32,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(191);
+
+        // Catch N+1 queries while developing and testing; the live site never throws for them
+        Model::preventLazyLoading(! $this->app->isProduction());
         Paginator::useBootstrapFive();
 
         // Bind FrontendComposer to the public layouts; their partials inherit the data

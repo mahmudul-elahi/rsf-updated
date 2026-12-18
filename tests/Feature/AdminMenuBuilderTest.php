@@ -110,3 +110,15 @@ test('the menu builder lists sub-items under their item', function () {
         ->assertOk()
         ->assertSeeInOrder(['data-id="'.$about->id.'"', 'class="menu-children"', '>faq</a>'], escape: false);
 });
+
+test('the menu builder lists several sub-items without loading each one separately', function () {
+    $about = menuItem('about');
+    menuItem('faq', $about);
+    menuItem('team', $about, 2);
+    menuItem('contact', order: 2);
+
+    $this->actingAs(admin())
+        ->get(route('menus.index'))
+        ->assertOk()
+        ->assertSeeInOrder(['>faq</a>', '>team</a>', '>contact</a>'], escape: false);
+});
