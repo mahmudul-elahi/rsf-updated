@@ -1,7 +1,6 @@
 <link rel="icon" type="image/x-icon" href="{{ isset($settings['site_favicon']) ? asset($settings['site_favicon']) : '' }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="{{ asset('frontend/fonts/heebo/heebo-hebrew.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('frontend/fonts/heebo/heebo.css') }}">
 <link rel="stylesheet" href="{{ asset('frontend/lib/bootstrap/css/bootstrap.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/bootstrap-icons/bootstrap-icons.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}" />

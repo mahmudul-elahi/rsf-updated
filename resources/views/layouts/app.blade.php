@@ -11,6 +11,7 @@
     'schema' => [],
     'eventContact' => true,
     'showProjects' => true,
+    'preloadImage' => null,
 ])
 
 @php
@@ -35,6 +36,9 @@
     @include('frontend.layouts.analytics')
     <title>{{ \App\View\PageTitle::for($pageTitle, $siteName) }}</title>
     @include('frontend.layouts.style')
+    @if ($preloadImage)
+        <link rel="preload" href="{{ asset($preloadImage) }}" as="image" fetchpriority="high">
+    @endif
     @livewireStyles
 
     @include('frontend.includes.seo', [

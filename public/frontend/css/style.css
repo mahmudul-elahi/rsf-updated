@@ -739,9 +739,9 @@ body {
     font-weight: 500;
 }
 
-/* Fade-up animation */
+/* Fade-up animation. It starts partly visible: browsers ignore fully transparent text when timing the largest paint (LCP). */
 @keyframes heroFadeUp {
-    from { opacity: 0; transform: translateY(24px); }
+    from { opacity: 0.4; transform: translateY(24px); }
     to   { opacity: 1; transform: translateY(0); }
 }
 

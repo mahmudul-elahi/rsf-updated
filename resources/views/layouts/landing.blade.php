@@ -28,9 +28,8 @@
     <meta name="robots" content="index, follow">
     <meta name="author" content="{{ $siteName }}">
     <meta name="theme-color" content="#164778">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+    <link rel="preload" href="{{ asset('frontend/fonts/heebo/heebo-hebrew.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('frontend/fonts/heebo/heebo.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/translate-landing.css').'?v='.filemtime(public_path('frontend/css/translate-landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/reveal.css').'?v='.filemtime(public_path('frontend/css/reveal.css')) }}">

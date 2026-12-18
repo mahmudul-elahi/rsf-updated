@@ -28,6 +28,7 @@ new class extends Component
             'visitorPage' => $linkedPages->get('חוויית-מבקר'),
             'clients' => Client::ordered()->where('type', ClientType::CLIENT)->get(),
         ])->layoutData([
+            'preloadImage' => 'frontend/img/hero-bg.webp',
             'schema' => [
                 StructuredData::webPage(($settings['seo_title'] ?? null) ?: SiteSettings::siteName(), $settings['seo_description'] ?? null, extra: [
                     'about' => ['@id' => url('/').'#organization'],
