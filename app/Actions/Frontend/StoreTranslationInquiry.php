@@ -4,12 +4,12 @@ namespace App\Actions\Frontend;
 
 use App\Mail\TranslationInquiryNotification;
 use App\Models\Email;
-use App\Models\Setting;
-use Illuminate\Support\Facades\Mail;
 
 class StoreTranslationInquiry
 {
     public const NEED_TYPES = ['אירוע / כנס', 'הדרכה פנימית בחברה', 'עדיין לא בטוח/ה'];
+
+    public function __construct(private readonly NotifyTeam $notifyTeam) {}
 
     /**
      * @param  array{full_name: string, company_name?: ?string, email: string, phone: string, need_type: string, message?: ?string}  $data
@@ -36,12 +36,7 @@ class StoreTranslationInquiry
             'details' => $details,
         ]);
 
-        $recipientEmail = Setting::where('key', 'contact_email')->value('value')
-            ?: config('mail.to_address');
-
-        if ($recipientEmail) {
-            Mail::to($recipientEmail)->queue(new TranslationInquiryNotification($email, $answers));
-        }
+        $this->notifyTeam->handle(new TranslationInquiryNotification($email, $answers));
 
         return $email;
     }

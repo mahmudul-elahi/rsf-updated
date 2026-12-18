@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Frontend\GuardPublicForm;
 use App\Mail\TranslationInquiryNotification;
 use App\Models\Email;
 use Illuminate\Support\Facades\Mail;
@@ -57,7 +58,7 @@ it('omits the social links block when no urls are configured', function () {
         ->assertDontSee('foot-social');
 });
 
-it('stores a submission, composes the details and queues the notification', function () {
+it('stores a submission, composes the details and emails the team', function () {
     Mail::fake();
 
     submitTranslationForm(validTranslatePayload())
@@ -73,7 +74,7 @@ it('stores a submission, composes the details and queues the notification', func
         ->and($email->details)->toContain('סוג הצורך: אירוע / כנס')
         ->and($email->details)->toContain('פרטים נוספים: כנס של 300 משתתפים');
 
-    Mail::assertQueued(TranslationInquiryNotification::class);
+    Mail::assertSent(TranslationInquiryNotification::class);
 });
 
 it('validates required fields', function () {
@@ -94,4 +95,17 @@ it('rejects a need type outside the allowed list', function () {
     ]))->assertHasErrors('need_type');
 
     expect(Email::count())->toBe(0);
+});
+
+it('stops a visitor after too many translation requests', function () {
+    Mail::fake();
+    $answers = validTranslatePayload();
+
+    foreach (range(1, GuardPublicForm::MAX_SUBMISSIONS) as $attempt) {
+        submitTranslationForm($answers)->assertHasNoErrors();
+    }
+
+    submitTranslationForm($answers)->assertHasErrors('form');
+
+    expect(Email::count())->toBe(GuardPublicForm::MAX_SUBMISSIONS);
 });

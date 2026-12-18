@@ -4,8 +4,6 @@ namespace App\Actions\Frontend;
 
 use App\Mail\HeadsetInquiryNotification;
 use App\Models\Email;
-use App\Models\Setting;
-use Illuminate\Support\Facades\Mail;
 
 class StoreHeadsetInquiry
 {
@@ -14,6 +12,8 @@ class StoreHeadsetInquiry
     public const USE_CASES = ['מחשבים ועמדות שמע', 'האזנה אישית', 'הדרכות וקבוצות', 'תרגום והרצאות', 'סיורי מבקרים', 'אחר'];
 
     public const PRIORITIES = ['פתרון חסכוני', 'איכות שמע גבוהה', 'שימוש חוזר', 'צריכים המלצה'];
+
+    public function __construct(private readonly NotifyTeam $notifyTeam) {}
 
     /**
      * @param  array{organization_type: string, organization_type_other?: ?string, use_case: string, use_case_other?: ?string, quantity: int, priority: string, full_name: string, company_name: string, email: string, phone: string}  $data
@@ -39,12 +39,7 @@ class StoreHeadsetInquiry
             'details' => $details,
         ]);
 
-        $recipientEmail = Setting::where('key', 'contact_email')->value('value')
-            ?: config('mail.to_address');
-
-        if ($recipientEmail) {
-            Mail::to($recipientEmail)->queue(new HeadsetInquiryNotification($email, $answers));
-        }
+        $this->notifyTeam->handle(new HeadsetInquiryNotification($email, $answers));
 
         return $email;
     }

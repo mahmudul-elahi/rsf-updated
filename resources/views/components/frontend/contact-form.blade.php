@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Frontend\GuardPublicForm;
 use App\Actions\Frontend\StoreContactSubmission;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Livewire\Attributes\Locked;
@@ -29,14 +30,17 @@ new class extends Component
 
     public string $details = '';
 
+    public string $leave_empty = '';
+
     #[Locked]
     public bool $showPrivacyConfirmation = false;
 
     public ?string $success = null;
 
-    public function requestPrivacyConfirmation(): void
+    public function requestPrivacyConfirmation(GuardPublicForm $guard): void
     {
         $this->validate($this->rules());
+        $guard->ensureNotTooMany('contact');
 
         $this->showPrivacyConfirmation = true;
     }
@@ -46,14 +50,19 @@ new class extends Component
         $this->showPrivacyConfirmation = false;
     }
 
-    public function send(StoreContactSubmission $submission): void
+    public function send(StoreContactSubmission $submission, GuardPublicForm $guard): void
     {
         abort_unless($this->showPrivacyConfirmation, 403);
 
         $validated = $this->validate($this->rules());
-        $submission->handle($validated);
+        $this->showPrivacyConfirmation = false;
+        $guard->attempt('contact');
 
-        $this->reset(['full_name', 'company_name', 'email', 'phone', 'details']);
+        if (! $guard->isBot($this->leave_empty)) {
+            $submission->handle($validated);
+        }
+
+        $this->reset(['full_name', 'company_name', 'email', 'phone', 'details', 'leave_empty']);
         $this->showPrivacyConfirmation = false;
         $this->success = 'הודעתך נשלחה בהצלחה!';
     }
@@ -83,7 +92,15 @@ new class extends Component
         <div class="alert theme-info mb-7" role="status">{{ $success }}</div>
     @endif
 
+    @error('form')
+        <div class="alert theme-danger mb-7" role="alert">{{ $message }}</div>
+    @enderror
+
     <form id="{{ $formId }}" method="post" wire:submit="requestPrivacyConfirmation" novalidate>
+        <div class="visually-hidden" aria-hidden="true">
+            <label for="{{ $formId }}_leave_empty">השאירו שדה זה ריק</label>
+            <input type="text" id="{{ $formId }}_leave_empty" name="leave_empty" wire:model="leave_empty" tabindex="-1" autocomplete="off">
+        </div>
         <div class="row">
             @foreach ([
                 ['full_name', 'שם מלא', 'למשל: ישראל ישראלי', 'text'],

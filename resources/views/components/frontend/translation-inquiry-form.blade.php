@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Frontend\GuardPublicForm;
 use App\Actions\Frontend\StoreTranslationInquiry;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -18,6 +19,8 @@ new class extends Component
 
     public string $message = '';
 
+    public string $leave_empty = '';
+
     public ?string $success = null;
 
     public function resetForm(): void
@@ -25,7 +28,7 @@ new class extends Component
         $this->success = null;
     }
 
-    public function submit(StoreTranslationInquiry $submission): void
+    public function submit(StoreTranslationInquiry $submission, GuardPublicForm $guard): void
     {
         $validated = $this->validate([
             'full_name' => ['required', 'string', 'max:255'],
@@ -36,10 +39,14 @@ new class extends Component
             'message' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        $submission->handle($validated);
+        $guard->attempt('translate');
+
+        if (! $guard->isBot($this->leave_empty)) {
+            $submission->handle($validated);
+        }
 
         $this->success = 'הבקשה נשלחה בהצלחה! נחזור אליכם עם פרטים והצעת מחיר בהקדם.';
-        $this->reset(['full_name', 'company_name', 'email', 'phone', 'message']);
+        $this->reset(['full_name', 'company_name', 'email', 'phone', 'message', 'leave_empty']);
         $this->need_type = StoreTranslationInquiry::NEED_TYPES[0];
     }
 };
@@ -55,6 +62,10 @@ new class extends Component
         </div>
     @else
         <form method="post" wire:submit="submit" id="leadForm" class="lead-form" novalidate>
+            <div class="visually-hidden" aria-hidden="true">
+                <label for="translate_leave_empty">השאירו שדה זה ריק</label>
+                <input type="text" id="translate_leave_empty" name="leave_empty" wire:model="leave_empty" tabindex="-1" autocomplete="off">
+            </div>
             @if ($errors->any())
                 <div class="form-alert" role="alert">אנא השלימו את כל השדות המסומנים כדי שנוכל לשלוח את הבקשה.</div>
             @endif
@@ -93,6 +104,7 @@ new class extends Component
                 <textarea id="translate_message" name="message" wire:model="message" placeholder="מספר משתתפים, שפות נדרשות, תאריך משוער..." class="@error('message') is-invalid @enderror"></textarea>
                 @error('message')<p class="field-error">{{ $message }}</p>@enderror
             </div>
+            @error('form')<p class="field-error" role="alert">{{ $message }}</p>@enderror
             <button type="submit" class="submit-btn" wire:loading.attr="disabled" wire:target="submit">
                 <span wire:loading.remove wire:target="submit">שליחת בקשה</span><span wire:loading wire:target="submit">שולח...</span>
             </button>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Frontend\GuardPublicForm;
 use App\Actions\Frontend\StoreHeadsetInquiry;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -28,9 +29,11 @@ new class extends Component
 
     public bool $privacy = false;
 
+    public string $leave_empty = '';
+
     public ?string $success = null;
 
-    public function submit(StoreHeadsetInquiry $submission): void
+    public function submit(StoreHeadsetInquiry $submission, GuardPublicForm $guard): void
     {
         $validated = $this->validate([
             'organization_type' => ['required', 'string', Rule::in(StoreHeadsetInquiry::ORGANIZATION_TYPES)],
@@ -46,10 +49,14 @@ new class extends Component
             'privacy' => ['accepted'],
         ]);
 
-        $submission->handle($validated);
+        $guard->attempt('headsets');
+
+        if (! $guard->isBot($this->leave_empty)) {
+            $submission->handle($validated);
+        }
 
         $this->success = 'הבקשה נשלחה בהצלחה! נחזור אליכם עם התאמה והצעת מחיר בהקדם.';
-        $this->reset(['organization_type', 'organization_type_other', 'use_case', 'use_case_other', 'priority', 'full_name', 'company_name', 'email', 'phone', 'privacy']);
+        $this->reset(['organization_type', 'organization_type_other', 'use_case', 'use_case_other', 'priority', 'full_name', 'company_name', 'email', 'phone', 'privacy', 'leave_empty']);
         $this->quantity = 100;
     }
 };
@@ -75,6 +82,10 @@ new class extends Component
             @endif
 
             <form method="post" wire:submit="submit" id="headsetForm" novalidate>
+                <div class="visually-hidden" aria-hidden="true">
+                    <label for="headset_leave_empty">השאירו שדה זה ריק</label>
+                    <input type="text" id="headset_leave_empty" name="leave_empty" wire:model="leave_empty" tabindex="-1" autocomplete="off">
+                </div>
                 <div class="headset-question @error('organization_type') has-error @enderror" data-group="organization_type">
                     <h3 class="headset-question-title"><span class="headset-question-num">1</span>באיזה סוג ארגון אתם עובדים?</h3>
                     <div class="headset-options">
@@ -145,6 +156,8 @@ new class extends Component
                         @error('privacy')<div class="fg-danger"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> {{ $message }}</div>@enderror
                     </div>
                 </div>
+
+                @error('form')<div class="fg-danger mb-5" role="alert"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i> {{ $message }}</div>@enderror
 
                 <button type="submit" class="button button-primary headset-submit" wire:loading.attr="disabled" wire:target="submit">
                     <span wire:loading.remove wire:target="submit">קבלו התאמה והצעת מחיר <i class="bi bi-send-fill ms-3"></i></span>

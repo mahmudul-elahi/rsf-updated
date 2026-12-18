@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Frontend\GuardPublicForm;
 use App\Mail\HeadsetInquiryNotification;
 use App\Models\Email;
 use Illuminate\Support\Facades\Mail;
@@ -34,7 +35,7 @@ it('renders the landing page', function () {
         ->assertSee(route('pages.show_detail', 'פרטיות'));
 });
 
-it('stores a submission, composes the answers and queues the notification', function () {
+it('stores a submission, composes the answers and emails the team', function () {
     Mail::fake();
 
     submitHeadsetForm(validHeadsetPayload())
@@ -50,7 +51,7 @@ it('stores a submission, composes the answers and queues the notification', func
         ->and($email->details)->toContain('כמות אוזניות: 250')
         ->and($email->details)->toContain('מה חשוב לכם: פתרון חסכוני');
 
-    Mail::assertQueued(HeadsetInquiryNotification::class);
+    Mail::assertSent(HeadsetInquiryNotification::class);
 });
 
 it('caps the quantity label at 5000+', function () {
@@ -104,4 +105,17 @@ it('rejects options outside the allowed list', function () {
     ]))->assertHasErrors('priority');
 
     expect(Email::count())->toBe(0);
+});
+
+it('stops a visitor after too many headset requests', function () {
+    Mail::fake();
+    $answers = validHeadsetPayload();
+
+    foreach (range(1, GuardPublicForm::MAX_SUBMISSIONS) as $attempt) {
+        submitHeadsetForm($answers)->assertHasNoErrors();
+    }
+
+    submitHeadsetForm($answers)->assertHasErrors('form');
+
+    expect(Email::count())->toBe(GuardPublicForm::MAX_SUBMISSIONS);
 });

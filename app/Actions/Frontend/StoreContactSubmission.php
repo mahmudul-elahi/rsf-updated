@@ -7,11 +7,12 @@ use App\Models\Email;
 use App\Models\Setting;
 use App\View\HomepageContent;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class StoreContactSubmission
 {
+    public function __construct(private readonly NotifyTeam $notifyTeam) {}
+
     /**
      * Rules for the fields that are switched on under Admin > Homepage.
      *
@@ -40,12 +41,7 @@ class StoreContactSubmission
     public function handle(array $data): Email
     {
         $email = Email::create(['details' => '', ...$data]);
-        $recipientEmail = Setting::where('key', 'contact_email')->value('value')
-            ?: config('mail.to_address');
-
-        if ($recipientEmail) {
-            Mail::to($recipientEmail)->queue(new ContactSubmissionNotification($email));
-        }
+        $this->notifyTeam->handle(new ContactSubmissionNotification($email));
 
         return $email;
     }
