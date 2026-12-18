@@ -5,6 +5,7 @@ use App\Mail\ContactSubmissionNotification;
 use App\Models\Email;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
@@ -47,13 +48,15 @@ it('keeps the message and thanks the visitor when the email cannot be sent', fun
     Exceptions::assertReported(TransportException::class);
 });
 
-it('pretends to accept a bot that fills in the hidden field but saves nothing', function () {
+it('pretends to accept a bot that fills in the hidden field but saves nothing and logs the drop', function () {
     Mail::fake();
+    Log::spy();
 
     sendContactForm(['leave_empty' => 'https://spam.example'])->assertSee('הודעתך נשלחה בהצלחה!');
 
     expect(Email::count())->toBe(0);
     Mail::assertNothingSent();
+    Log::shouldHaveReceived('notice')->once()->withArgs(fn (string $message, array $context) => $context['hidden_field_length'] === 20);
 });
 
 it('stops a visitor after too many contact messages', function () {

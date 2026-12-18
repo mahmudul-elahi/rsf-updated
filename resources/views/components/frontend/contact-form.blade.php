@@ -100,7 +100,7 @@ new class extends Component
     <form id="{{ $formId }}" method="post" wire:submit="requestPrivacyConfirmation" novalidate>
         <div class="visually-hidden" aria-hidden="true">
             <label for="{{ $formId }}_leave_empty">השאירו שדה זה ריק</label>
-            <input type="text" id="{{ $formId }}_leave_empty" name="leave_empty" wire:model="leave_empty" tabindex="-1" autocomplete="off">
+            <input type="text" id="{{ $formId }}_leave_empty" name="leave_empty" wire:model="leave_empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
         </div>
         <div class="row">
             @foreach ([

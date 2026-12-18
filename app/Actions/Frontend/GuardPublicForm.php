@@ -2,6 +2,7 @@
 
 namespace App\Actions\Frontend;
 
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
@@ -16,10 +17,21 @@ class GuardPublicForm
 
     /**
      * The forms' hidden "leave_empty" field is invisible to people, so only a bot fills it in.
+     * A dropped submission is logged, so one lost to a browser or password manager filling the field can be traced.
      */
     public function isBot(string $honeypotValue): bool
     {
-        return $honeypotValue !== '';
+        if ($honeypotValue === '') {
+            return false;
+        }
+
+        Log::notice('A public form submission was dropped because its hidden field was filled in.', [
+            'page' => request()->header('Referer'),
+            'user_agent' => request()->userAgent(),
+            'hidden_field_length' => mb_strlen($honeypotValue),
+        ]);
+
+        return true;
     }
 
     /**

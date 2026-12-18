@@ -64,7 +64,7 @@ new class extends Component
         <form method="post" wire:submit="submit" id="leadForm" class="lead-form" novalidate>
             <div class="visually-hidden" aria-hidden="true">
                 <label for="translate_leave_empty">השאירו שדה זה ריק</label>
-                <input type="text" id="translate_leave_empty" name="leave_empty" wire:model="leave_empty" tabindex="-1" autocomplete="off">
+                <input type="text" id="translate_leave_empty" name="leave_empty" wire:model="leave_empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
             </div>
             @if ($errors->any())
                 <div class="form-alert" role="alert">אנא השלימו את כל השדות המסומנים כדי שנוכל לשלוח את הבקשה.</div>
