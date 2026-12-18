@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEmailRequest;
 use App\Mail\AdminEmailReply;
 use App\Models\Email;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\View\View;
 
 class EmailController extends Controller
 {
@@ -103,6 +105,33 @@ class EmailController extends Controller
     {
         $email->delete();
 
-        return back()->with('success', 'Email moved to trash.');
+        return back()->with('success', 'Message moved to trash.');
+    }
+
+    /**
+     * List deleted messages, which are removed for good after a while.
+     */
+    public function trash(): View
+    {
+        return view('backend.emails.trash', [
+            'emails' => Email::onlyTrashed()->latest('deleted_at')->paginate(10),
+            'keepDays' => Email::TRASH_DAYS,
+        ]);
+    }
+
+    public function restore(Email $email): RedirectResponse
+    {
+        $email->restore();
+
+        return back()->with('success', 'Message restored to the inbox.');
+    }
+
+    public function forceDestroy(Email $email): RedirectResponse
+    {
+        abort_unless($email->trashed(), 404);
+
+        $email->forceDelete();
+
+        return back()->with('success', 'Message deleted for good.');
     }
 }

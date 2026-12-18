@@ -14,6 +14,9 @@
                 @endif
             </p>
         </div>
+        <a href="{{ route('emails.trash') }}" class="btn btn-sm btn-outline-gray-800">
+            <i class="bi bi-trash3" aria-hidden="true"></i> Deleted messages
+        </a>
     </div>
 
     <div class="message-wrapper border-0 bg-white shadow rounded mb-4">

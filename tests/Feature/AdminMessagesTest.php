@@ -38,3 +38,52 @@ test('an empty inbox explains where messages come from', function () {
 
     $response->assertOk()->assertSee('No messages yet.');
 });
+
+test('deleted messages are listed in the trash and not in the inbox', function () {
+    $kept = Email::factory()->create(['full_name' => 'Kept Sender']);
+    $deleted = Email::factory()->create(['full_name' => 'Deleted Sender']);
+
+    $this->actingAs($admin = admin())->delete(route('emails.destroy', $deleted))->assertRedirect();
+
+    $this->actingAs($admin)->get(route('emails.index'))->assertSee($kept->full_name)->assertDontSee($deleted->full_name);
+    $this->actingAs($admin)->get(route('emails.trash'))->assertOk()->assertSee($deleted->full_name)->assertDontSee($kept->full_name);
+});
+
+test('a deleted message can be restored to the inbox', function () {
+    $email = Email::factory()->create();
+    $email->delete();
+
+    $this->actingAs(admin())->patch(route('emails.restore', $email))->assertRedirect();
+
+    expect($email->refresh()->trashed())->toBeFalse();
+});
+
+test('only a message already in the trash can be deleted for good', function () {
+    $inboxMessage = Email::factory()->create();
+    $trashedMessage = Email::factory()->create();
+    $trashedMessage->delete();
+
+    $this->actingAs($admin = admin())->delete(route('emails.force-destroy', $inboxMessage))->assertNotFound();
+    $this->actingAs($admin)->delete(route('emails.force-destroy', $trashedMessage))->assertRedirect();
+
+    expect(Email::withTrashed()->pluck('id')->all())->toBe([$inboxMessage->id]);
+});
+
+test('messages are removed for good after their time in the trash', function () {
+    $expired = Email::factory()->create();
+    $recent = Email::factory()->create();
+    $inbox = Email::factory()->create();
+
+    $this->travel(-(Email::TRASH_DAYS + 1))->days();
+    $expired->delete();
+    $this->travelBack();
+    $recent->delete();
+
+    $this->artisan('model:prune', ['--model' => Email::class])->assertSuccessful();
+
+    expect(Email::withTrashed()->pluck('id')->sort()->values()->all())->toBe([$recent->id, $inbox->id]);
+});
+
+test('the trash is only for the admin', function () {
+    $this->get(route('emails.trash'))->assertRedirect(route('login'));
+});
