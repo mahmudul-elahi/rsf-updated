@@ -113,24 +113,26 @@ new class extends Component
                     @forelse ($this->products->groupBy('product_category_id') as $categoryId => $products)
                         <section class="products-group" wire:key="group-{{ $categoryId ?: 'other' }}">
                             <h2>{{ $products->first()->category?->name ?? 'פתרונות נוספים' }}</h2>
-                            @foreach ($products as $product)
-                                <div class="products-item" wire:key="product-{{ $product->id }}">
-                                    <div class="row g-12 align-items-center">
-                                        <div class="md:col-7 order-2 md:order-1">
-                                            <h3>{{ $product->heading }}</h3>
-                                            <p>{{ Excerpt::fromHtml($product->description, 150) }}</p>
-                                            <div class="text-center md:text-start">
-                                                <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                            <ul class="list-unstyled m-0">
+                                @foreach ($products as $product)
+                                    <li class="products-item" wire:key="product-{{ $product->id }}">
+                                        <div class="row g-12 align-items-center">
+                                            <div class="md:col-7 order-2 md:order-1">
+                                                <h3>{{ $product->heading }}</h3>
+                                                <p>{{ Excerpt::fromHtml($product->description, 150) }}</p>
+                                                <div class="text-center md:text-start">
+                                                    <a href="{{ route('products.show_detail', $product) }}" class="button button-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                                                </div>
+                                            </div>
+                                            <div class="md:col-5 order-1 md:order-2">
+                                                <div class="product-image mx-auto text-center">
+                                                    <img src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="md:col-5 order-1 md:order-2">
-                                            <div class="product-image mx-auto text-center">
-                                                <img src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
+                                    </li>
+                                @endforeach
+                            </ul>
                         </section>
                     @empty
                         <p class="text-center fg-secondary py-7">לא נמצאו מוצרים</p>

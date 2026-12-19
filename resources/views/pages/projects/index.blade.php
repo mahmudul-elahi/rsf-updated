@@ -85,27 +85,31 @@ new class extends Component
         </div>
 
         <div wire:loading.class="opacity-50" wire:target="search">
-            @forelse ($this->projects as $project)
-                @php($isEven = $loop->even)
-                <div class="products-item" dir="rtl" wire:key="project-{{ $project->id }}">
-                    <div class="row g-12 align-items-center">
-                        <div class="md:col-7 order-2 {{ $isEven ? 'md:order-2' : 'md:order-1' }}">
-                            <h2>{{ $project->title }}</h2>
-                            <p>{{ Excerpt::fromHtml($project->description, 150, '...') }}</p>
-                            <div class="text-center md:text-start">
-                                <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+            @if ($this->projects->isNotEmpty())
+                <ul class="list-unstyled m-0">
+                    @foreach ($this->projects as $project)
+                        @php($isEven = $loop->even)
+                        <li class="products-item" wire:key="project-{{ $project->id }}">
+                            <div class="row g-12 align-items-center">
+                                <div class="md:col-7 order-2 {{ $isEven ? 'md:order-2' : 'md:order-1' }}">
+                                    <h2>{{ $project->title }}</h2>
+                                    <p>{{ Excerpt::fromHtml($project->description, 150, '...') }}</p>
+                                    <div class="text-center md:text-start">
+                                        <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                                <div class="md:col-5 order-1 {{ $isEven ? 'md:order-1' : 'md:order-2' }}">
+                                    <div class="product-image mx-auto text-center">
+                                        <img src="{{ asset($project->image) }}" {{ ImageSize::attributes($project->image) }} alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy">
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="md:col-5 order-1 {{ $isEven ? 'md:order-1' : 'md:order-2' }}">
-                            <div class="product-image mx-auto text-center">
-                                <img src="{{ asset($project->image) }}" {{ ImageSize::attributes($project->image) }} alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @empty
+                        </li>
+                    @endforeach
+                </ul>
+            @else
                 <div class="text-center fg-secondary py-7">לא נמצאו פרויקטים.</div>
-            @endforelse
+            @endif
 
             @if ($this->projects->hasPages())
                 <div class="d-flex justify-content-center mt-12">
