@@ -27,6 +27,7 @@ class UpdateSettingRequest extends FormRequest
             'site_tagline' => ['nullable', 'string', 'max:255'],
             'site_description' => ['nullable', 'string'],
             'products_intro' => ['nullable', 'string', 'max:1000'],
+            'projects_intro' => ['nullable', 'string', 'max:1000'],
             'accessibility_title' => ['nullable', 'string', 'max:150'],
             'accessibility_intro' => ['nullable', 'string', 'max:1500'],
             'accessibility_solutions' => ['nullable', 'string', 'max:2000'],

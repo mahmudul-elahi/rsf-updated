@@ -131,14 +131,8 @@ new class extends Component
             <div class="row g-7">
                 @forelse ($products as $product)
                     <div class="md:col-4">
-                        <div class="product-card">
-                            <div class="product-card-image">
-                                <img src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" loading="lazy">
-                            </div>
-                            <h3>{{ $product->heading }}</h3>
-                            <p>{{ $product->summary ?: Excerpt::fromHtml($product->description, 110) }}</p>
-                            <a href="{{ route('products.show_detail', $product) }}" class="button button-outline-primary" aria-label="למידע נוסף על {{ $product->heading }}" wire:navigate>למידע נוסף <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
-                        </div>
+                        <x-frontend.content-card :image="$product->image" :title="$product->heading" :url="route('products.show_detail', $product)"
+                            :text="$product->summary ?: Excerpt::fromHtml($product->description, 110)" />
                     </div>
                 @empty
                     <p class="text-center fg-secondary">לא נמצאו מוצרים זמינים.</p>

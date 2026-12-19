@@ -42,12 +42,19 @@ new class extends Component
             ->appends(array_filter(['q' => trim($this->search)]));
     }
 
+    #[Computed]
+    public function intro(): string
+    {
+        return (SiteSettings::all()['projects_intro'] ?? null)
+            ?: 'כאן תמצאו פרויקטים שביצענו עבור מוזיאונים, אתרי תיירות, מרכזי מבקרים וכנסים: מערכות הדרכה קולית, תרגום סימולטני ופתרונות מולטימדיה שפועלים בשטח. לחצו על פרויקט כדי לקרוא עליו עוד ולראות איך הפתרון עובד באתר אמיתי.';
+    }
+
     public function render(): View
     {
         $description = 'פרויקטים שביצענו עבור מוזיאונים, אתרי תיירות וכנסים – פתרונות שמע, תרגום ומולטימדיה בפועל.';
 
-        return $this->view()->title('פרויקטים')->layoutData([
-            'socialTitle' => 'פרויקטים | '.SiteSettings::siteName(),
+        return $this->view()->title('הפרויקטים שלנו')->layoutData([
+            'socialTitle' => 'הפרויקטים שלנו | '.SiteSettings::siteName(),
             'description' => $description,
             'keywords' => 'פרויקטים של הדרכה קולית, מדריך קולי למוזיאונים, סיור קולי',
             'schema' => [
@@ -72,14 +79,18 @@ new class extends Component
             </div>
         </div>
 
-        <h2 class="visually-hidden">רשימת הפרויקטים</h2>
+        <div class="products-intro">
+            <p>{{ $this->intro }}</p>
+            <p>רוצים פרויקט כזה אצלכם? <a href="{{ route('contact.index') }}" wire:navigate>דברו איתנו לייעוץ חינם</a></p>
+        </div>
+
         <div wire:loading.class="opacity-50" wire:target="search">
             @forelse ($this->projects as $project)
                 @php($isEven = $loop->even)
                 <div class="products-item" dir="rtl" wire:key="project-{{ $project->id }}">
                     <div class="row g-12 align-items-center">
                         <div class="md:col-7 order-2 {{ $isEven ? 'md:order-2' : 'md:order-1' }}">
-                            <h3>{{ $project->title }}</h3>
+                            <h2>{{ $project->title }}</h2>
                             <p>{{ Excerpt::fromHtml($project->description, 150, '...') }}</p>
                             <div class="text-center md:text-start">
                                 <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>

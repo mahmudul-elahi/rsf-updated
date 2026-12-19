@@ -165,6 +165,41 @@ class StructuredData
     }
 
     /**
+     * The products shown on a list page, each pointing at the Product node on its own page.
+     *
+     * @param  iterable<int, Product>  $products
+     * @return array<string, mixed>
+     */
+    public static function productList(iterable $products): array
+    {
+        $items = [];
+
+        foreach ($products as $product) {
+            $url = route('products.show_detail', $product);
+
+            $items[] = [
+                '@type' => 'ListItem',
+                'position' => count($items) + 1,
+                'item' => self::filled([
+                    '@type' => 'Product',
+                    '@id' => $url.'#product',
+                    'name' => $product->heading,
+                    'description' => $product->meta_description ?: Excerpt::fromHtml($product->description, 160),
+                    'category' => $product->category?->name,
+                    'image' => filled($product->image) ? asset($product->image) : null,
+                    'url' => $url,
+                ]),
+            ];
+        }
+
+        return [
+            '@type' => 'ItemList',
+            'numberOfItems' => count($items),
+            'itemListElement' => $items,
+        ];
+    }
+
+    /**
      * The company is the author while the article has no named author on the page.
      *
      * @return array<string, mixed>

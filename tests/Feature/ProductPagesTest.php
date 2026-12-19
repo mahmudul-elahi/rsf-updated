@@ -52,6 +52,38 @@ it('shows the introduction and the start of the description on each card', funct
         ->assertSee('למידע נוסף');
 });
 
+it('answers questions about choosing a product and lists the products for search engines', function () {
+    $product = Product::factory()->create(['heading' => 'נגן TWISTER']);
+
+    $html = $this->get(route('products.all'))
+        ->assertOk()
+        ->assertSeeInOrder(['נגן TWISTER', 'שאלות על בחירת המוצר', 'מתי כדאי לבחור מערכת שמע לקבוצות?'])
+        ->getContent();
+
+    preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $matches);
+    $nodes = collect($matches[1])->flatMap(fn (string $json): array => json_decode($json, true)['@graph'])->keyBy('@type');
+
+    expect($nodes['FAQPage']['mainEntity'])->toHaveCount(5)
+        ->and($nodes['CollectionPage']['mainEntity']['itemListElement'][0]['item'])->toMatchArray([
+            '@type' => 'Product',
+            'name' => 'נגן TWISTER',
+            'url' => route('products.show_detail', $product),
+        ]);
+});
+
+it('suggests other products from the same category first', function () {
+    $category = ProductCategory::factory()->create();
+    $product = Product::factory()->for($category, 'category')->create(['heading' => 'המוצר עצמו']);
+    Product::factory()->for($category, 'category')->create(['heading' => 'מאותה קבוצה', 'created_at' => now()->subYear()]);
+    Product::factory()->count(3)->sequence(fn ($sequence) => ['heading' => 'אחר '.$sequence->index])->create();
+
+    $html = str($this->get(route('products.show_detail', $product))->assertOk()->getContent())->between('מוצרים נוספים', '</section>');
+
+    expect((string) $html)->toContain('מאותה קבוצה')->not->toContain('המוצר עצמו')
+        ->and(substr_count((string) $html, 'class="product-card"'))->toBe(3)
+        ->and($html->before('אחר ')->toString())->toContain('מאותה קבוצה');
+});
+
 it('splits a description into an introduction and topics', function (string $html, string $intro, array $topics) {
     expect(ContentSections::from($html))->toBe(['intro' => $intro, 'topics' => $topics]);
 })->with([

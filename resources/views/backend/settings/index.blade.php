@@ -51,6 +51,11 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label" for="projects_intro">Projects Page Introduction</label>
+                        <textarea name="projects_intro" id="projects_intro" rows="3" dir="rtl" class="form-control" placeholder="The default text is used when empty">{{ $settings['projects_intro'] ?? '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
                         <label class="form-label" for="accessibility_title">Accessibility Page Title</label>
                         <input type="text" name="accessibility_title" id="accessibility_title" dir="rtl" class="form-control" placeholder="The default text is used when empty" value="{{ $settings['accessibility_title'] ?? '' }}">
                     </div>

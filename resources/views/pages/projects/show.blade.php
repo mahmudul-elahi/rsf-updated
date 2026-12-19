@@ -5,6 +5,8 @@ use App\View\Excerpt;
 use App\View\ImageSize;
 use App\View\StructuredData;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -12,6 +14,15 @@ new class extends Component
 {
     #[Locked]
     public Project $project;
+
+    /**
+     * @return Collection<int, Project>
+     */
+    #[Computed]
+    public function otherProjects(): Collection
+    {
+        return Project::query()->whereKeyNot($this->project->getKey())->latest()->take(3)->get();
+    }
 
     public function render(): View
     {
@@ -22,6 +33,7 @@ new class extends Component
             'description' => $description,
             'image' => $this->project->image,
             'type' => 'website',
+            'showProjects' => false,
             'keywords' => $this->project->tags->pluck('name')->implode(', '),
             'schema' => [
                 StructuredData::project($this->project),
@@ -71,4 +83,24 @@ new class extends Component
             </div>
         </div>
     </section>
+
+    @if ($this->otherProjects->isNotEmpty())
+        <section class="products products-home" dir="rtl">
+            <div class="container">
+                <div class="product-heading">
+                    <h2>פרויקטים נוספים</h2>
+                    <a class="button button-outline-primary" href="{{ route('projects.all') }}" wire:navigate>לכל הפרויקטים</a>
+                </div>
+
+                <div class="row g-7">
+                    @foreach ($this->otherProjects as $otherProject)
+                        <div class="md:col-4">
+                            <x-frontend.content-card :image="$otherProject->image" :title="$otherProject->title" :url="route('projects.show_detail', $otherProject)"
+                                :text="$otherProject->meta_description ?: Excerpt::fromHtml($otherProject->description, 110)" />
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 </div>

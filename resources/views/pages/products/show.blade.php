@@ -6,6 +6,8 @@ use App\View\Excerpt;
 use App\View\ImageSize;
 use App\View\StructuredData;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -13,6 +15,22 @@ new class extends Component
 {
     #[Locked]
     public Product $product;
+
+    /**
+     * Other products for visitors still comparing: those in the same category first, then the newest.
+     *
+     * @return Collection<int, Product>
+     */
+    #[Computed]
+    public function otherProducts(): Collection
+    {
+        return Product::query()
+            ->whereKeyNot($this->product->getKey())
+            ->when($this->product->product_category_id, fn ($query, int $categoryId) => $query->orderByRaw('product_category_id = ? desc', [$categoryId]))
+            ->latest()
+            ->take(3)
+            ->get();
+    }
 
     public function render(): View
     {
@@ -84,4 +102,24 @@ new class extends Component
     </section>
 
     <x-frontend.faq :title="'שאלות נפוצות על '.$product->heading" :items="$product->faq ?? []" />
+
+    @if ($this->otherProducts->isNotEmpty())
+        <section class="products products-home" dir="rtl">
+            <div class="container">
+                <div class="product-heading">
+                    <h2>מוצרים נוספים</h2>
+                    <a class="button button-outline-primary" href="{{ route('products.all') }}" wire:navigate>לכל המוצרים</a>
+                </div>
+
+                <div class="row g-7">
+                    @foreach ($this->otherProducts as $otherProduct)
+                        <div class="md:col-4">
+                            <x-frontend.content-card :image="$otherProduct->image" :title="$otherProduct->heading" :url="route('products.show_detail', $otherProduct)"
+                                :text="$otherProduct->summary ?: Excerpt::fromHtml($otherProduct->description, 110)" />
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 </div>

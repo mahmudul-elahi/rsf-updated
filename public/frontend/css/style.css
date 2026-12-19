@@ -888,7 +888,7 @@ body {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
 }
 
-.products-item h3 {
+.products-item :is(h2, h3) {
     color: var(--Primary-main);
     font-weight: 600;
     line-height: 140%;
@@ -1587,7 +1587,7 @@ body,
     border: 1px solid #30363d !important;
 }
 
-[data-bs-theme="dark"] .products-item h3 {
+[data-bs-theme="dark"] .products-item :is(h2, h3) {
     color: #90caf9 !important;
 }
 
@@ -4526,7 +4526,7 @@ main:focus {
         padding: 20px 20px 24px;
     }
 
-    .products-item h3,
+    .products-item :is(h2, h3),
     .products-item p {
         text-align: start;
     }
