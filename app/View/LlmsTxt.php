@@ -92,7 +92,7 @@ class LlmsTxt
     {
         return self::publicPages()
             ->filter($filter)
-            ->map(fn (Page $page): string => self::link($page->title, route('pages.show_detail', $page), $page->meta_description ?: $page->content))
+            ->map(fn (Page $page): string => self::link($page->title, $page->url(), $page->meta_description ?: $page->content))
             ->values()
             ->all();
     }

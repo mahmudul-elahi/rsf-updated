@@ -48,8 +48,8 @@ class SitemapController extends Controller
             ));
         }
 
-        foreach (Page::whereNull('redirect_to')->select(['slug', 'title', 'image', 'updated_at'])->cursor() as $page) {
-            $sitemap->add($this->withImages($this->url(route('pages.show_detail', $page), 0.7, $page->updated_at), [$page->image], $page->title));
+        foreach (Page::whereNull('redirect_to')->select(['id', 'slug', 'title', 'image', 'schema_type', 'redirect_to', 'updated_at'])->cursor() as $page) {
+            $sitemap->add($this->withImages($this->url($page->url(), 0.7, $page->updated_at), [$page->image], $page->title));
         }
 
         foreach (Blog::query()->published()->select(['slug', 'heading', 'image', 'updated_at', 'published_at'])->cursor() as $blog) {

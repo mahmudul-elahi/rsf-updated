@@ -76,7 +76,7 @@
                     </li>
                     @foreach ($pages as $page)
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('pages.show_detail', $page) }}" wire:navigate>{{ $page->title }}</a>
+                            <a class="nav-link" href="{{ $page->url() }}" wire:navigate>{{ $page->title }}</a>
                         </li>
                     @endforeach
                 @endforelse

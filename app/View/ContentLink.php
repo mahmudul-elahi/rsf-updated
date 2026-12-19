@@ -37,7 +37,7 @@ class ContentLink
                     ->findMany($keys->map(fn (string $key): string => Str::after($key, ':')))
                     ->mapWithKeys(fn ($item): array => ["{$type}:{$item->id}" => [
                         'title' => $item->{$title},
-                        'url' => route($route, $item),
+                        'url' => $item instanceof Page ? $item->url() : route($route, $item),
                         'image' => $item->image,
                     ]])
                     ->all();

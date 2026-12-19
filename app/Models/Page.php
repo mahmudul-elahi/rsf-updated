@@ -61,4 +61,31 @@ class Page extends Model
     {
         return 'slug';
     }
+
+    /**
+     * The page shown at /about: the first About page that does not redirect elsewhere.
+     */
+    public static function about(): ?self
+    {
+        return self::query()
+            ->where('schema_type', PageSchemaType::ABOUT)
+            ->whereNull('redirect_to')
+            ->orderBy('id')
+            ->first();
+    }
+
+    public function isTheAboutPage(): bool
+    {
+        return $this->schema_type === PageSchemaType::ABOUT
+            && $this->redirect_to === null
+            && $this->id === self::about()?->id;
+    }
+
+    /**
+     * The page's public address, which is /about for the About page so visitors and crawlers recognise it.
+     */
+    public function url(): string
+    {
+        return $this->isTheAboutPage() ? route('about') : route('pages.show_detail', $this);
+    }
 }

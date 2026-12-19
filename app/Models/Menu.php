@@ -176,11 +176,17 @@ class Menu extends Model
 
         $cacheKey = "{$modelClass}:{$this->type_id}";
         if (! array_key_exists($cacheKey, self::$slugCache)) {
-            self::$slugCache[$cacheKey] = $modelClass::query()->whereKey($this->type_id)->value('slug');
+            self::$slugCache[$cacheKey] = $modelClass === Page::class
+                ? Page::query()->find($this->type_id)?->url()
+                : $modelClass::query()->whereKey($this->type_id)->value('slug');
         }
 
-        $slug = self::$slugCache[$cacheKey];
+        $slugOrUrl = self::$slugCache[$cacheKey];
 
-        return $slug ? route($routeName, [$parameter => $slug]) : '#';
+        if (! $slugOrUrl) {
+            return '#';
+        }
+
+        return $modelClass === Page::class ? $slugOrUrl : route($routeName, [$parameter => $slugOrUrl]);
     }
 }

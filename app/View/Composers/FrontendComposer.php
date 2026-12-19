@@ -29,7 +29,7 @@ class FrontendComposer
                     return collect();
                 }
 
-                return Page::whereNull('redirect_to')->select('id', 'title', 'slug')->get();
+                return Page::whereNull('redirect_to')->select('id', 'title', 'slug', 'schema_type', 'redirect_to')->get();
             });
         }
 

@@ -25,8 +25,17 @@ new class extends Component
     #[Locked]
     public Page $page;
 
-    public function mount(): void
+    /**
+     * /about has no slug in its address, so it shows the About page; that page's own /pages address moves to /about.
+     */
+    public function mount(?Page $page = null): void
     {
+        $this->page = $page ?? Page::about() ?? abort(404);
+
+        if ($page !== null && $page->isTheAboutPage()) {
+            abort(redirect()->route('about', status: 301));
+        }
+
         if ($this->page->redirect_to && $target = ContentLink::resolve([$this->page->redirect_to])) {
             abort(redirect($target[0]['url'], 301));
         }

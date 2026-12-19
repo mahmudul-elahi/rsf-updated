@@ -121,7 +121,7 @@ it('builds FAQ data from question headings and their answers', function () {
 it('uses the type selected for an editable page', function (PageSchemaType $type, string $content, string $node, ?string $mainEntity) {
     $page = Page::factory()->create(['schema_type' => $type, 'content' => $content]);
 
-    $nodes = schemaNodes($this->get(route('pages.show_detail', $page))->getContent());
+    $nodes = schemaNodes($this->get($page->url())->getContent());
 
     expect($nodes)->toHaveKey($node)
         ->and($nodes[$node]['mainEntity']['@type'] ?? $nodes[$node]['mainEntity']['@id'] ?? null)->toBe($mainEntity === 'organization' ? $nodes['Organization']['@id'] : $mainEntity);

@@ -14,6 +14,7 @@ Route::get('{indexNowKey}.txt', IndexNowKeyController::class)->where('indexNowKe
 Route::livewire('/', 'pages::home')->name('home');
 Route::livewire('accessibility', 'pages::accessibility.index')->name('accessibility.index');
 Route::livewire('accessibility/{accessibility:slug}', 'pages::accessibility.show')->name('accessibility.show_detail');
+Route::livewire('about', 'pages::pages.show')->name('about');
 Route::livewire('contact', 'pages::contact')->name('contact.index');
 
 // Standalone landing pages (intentionally not part of the main navigation).

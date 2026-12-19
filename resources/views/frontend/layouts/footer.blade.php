@@ -107,7 +107,7 @@
                            <li><a href="{{ route('accessibility.index') }}" wire:navigate>נגישות</a></li>
                            @foreach ($pages as $page)
                                <li>
-                                   <a href="{{ route('pages.show_detail', $page) }}" wire:navigate>
+                                   <a href="{{ $page->url() }}" wire:navigate>
                                        {{ $page->title }}
                                    </a>
                                </li>

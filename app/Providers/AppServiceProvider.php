@@ -90,7 +90,7 @@ class AppServiceProvider extends ServiceProvider
             Blog::class => fn (Blog $blog): array => [route('blogs.show_detail', $blog), route('blogs.all')],
             Product::class => fn (Product $product): array => [route('products.show_detail', $product), route('products.all'), route('home')],
             Project::class => fn (Project $project): array => [route('projects.show_detail', $project), route('projects.all')],
-            Page::class => fn (Page $page): array => [route('pages.show_detail', $page)],
+            Page::class => fn (Page $page): array => [$page->url()],
             Accessibility::class => fn (Accessibility $item): array => [route('accessibility.show_detail', $item), route('accessibility.index')],
             TeamMember::class => fn (TeamMember $member): array => $member->slug ? [route('authors.show', $member)] : [],
         ];
