@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -53,27 +55,43 @@ class Menu extends Model
         'show_in_footer',
     ];
 
+    /**
+     * @return BelongsTo<Menu, $this>
+     */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Menu::class, 'parent_id');
     }
 
+    /**
+     * @return HasMany<Menu, $this>
+     */
     public function children(): HasMany
     {
         return $this->hasMany(Menu::class, 'parent_id')->orderBy('order');
     }
 
-    public function scopeActive($query)
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
+    #[Scope]
+    protected function active(Builder $query): Builder
     {
         return $query->where('is_active', true);
     }
 
-    public function scopeInHeader($query)
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
+    #[Scope]
+    protected function inHeader(Builder $query): Builder
     {
         return $query->where('show_in_header', true);
     }
 
-    public function getUrlAttribute($value): string
+    protected function getUrlAttribute(?string $value): string
     {
         $resolvedUrl = match ($this->type) {
             'page' => $this->resolveLinkedUrl(Page::class, 'pages.show_detail', 'page'),
@@ -96,6 +114,11 @@ class Menu extends Model
         return filled($value) ? $value : '#';
     }
 
+    /**
+     * Each linked record's address, or slug for types other than pages, keyed by model class and id.
+     *
+     * @var array<string, string|null>
+     */
     protected static array $slugCache = [];
 
     public static function clearSlugCache(): void

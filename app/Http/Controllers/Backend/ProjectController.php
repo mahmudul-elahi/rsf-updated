@@ -8,6 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
@@ -17,19 +20,19 @@ class ProjectController extends Controller
         private readonly GenerateUniqueSlug $generateUniqueSlug,
     ) {}
 
-    public function index()
+    public function index(): Factory|View
     {
         $projects = Project::latest()->paginate(10);
 
-        return view('backend.projects.index', compact('projects'));
+        return view('backend.projects.index', ['projects' => $projects]);
     }
 
-    public function create()
+    public function create(): Factory|View
     {
         return view('backend.projects.create');
     }
 
-    public function store(StoreProjectRequest $request)
+    public function store(StoreProjectRequest $request): RedirectResponse
     {
         $data = $request->validated();
 
@@ -44,23 +47,23 @@ class ProjectController extends Controller
 
         if ($request->filled('meta_keyword')) {
             $tags = collect(explode(',', $request->meta_keyword))
-                ->map(fn ($t) => trim($t))
+                ->map(fn ($t): string => trim($t))
                 ->filter()
-                ->toArray();
+                ->all();
 
             $project->syncTags($tags);
         }
 
-        return redirect()->route('projects.index')
+        return to_route('projects.index')
             ->with('success', 'Project created successfully!');
     }
 
-    public function edit(Project $project)
+    public function edit(Project $project): Factory|View
     {
-        return view('backend.projects.edit', compact('project'));
+        return view('backend.projects.edit', ['project' => $project]);
     }
 
-    public function update(UpdateProjectRequest $request, Project $project)
+    public function update(UpdateProjectRequest $request, Project $project): RedirectResponse
     {
         $data = $request->validated();
 
@@ -77,20 +80,20 @@ class ProjectController extends Controller
 
         if ($request->filled('meta_keyword')) {
             $tags = collect(explode(',', $request->meta_keyword))
-                ->map(fn ($t) => trim($t))
+                ->map(fn ($t): string => trim($t))
                 ->filter()
-                ->toArray();
+                ->all();
 
             $project->syncTags($tags);
         } else {
             $project->syncTags([]);
         }
 
-        return redirect()->route('projects.index')
+        return to_route('projects.index')
             ->with('success', 'Project updated successfully!');
     }
 
-    public function destroy(Project $project)
+    public function destroy(Project $project): RedirectResponse
     {
         $project->syncTags([]);
 

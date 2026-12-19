@@ -212,12 +212,12 @@ class StructuredData
             'headline' => $blog->heading,
             'description' => $blog->meta_description ?: Excerpt::fromHtml($blog->description, 160),
             'image' => asset($blog->image),
-            'datePublished' => ($blog->published_at ?? $blog->created_at)->toIso8601String(),
-            'dateModified' => $blog->updated_at->toIso8601String(),
+            'datePublished' => ($blog->published_at ?? $blog->created_at)?->toIso8601String(),
+            'dateModified' => $blog->updated_at?->toIso8601String(),
             'keywords' => $blog->tags->pluck('name')->implode(', '),
             'inLanguage' => 'he',
             'mainEntityOfPage' => url()->current(),
-            'author' => ($author = $blog->publicAuthor())
+            'author' => (($author = $blog->publicAuthor()) instanceof TeamMember)
                 ? ['@type' => 'Person', '@id' => self::personId($author), 'name' => $author->name, 'url' => route('authors.show', $author)]
                 : ['@id' => self::organizationId()],
             'publisher' => ['@id' => self::organizationId()],
@@ -241,7 +241,7 @@ class StructuredData
                 'email' => $member->email,
                 'telephone' => filled($member->phone) ? self::internationalPhone($member->phone) : null,
                 'knowsAbout' => $member->expertiseList(),
-                'sameAs' => array_values(array_filter([$member->linkedin_url])),
+                'sameAs' => array_filter([$member->linkedin_url]),
                 'worksFor' => ['@id' => self::organizationId()],
             ]),
         ]);
@@ -332,7 +332,7 @@ class StructuredData
         $answers = [];
         $question = null;
 
-        foreach ($document->getElementsByTagName('body')->item(0)?->childNodes ?? [] as $node) {
+        foreach ($document->getElementsByTagName('body')->item(0)->childNodes ?? [] as $node) {
             if ($node instanceof DOMElement && preg_match('/^h[1-6]$/', $node->tagName)) {
                 $heading = Excerpt::fromHtml(e($node->textContent), PHP_INT_MAX);
                 $question = str_ends_with($heading, '?') ? $heading : null;
@@ -387,7 +387,7 @@ class StructuredData
 
     private static function internationalPhone(string $phone): string
     {
-        $digits = preg_replace('/\D+/', '', $phone);
+        $digits = (string) preg_replace('/\D+/', '', $phone);
 
         return '+'.(str_starts_with($digits, '0') ? '972'.substr($digits, 1) : $digits);
     }
@@ -408,6 +408,6 @@ class StructuredData
      */
     private static function filled(array $node): array
     {
-        return array_filter($node, fn (mixed $value): bool => filled($value));
+        return array_filter($node, filled(...));
     }
 }

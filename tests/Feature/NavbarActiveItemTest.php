@@ -8,7 +8,7 @@ function unsavedMenuItem(array $attributes): Menu
     return new Menu(['type' => 'custom', ...$attributes]);
 }
 
-it('marks the item for the page being shown', function (array $item, string $path, bool $isCurrent) {
+it('marks the item for the page being shown', function (array $item, string $path, bool $isCurrent): void {
     expect(unsavedMenuItem($item)->isCurrent(Request::create($path)))->toBe($isCurrent);
 })->with([
     'home on the home page' => [['type' => 'home'], '/', true],
@@ -21,7 +21,7 @@ it('marks the item for the page being shown', function (array $item, string $pat
     'no link' => [['url' => '#'], '/', false],
 ]);
 
-it('marks an item with a submenu when one of its children is the page being shown', function () {
+it('marks an item with a submenu when one of its children is the page being shown', function (): void {
     $parent = unsavedMenuItem(['url' => '#']);
     $parent->setRelation('children', collect([unsavedMenuItem(['url' => '/pages/a']), unsavedMenuItem(['url' => '/pages/b'])]));
 

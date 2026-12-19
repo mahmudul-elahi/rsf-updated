@@ -6,6 +6,9 @@ use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateSettingRequest;
 use App\Models\Setting;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -18,16 +21,16 @@ class SettingController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): Factory|View
     {
         $settings = Setting::pluck('value', 'key')->toArray();
 
-        return view('backend.settings.index', compact('settings'));
+        return view('backend.settings.index', ['settings' => $settings]);
     }
 
-    public function update(UpdateSettingRequest $request)
+    public function update(UpdateSettingRequest $request): RedirectResponse
     {
-        DB::transaction(function () use ($request) {
+        DB::transaction(function () use ($request): void {
 
             $inputs = $request->validated();
 

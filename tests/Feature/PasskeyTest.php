@@ -3,21 +3,21 @@
 use App\Models\User;
 use Spatie\LaravelPasskeys\Models\Passkey;
 
-test('the login page offers passkey sign-in', function () {
+test('the login page offers passkey sign-in', function (): void {
     $this->get(route('login'))
         ->assertOk()
         ->assertSee('action="'.route('passkeys.login').'"', escape: false)
         ->assertSee('Sign in with a passkey');
 });
 
-test('a guest gets a passkey challenge for this site', function () {
+test('a guest gets a passkey challenge for this site', function (): void {
     $options = $this->getJson(route('passkeys.authentication_options'))->assertOk()->json();
 
     expect($options['challenge'])->not->toBeEmpty()
         ->and($options['rpId'])->toBe(parse_url(config('app.url'), PHP_URL_HOST));
 });
 
-test('an unknown passkey does not sign anyone in', function () {
+test('an unknown passkey does not sign anyone in', function (): void {
     $this->getJson(route('passkeys.authentication_options'));
 
     $this->from(route('login'))
@@ -28,7 +28,7 @@ test('an unknown passkey does not sign anyone in', function () {
     $this->get(route('login'))->assertSee('That passkey didn’t work.');
 });
 
-test('an admin gets the options to create a passkey for their account', function () {
+test('an admin gets the options to create a passkey for their account', function (): void {
     $user = admin();
 
     $options = $this->actingAs($user)->postJson(route('admin.passkeys.options'))->assertOk()->json();
@@ -38,7 +38,7 @@ test('an admin gets the options to create a passkey for their account', function
     $this->assertNotNull(session('passkey-registration-options'));
 });
 
-test('a passkey is not saved without a valid answer from the device', function (bool $withOptions) {
+test('a passkey is not saved without a valid answer from the device', function (bool $withOptions): void {
     $user = admin();
     $this->actingAs($user);
 
@@ -54,14 +54,14 @@ test('a passkey is not saved without a valid answer from the device', function (
     expect($user->passkeys()->count())->toBe(0);
 })->with(['without a challenge' => false, 'with a made-up answer' => true]);
 
-test('the profile lists the admin’s passkeys', function () {
+test('the profile lists the admin’s passkeys', function (): void {
     $user = admin();
     Passkey::factory()->create(['authenticatable_id' => $user->id, 'name' => 'Work laptop']);
 
     $this->actingAs($user)->get(route('admin.profile.edit'))->assertOk()->assertSee('Work laptop')->assertSee('Not used yet.');
 });
 
-test('an admin can remove their own passkey but not someone else’s', function () {
+test('an admin can remove their own passkey but not someone else’s', function (): void {
     $user = admin();
     $own = Passkey::factory()->create(['authenticatable_id' => $user->id]);
     $other = Passkey::factory()->create(['authenticatable_id' => User::factory()->create()->id]);
@@ -73,7 +73,7 @@ test('an admin can remove their own passkey but not someone else’s', function 
     $this->assertModelExists($other);
 });
 
-test('deleting a user removes their passkeys', function () {
+test('deleting a user removes their passkeys', function (): void {
     $user = User::factory()->create();
     $passkey = Passkey::factory()->create(['authenticatable_id' => $user->id]);
 

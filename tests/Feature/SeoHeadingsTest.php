@@ -25,28 +25,28 @@ function createProduct(array $attributes = []): Product
     ]);
 }
 
-it('shows one H1 on every static page', function (string $route) {
+it('shows one H1 on every static page', function (string $route): void {
     $html = $this->get(route($route))->assertOk()->getContent();
 
     expect(headings($html, 1))->toHaveCount(1)
         ->and(headings($html, 1)[0])->not->toBeEmpty();
 })->with(['home', 'products.all', 'projects.all', 'blogs.all', 'accessibility.index', 'contact.index', 'headsets.index', 'translate.index']);
 
-it('uses the item name as the only H1 on detail pages', function (string $route, Closure $makeItem, string $name) {
+it('uses the item name as the only H1 on detail pages', function (string $route, Closure $makeItem, string $name): void {
     $item = $makeItem();
 
     $html = $this->get(route($route, $item))->assertOk()->getContent();
 
     expect(headings($html, 1))->toBe([$item->{$name}]);
 })->with([
-    'product' => ['products.show_detail', fn () => createProduct(), 'heading'],
+    'product' => ['products.show_detail', fn (): Product => createProduct(), 'heading'],
     'project' => ['projects.show_detail', fn () => Project::factory()->create(), 'title'],
     'article' => ['blogs.show_detail', fn () => Blog::factory()->create(), 'heading'],
     'accessibility item' => ['accessibility.show_detail', fn () => Accessibility::factory()->create(), 'heading'],
     'page' => ['pages.show_detail', fn () => Page::factory()->create(), 'title'],
 ]);
 
-it('uses H3 for product and project names in lists', function () {
+it('uses H3 for product and project names in lists', function (): void {
     createProduct(['heading' => 'נגן TWISTER']);
     Project::factory()->create(['title' => 'ראש הנקרה']);
 
@@ -55,7 +55,7 @@ it('uses H3 for product and project names in lists', function () {
         ->and(headings($this->get(route('projects.all'))->getContent(), 3))->toContain('ראש הנקרה');
 });
 
-it('fits editor headings under the page H1', function (string $html, string $expected) {
+it('fits editor headings under the page H1', function (string $html, string $expected): void {
     expect(HeadingOutline::normalize($html))->toBe($expected);
 })->with([
     'a correct outline is unchanged' => ['<h2>א</h2><h3>ב</h3>', '<h2>א</h2><h3>ב</h3>'],

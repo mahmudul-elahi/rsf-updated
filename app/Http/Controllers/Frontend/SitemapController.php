@@ -13,6 +13,7 @@ use App\Models\TeamMember;
 use DateTimeInterface;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
@@ -68,7 +69,7 @@ class SitemapController extends Controller
             $sitemap->add($this->withImages(
                 $this->url(route('accessibility.show_detail', $accessibility), 0.6, $accessibility->updated_at),
                 [$accessibility->image],
-                $accessibility->heading,
+                (string) $accessibility->heading,
             ));
         }
 
@@ -89,7 +90,7 @@ class SitemapController extends Controller
         $url = Url::create($address)->setPriority($priority);
         $changedAt = $this->latest(...$changes);
 
-        return $changedAt ? $url->setLastModificationDate($changedAt) : $url;
+        return $changedAt instanceof Carbon ? $url->setLastModificationDate($changedAt) : $url;
     }
 
     /**
@@ -110,7 +111,7 @@ class SitemapController extends Controller
     {
         return collect($dates)
             ->filter()
-            ->map(fn (DateTimeInterface|string $date): Carbon => Carbon::parse($date))
+            ->map(fn (DateTimeInterface|string $date): Carbon => Date::parse($date))
             ->max();
     }
 }

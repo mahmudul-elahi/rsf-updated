@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('clients', function (Blueprint $table) {
+        Schema::table('clients', function (Blueprint $table): void {
             $table->string('logo')->nullable()->change();
         });
     }
@@ -24,7 +24,7 @@ return new class extends Migration
     {
         DB::table('clients')->whereNull('logo')->delete();
 
-        Schema::table('clients', function (Blueprint $table) {
+        Schema::table('clients', function (Blueprint $table): void {
             $table->string('logo')->nullable(false)->change();
         });
     }

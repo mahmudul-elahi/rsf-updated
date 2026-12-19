@@ -55,7 +55,7 @@ class TeamMember extends Model
     {
         parent::boot();
 
-        static::deleting(function ($member) {
+        static::deleting(function ($member): void {
             if ($member->photo) {
                 Storage::disk('public')->delete(Str::after($member->photo, 'storage/'));
             }
@@ -83,7 +83,7 @@ class TeamMember extends Model
      */
     public function expertiseList(): array
     {
-        return self::lines($this->expertise);
+        return $this->lines($this->expertise);
     }
 
     /**
@@ -91,7 +91,7 @@ class TeamMember extends Model
      */
     public function educationList(): array
     {
-        return self::lines($this->education);
+        return $this->lines($this->education);
     }
 
     /**
@@ -127,8 +127,8 @@ class TeamMember extends Model
     /**
      * @return array<int, string>
      */
-    private static function lines(?string $text): array
+    private function lines(?string $text): array
     {
-        return array_values(array_filter(array_map(trim(...), preg_split('/\R/u', (string) $text))));
+        return array_values(array_filter(array_map(trim(...), preg_split('/\R/u', (string) $text) ?: [])));
     }
 }

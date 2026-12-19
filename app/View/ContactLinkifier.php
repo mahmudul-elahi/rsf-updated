@@ -39,7 +39,7 @@ class ContactLinkifier
 
     public static function phoneHref(string $phone): string
     {
-        $digits = preg_replace('/\D+/', '', $phone);
+        $digits = (string) preg_replace('/\D+/', '', $phone);
 
         return 'tel:'.(str_starts_with($digits, '972') ? '+' : '').$digits;
     }
@@ -58,8 +58,9 @@ class ContactLinkifier
     {
         $text = preg_replace_callback(self::CONTACT_PATTERN, function (array $match): string {
             $isPhone = $match['phone'] !== '';
-            $href = $isPhone ? self::phoneHref($match['phone']) : 'mailto:'.$match['email'];
-            $label = $isPhone ? self::displayPhone($match['phone']) : $match['email'];
+            $email = $match['email'] ?? '';
+            $href = $isPhone ? self::phoneHref($match['phone']) : 'mailto:'.$email;
+            $label = $isPhone ? self::displayPhone($match['phone']) : $email;
 
             return '<a href="'.$href.'" dir="ltr" class="contact-link">'.$label.'</a>';
         }, $text) ?? $text;

@@ -2,7 +2,7 @@
 
 use App\Models\Blog;
 
-it('renders default meta tags on every page that extends the layout', function () {
+it('renders default meta tags on every page that extends the layout', function (): void {
     $response = $this->get(route('headsets.index'));
 
     $response->assertOk();
@@ -13,14 +13,14 @@ it('renders default meta tags on every page that extends the layout', function (
     $response->assertSee('name="robots" content="index, follow"', escape: false);
 });
 
-it('renders the robots tag only once on a page with custom meta', function () {
+it('renders the robots tag only once on a page with custom meta', function (): void {
     $response = $this->get(route('headsets.index'));
 
     $response->assertOk();
     expect(substr_count($response->getContent(), 'name="robots"'))->toBe(1);
 });
 
-it('adds the company name to a title only while the whole fits in a search result', function () {
+it('adds the company name to a title only while the whole fits in a search result', function (): void {
     $short = Blog::factory()->create(['heading' => 'מאמר קצר', 'meta_title' => null]);
     $long = Blog::factory()->create(['heading' => str_repeat('כותרת ארוכה ', 5), 'meta_title' => null]);
 

@@ -2,7 +2,7 @@
 
 use App\Models\Email;
 
-test('the sidebar and inbox show how many messages are unread', function () {
+test('the sidebar and inbox show how many messages are unread', function (): void {
     Email::factory()->count(2)->create(['is_read' => false]);
     Email::factory()->create(['is_read' => true]);
 
@@ -13,7 +13,7 @@ test('the sidebar and inbox show how many messages are unread', function () {
         ->assertSee('2 of 3 messages unread.');
 });
 
-test('the sidebar shows no unread badge when every message is read', function () {
+test('the sidebar shows no unread badge when every message is read', function (): void {
     Email::factory()->create(['is_read' => true]);
 
     $response = $this->actingAs(admin())->get(route('dashboard'));
@@ -23,7 +23,7 @@ test('the sidebar shows no unread badge when every message is read', function ()
         ->assertSee('no unread messages');
 });
 
-test('each inbox message links to the message and asks before deleting it', function () {
+test('each inbox message links to the message and asks before deleting it', function (): void {
     $email = Email::factory()->create();
 
     $response = $this->actingAs(admin())->get(route('emails.index'));
@@ -33,13 +33,13 @@ test('each inbox message links to the message and asks before deleting it', func
         ->assertSeeInOrder(['action="'.route('emails.destroy', $email).'"', 'data-confirm="Delete this message?"'], escape: false);
 });
 
-test('an empty inbox explains where messages come from', function () {
+test('an empty inbox explains where messages come from', function (): void {
     $response = $this->actingAs(admin())->get(route('emails.index'));
 
     $response->assertOk()->assertSee('No messages yet.');
 });
 
-test('deleted messages are listed in the trash and not in the inbox', function () {
+test('deleted messages are listed in the trash and not in the inbox', function (): void {
     $kept = Email::factory()->create(['full_name' => 'Kept Sender']);
     $deleted = Email::factory()->create(['full_name' => 'Deleted Sender']);
 
@@ -49,7 +49,7 @@ test('deleted messages are listed in the trash and not in the inbox', function (
     $this->actingAs($admin)->get(route('emails.trash'))->assertOk()->assertSee($deleted->full_name)->assertDontSee($kept->full_name);
 });
 
-test('a deleted message can be restored to the inbox', function () {
+test('a deleted message can be restored to the inbox', function (): void {
     $email = Email::factory()->create();
     $email->delete();
 
@@ -58,7 +58,7 @@ test('a deleted message can be restored to the inbox', function () {
     expect($email->refresh()->trashed())->toBeFalse();
 });
 
-test('only a message already in the trash can be deleted for good', function () {
+test('only a message already in the trash can be deleted for good', function (): void {
     $inboxMessage = Email::factory()->create();
     $trashedMessage = Email::factory()->create();
     $trashedMessage->delete();
@@ -69,7 +69,7 @@ test('only a message already in the trash can be deleted for good', function () 
     expect(Email::withTrashed()->pluck('id')->all())->toBe([$inboxMessage->id]);
 });
 
-test('messages are removed for good after their time in the trash', function () {
+test('messages are removed for good after their time in the trash', function (): void {
     $expired = Email::factory()->create();
     $recent = Email::factory()->create();
     $inbox = Email::factory()->create();
@@ -84,6 +84,6 @@ test('messages are removed for good after their time in the trash', function () 
     expect(Email::withTrashed()->pluck('id')->sort()->values()->all())->toBe([$recent->id, $inbox->id]);
 });
 
-test('the trash is only for the admin', function () {
+test('the trash is only for the admin', function (): void {
     $this->get(route('emails.trash'))->assertRedirect(route('login'));
 });

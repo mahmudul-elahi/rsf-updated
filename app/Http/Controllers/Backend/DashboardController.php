@@ -26,7 +26,7 @@ class DashboardController extends Controller
             ->selectSub(Page::query()->selectRaw('count(*)'), 'pages')
             ->selectSub(Accessibility::query()->selectRaw('count(*)'), 'accessibilities')
             ->selectSub(TeamMember::query()->selectRaw('count(*)'), 'team_members')
-            ->first();
+            ->sole();
 
         return view('backend.dashboard', [
             'stats' => [

@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('accessibilities', function (Blueprint $table) {
+        Schema::table('accessibilities', function (Blueprint $table): void {
             $table->string('image')->nullable()->after('id');
             $table->text('heading')->nullable()->after('image');
             $table->longText('description')->nullable()->after('heading');
@@ -51,7 +51,7 @@ return new class extends Migration
                 ]);
         }
 
-        Schema::table('accessibilities', function (Blueprint $table) {
+        Schema::table('accessibilities', function (Blueprint $table): void {
             $table->dropUnique(['position']);
             $table->dropColumn(['title', 'url', 'position']);
         });
@@ -62,7 +62,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('accessibilities', function (Blueprint $table) {
+        Schema::table('accessibilities', function (Blueprint $table): void {
             $table->dropUnique(['slug']);
             $table->dropColumn([
                 'image',

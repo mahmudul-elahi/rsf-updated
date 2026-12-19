@@ -9,7 +9,10 @@ use App\Http\Requests\StoreBlogRequest;
 use App\Http\Requests\UpdateBlogRequest;
 use App\Models\Blog;
 use App\Models\TeamMember;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -20,19 +23,19 @@ class BlogController extends Controller
         private readonly GenerateUniqueSlug $generateUniqueSlug,
     ) {}
 
-    public function index()
+    public function index(): Factory|View
     {
         $blogs = Blog::latest()->paginate(10);
 
-        return view('backend.blogs.index', compact('blogs'));
+        return view('backend.blogs.index', ['blogs' => $blogs]);
     }
 
-    public function create()
+    public function create(): Factory|View
     {
         return view('backend.blogs.create', ['authors' => $this->authors()]);
     }
 
-    public function store(StoreBlogRequest $request)
+    public function store(StoreBlogRequest $request): RedirectResponse
     {
         $data = $request->validated();
 
@@ -49,23 +52,23 @@ class BlogController extends Controller
 
         if ($request->filled('meta_keyword')) {
             $tags = collect(explode(',', $request->meta_keyword))
-                ->map(fn ($t) => trim($t))
+                ->map(fn ($t): string => trim($t))
                 ->filter()
-                ->toArray();
+                ->all();
 
             $blog->syncTags($tags);
         }
 
-        return redirect()->route('blogs.index')
+        return to_route('blogs.index')
             ->with('success', 'Blog created successfully!');
     }
 
-    public function edit(Blog $blog)
+    public function edit(Blog $blog): Factory|View
     {
         return view('backend.blogs.edit', ['blog' => $blog, 'authors' => $this->authors()]);
     }
 
-    public function update(UpdateBlogRequest $request, Blog $blog)
+    public function update(UpdateBlogRequest $request, Blog $blog): RedirectResponse
     {
         $data = $request->validated();
 
@@ -88,20 +91,20 @@ class BlogController extends Controller
 
         if ($request->filled('meta_keyword')) {
             $tags = collect(explode(',', $request->meta_keyword))
-                ->map(fn ($t) => trim($t))
+                ->map(fn ($t): string => trim($t))
                 ->filter()
-                ->toArray();
+                ->all();
 
             $blog->syncTags($tags);
         } else {
             $blog->syncTags([]);
         }
 
-        return redirect()->route('blogs.index')
+        return to_route('blogs.index')
             ->with('success', 'Blog updated successfully!');
     }
 
-    public function destroy(Blog $blog)
+    public function destroy(Blog $blog): RedirectResponse
     {
         $blog->delete();
 

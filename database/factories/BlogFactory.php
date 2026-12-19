@@ -19,7 +19,7 @@ class BlogFactory extends Factory
     public function definition(): array
     {
         return [
-            'image' => 'https://picsum.photos/640/480?random='.rand(1, 1000),
+            'image' => 'https://picsum.photos/640/480?random='.random_int(1, 1000),
             'heading' => $this->faker->sentence(3),
             'description' => $this->faker->paragraphs(3, true),
             'client_website' => $this->faker->url(),

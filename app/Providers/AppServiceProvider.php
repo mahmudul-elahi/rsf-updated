@@ -56,12 +56,12 @@ class AppServiceProvider extends ServiceProvider
         View::composer('layouts::*', FrontendComposer::class);
 
         // Share cached settings with backend and auth layouts for logo/name
-        View::composer(['backend.*', 'auth.*'], function ($view) {
+        View::composer(['backend.*', 'auth.*'], function ($view): void {
             $view->with('settings', SiteSettings::all());
         });
 
         // Pages that already counted unread messages pass the number down, saving a query
-        View::composer('backend.layout.sidenav', function ($view) {
+        View::composer('backend.layout.sidenav', function ($view): void {
             $view->with('sidebarUnreadMessages', $view->getData()['unreadMessages'] ?? Email::where('is_read', false)->count());
         });
 
@@ -96,7 +96,7 @@ class AppServiceProvider extends ServiceProvider
         ];
 
         foreach ($addresses as $model => $urlsFor) {
-            $notify = fn ($record) => app(NotifySearchEngines::class)->queue(...$urlsFor($record));
+            $notify = fn ($record) => resolve(NotifySearchEngines::class)->queue(...$urlsFor($record));
 
             $model::saved($notify);
             $model::deleted($notify);

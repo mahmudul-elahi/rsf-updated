@@ -1,6 +1,6 @@
 <?php
 
-it('offers the accessibility menu on regular and landing pages', function (string $route) {
+it('offers the accessibility menu on regular and landing pages', function (string $route): void {
     $this->get(route($route))
         ->assertOk()
         ->assertSee('aria-label="תפריט נגישות"', escape: false)
@@ -9,7 +9,7 @@ it('offers the accessibility menu on regular and landing pages', function (strin
         ->assertSee(route('pages.show_detail', 'הצהרת-נגישות'));
 })->with(['home', 'contact.index', 'headsets.index', 'translate.index']);
 
-it('gives every profile and option in the menu a matching setting in the script', function () {
+it('gives every profile and option in the menu a matching setting in the script', function (): void {
     $script = file_get_contents(public_path('frontend/js/accessibility.js'));
     $menu = $this->get(route('home'))->getContent();
 

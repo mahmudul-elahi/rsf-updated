@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePasskeyRequest;
+use App\Models\User;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -19,17 +21,18 @@ class PasskeyController extends Controller
     /**
      * The challenge the browser signs to create a new passkey for the signed-in admin.
      */
-    public function options(Request $request): Response
+    public function options(Request $request, #[CurrentUser] User $user): Response
     {
+        /** @var string $options JSON, as the action returns by default */
         $options = Config::getAction('generate_passkey_register_options', GeneratePasskeyRegisterOptionsAction::class)
-            ->execute($request->user());
+            ->execute($user);
 
         $request->session()->put(self::OPTIONS_SESSION_KEY, $options);
 
         return response($options)->header('Content-Type', 'application/json');
     }
 
-    public function store(StorePasskeyRequest $request): RedirectResponse
+    public function store(StorePasskeyRequest $request, #[CurrentUser] User $user): RedirectResponse
     {
         $options = $request->session()->pull(self::OPTIONS_SESSION_KEY);
 
@@ -39,7 +42,7 @@ class PasskeyController extends Controller
 
         try {
             Config::getAction('store_passkey', StorePasskeyAction::class)->execute(
-                $request->user(),
+                $user,
                 $request->validated('passkey'),
                 $options,
                 $request->getHost(),
@@ -54,9 +57,9 @@ class PasskeyController extends Controller
         return back()->with('success', 'Passkey added. You can now sign in with it.');
     }
 
-    public function destroy(Request $request, int $passkey): RedirectResponse
+    public function destroy(int $passkey, #[CurrentUser] User $user): RedirectResponse
     {
-        $request->user()->passkeys()->findOrFail($passkey)->delete();
+        $user->passkeys()->findOrFail($passkey)->delete();
 
         return back()->with('success', 'Passkey removed.');
     }

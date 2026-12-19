@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('accessibilities', function (Blueprint $table) {
+        Schema::table('accessibilities', function (Blueprint $table): void {
             if (Schema::hasColumn('accessibilities', 'about_description')) {
                 $table->dropColumn('about_description');
             }
@@ -23,7 +23,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('accessibilities', function (Blueprint $table) {
+        Schema::table('accessibilities', function (Blueprint $table): void {
             if (! Schema::hasColumn('accessibilities', 'about_description')) {
                 $table->longText('about_description')->nullable()->after('description');
             }

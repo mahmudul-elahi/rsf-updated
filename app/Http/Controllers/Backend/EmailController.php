@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Mail\AdminEmailReply;
 use App\Models\Email;
+use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -15,7 +16,7 @@ class EmailController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): Factory|\Illuminate\Contracts\View\View
     {
         $emails = Email::orderBy('is_fav', 'desc')->latest()
             ->paginate(10);
@@ -29,7 +30,7 @@ class EmailController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Email $email)
+    public function show(Email $email): Factory|\Illuminate\Contracts\View\View
     {
         if (! $email->is_read) {
             $email->forceFill([
@@ -38,10 +39,10 @@ class EmailController extends Controller
             ])->save();
         }
 
-        return view('backend.emails.show', compact('email'));
+        return view('backend.emails.show', ['email' => $email]);
     }
 
-    public function reply(Request $request, Email $email)
+    public function reply(Request $request, Email $email): RedirectResponse
     {
         $validated = $request->validate([
             'recipient_email' => ['required', 'email', 'max:255'],
@@ -55,15 +56,14 @@ class EmailController extends Controller
             messageBody: $validated['message'],
         ));
 
-        return redirect()
-            ->route('emails.show', $email)
+        return to_route('emails.show', $email)
             ->with('success', 'Reply sent successfully.');
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function mark_as_read(Email $email)
+    public function mark_as_read(Email $email): RedirectResponse
     {
         $email->forceFill([
             'is_read' => true,
@@ -76,7 +76,7 @@ class EmailController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function fav(Email $email)
+    public function fav(Email $email): RedirectResponse
     {
         $email->forceFill([
             'is_fav' => ! $email->is_fav,
@@ -88,7 +88,7 @@ class EmailController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Email $email)
+    public function destroy(Email $email): RedirectResponse
     {
         $email->delete();
 

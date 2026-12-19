@@ -86,7 +86,9 @@ return new class extends Migration
     public function down(): void
     {
         foreach (DB::table('pages')->whereNotNull('faq')->get(['id', 'content', 'faq']) as $page) {
-            $html = collect(json_decode($page->faq, true))->map(fn (array $row): string => '<h3>'.e($row['question']).'</h3>'
+            /** @var array<int, array{question: string, answer: string}> $rows */
+            $rows = json_decode($page->faq, true);
+            $html = collect($rows)->map(fn (array $row): string => '<h3>'.e($row['question']).'</h3>'
                 .collect(explode("\n\n", $row['answer']))->map(fn (string $paragraph): string => '<p>'.e($paragraph).'</p>')->implode(''))->implode('');
 
             DB::table('pages')->where('id', $page->id)->update(['content' => $page->content.$html, 'faq' => null]);
@@ -122,7 +124,7 @@ return new class extends Migration
                     'answer' => implode("\n\n", array_filter(array_map($text, $paragraphs[1]))),
                 ];
             })
-            ->sortBy(fn (array $row): int|false => ($position = array_search($row['question'], $order, true)) === false ? PHP_INT_MAX : $position)
+            ->sortBy(fn (array $row): int => ($position = array_search($row['question'], $order, true)) === false ? PHP_INT_MAX : $position)
             ->values()
             ->all();
     }

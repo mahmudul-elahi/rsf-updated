@@ -24,7 +24,7 @@ function homepageInput(array $overrides = []): array
     ];
 }
 
-it('shows the homepage sections in the agreed order', function () {
+it('shows the homepage sections in the agreed order', function (): void {
     Setting::create(['key' => 'site_description', 'value' => '<p>משפט הסיכום&nbsp;של החברה</p>']);
     Product::create(['image' => 'storage/p.png', 'heading' => 'נגן TWISTER', 'description' => '<p>נגן</p>', 'slug' => 'twister']);
     $content = HomepageContent::from([]);
@@ -42,7 +42,7 @@ it('shows the homepage sections in the agreed order', function () {
     ], false);
 });
 
-it('saves the homepage texts and shows them with matching FAQ data', function () {
+it('saves the homepage texts and shows them with matching FAQ data', function (): void {
     $this->actingAs(admin())->put(route('homepage.update'), homepageInput())->assertSessionHasNoErrors();
 
     $html = $this->get(route('home'))
@@ -61,7 +61,7 @@ it('saves the homepage texts and shows them with matching FAQ data', function ()
         ->and($faq['mainEntity'][0])->name->toBe('שאלה חדשה?')->acceptedAnswer->text->toBe('תשובה </script> חדשה');
 });
 
-it('hides lists that were emptied and restores the default of an emptied text', function () {
+it('hides lists that were emptied and restores the default of an emptied text', function (): void {
     $this->actingAs(admin())->put(route('homepage.update'), homepageInput([
         'hero_title' => '', 'statistics' => [], 'advantages' => [], 'faq' => [],
     ]));
@@ -73,7 +73,7 @@ it('hides lists that were emptied and restores the default of an emptied text', 
         ->assertDontSee('FAQPage', false);
 });
 
-it('rejects incomplete rows and unknown contact fields', function () {
+it('rejects incomplete rows and unknown contact fields', function (): void {
     $this->actingAs(admin())
         ->put(route('homepage.update'), homepageInput([
             'statistics' => [['value' => '5', 'label' => null]],
@@ -85,7 +85,7 @@ it('rejects incomplete rows and unknown contact fields', function () {
     expect(Setting::where('key', HomepageContent::SETTING_KEY)->exists())->toBeFalse();
 });
 
-it('saves as many reasons and questions as the admin adds, in their order', function () {
+it('saves as many reasons and questions as the admin adds, in their order', function (): void {
     $advantages = collect(range(1, 6))->mapWithKeys(fn (int $n): array => [$n * 3 => ['title' => "יתרון $n", 'text' => "הסבר $n"]])->all();
     $faq = collect(range(1, 7))->mapWithKeys(fn (int $n): array => [$n * 2 => ['question' => "שאלה $n?", 'answer' => "תשובה $n"]])->all();
 
@@ -105,7 +105,7 @@ it('saves as many reasons and questions as the admin adds, in their order', func
         ->assertSee('Add a question');
 });
 
-it('refuses more reasons or questions than one form can hold', function () {
+it('refuses more reasons or questions than one form can hold', function (): void {
     $row = ['question' => 'שאלה?', 'answer' => 'תשובה'];
 
     $this->actingAs(admin())
@@ -113,19 +113,19 @@ it('refuses more reasons or questions than one form can hold', function () {
         ->assertSessionHasErrors('faq');
 });
 
-it('keeps guests out of the homepage editor', function () {
+it('keeps guests out of the homepage editor', function (): void {
     $this->put(route('homepage.update'), homepageInput());
 
     expect(Setting::where('key', HomepageContent::SETTING_KEY)->exists())->toBeFalse();
 });
 
-it('shows the saved texts in the admin form', function () {
+it('shows the saved texts in the admin form', function (): void {
     $this->actingAs(admin())->put(route('homepage.update'), homepageInput());
 
     $this->get(route('homepage.edit'))->assertOk()->assertSee('value="כותרת חדשה"', false)->assertSee('value="שאלה חדשה?"', false);
 });
 
-it('shows an uploaded banner photo and deletes the one it replaces', function () {
+it('shows an uploaded banner photo and deletes the one it replaces', function (): void {
     Storage::fake('public');
     $this->actingAs(admin());
 
@@ -148,7 +148,7 @@ it('shows an uploaded banner photo and deletes the one it replaces', function ()
     $this->get(route('homepage.edit'))->assertSee('data-default-file="'.asset($second).'"', false)->assertSee('remove_hero_image');
 });
 
-it('goes back to the original banner photo when asked', function () {
+it('goes back to the original banner photo when asked', function (): void {
     Storage::fake('public');
     $this->actingAs(admin())->put(route('homepage.update'), homepageInput(['hero_image' => UploadedFile::fake()->image('photo.jpg', 1920, 1080)]));
     $uploaded = Setting::where('key', HomepageContent::HERO_IMAGE_SETTING)->value('value');
@@ -160,7 +160,7 @@ it('goes back to the original banner photo when asked', function () {
     $this->get(route('homepage.edit'))->assertDontSee('remove_hero_image');
 });
 
-it('keeps the banner photo when only the texts are saved, and refuses files that are not photos', function () {
+it('keeps the banner photo when only the texts are saved, and refuses files that are not photos', function (): void {
     Storage::fake('public');
     $this->actingAs(admin())->put(route('homepage.update'), homepageInput(['hero_image' => UploadedFile::fake()->image('photo.jpg', 1920, 1080)]));
     $uploaded = Setting::where('key', HomepageContent::HERO_IMAGE_SETTING)->value('value');
@@ -173,10 +173,10 @@ it('keeps the banner photo when only the texts are saved, and refuses files that
     publicDisk()->assertExists(str_replace('storage/', '', $uploaded));
 });
 
-it('shows three projects with full titles and puts the featured ones first', function () {
+it('shows three projects with full titles and puts the featured ones first', function (): void {
     $title = 'סיור קולי בקריית המוזיאונים פתח תקווה';
     Project::factory()->create(['title' => $title, 'is_featured' => true, 'created_at' => now()->subYear()]);
-    Project::factory()->count(3)->sequence(fn ($sequence) => ['title' => "פרויקט רגיל {$sequence->index}"])->create(['is_featured' => false]);
+    Project::factory()->count(3)->sequence(fn ($sequence): array => ['title' => "פרויקט רגיל {$sequence->index}"])->create(['is_featured' => false]);
 
     $html = $this->get(route('home'))->assertSeeInOrder(['home-projects', $title, 'פרויקט רגיל'], false)->getContent();
 
@@ -184,7 +184,7 @@ it('shows three projects with full titles and puts the featured ones first', fun
         ->and($html)->not->toContain('class="event-item"');
 });
 
-it('links to the visitor experience page only when it exists', function () {
+it('links to the visitor experience page only when it exists', function (): void {
     $this->get(route('home'))->assertDontSee('item-visitors', false);
 
     $page = Page::factory()->create(['slug' => 'חוויית-מבקר']);
@@ -192,7 +192,7 @@ it('links to the visitor experience page only when it exists', function () {
     $this->get(route('home'))->assertSeeInOrder(['item-visitors', route('pages.show_detail', $page)], false);
 });
 
-it('keeps the projects beside the contact form on other pages', function () {
+it('keeps the projects beside the contact form on other pages', function (): void {
     Project::factory()->create(['title' => 'סיור קולי בקריית המוזיאונים פתח תקווה']);
 
     $this->get(route('blogs.all'))->assertSeeInOrder(['class="event-item"', 'סיור קולי בקריית המוזיאונים פתח תקווה', 'eventContactForm'], false);

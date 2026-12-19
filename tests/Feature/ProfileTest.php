@@ -3,7 +3,7 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
-test('admin profile page is displayed', function () {
+test('admin profile page is displayed', function (): void {
     $admin = admin();
 
     $response = $this
@@ -13,7 +13,7 @@ test('admin profile page is displayed', function () {
     $response->assertOk();
 });
 
-test('admin profile information can be updated', function () {
+test('admin profile information can be updated', function (): void {
     $admin = admin();
 
     $response = $this
@@ -31,7 +31,7 @@ test('admin profile information can be updated', function () {
     $this->assertSame('Updated Admin', $admin->name);
 });
 
-test('admin email can be updated', function () {
+test('admin email can be updated', function (): void {
     $admin = admin();
 
     $response = $this
@@ -50,7 +50,7 @@ test('admin email can be updated', function () {
     $this->assertNull($admin->email_verified_at);
 });
 
-test('admin password can be updated', function () {
+test('admin password can be updated', function (): void {
     $admin = admin();
 
     $response = $this
@@ -68,7 +68,7 @@ test('admin password can be updated', function () {
     $this->assertTrue(Hash::check('new-password123', $admin->refresh()->password));
 });
 
-test('correct password must be provided to update password', function () {
+test('correct password must be provided to update password', function (): void {
     $admin = admin();
 
     $response = $this
@@ -82,7 +82,7 @@ test('correct password must be provided to update password', function () {
     $response->assertSessionHasErrors('current_password');
 });
 
-test('non admin user cannot access admin profile page', function () {
+test('non admin user cannot access admin profile page', function (): void {
     $user = User::factory()->create();
 
     $response = $this

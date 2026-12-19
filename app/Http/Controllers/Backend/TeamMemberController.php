@@ -24,7 +24,7 @@ class TeamMemberController extends Controller
     {
         $members = TeamMember::ordered()->withCount('blogs')->get();
 
-        return view('backend.team-members.index', compact('members'));
+        return view('backend.team-members.index', ['members' => $members]);
     }
 
     public function create(): View
@@ -44,7 +44,7 @@ class TeamMemberController extends Controller
 
         TeamMember::create($data);
 
-        return redirect()->route('team-members.index')->with('success', 'Team member added successfully!');
+        return to_route('team-members.index')->with('success', 'Team member added successfully!');
     }
 
     public function edit(TeamMember $teamMember): View
@@ -67,7 +67,7 @@ class TeamMemberController extends Controller
 
         $teamMember->update($data);
 
-        return redirect()->route('team-members.index')->with('success', 'Team member updated successfully!');
+        return to_route('team-members.index')->with('success', 'Team member updated successfully!');
     }
 
     public function destroy(TeamMember $teamMember): RedirectResponse

@@ -33,7 +33,7 @@ function teamMemberInput(array $overrides = []): array
     ];
 }
 
-it('creates an author page with matching Person data and linked articles', function () {
+it('creates an author page with matching Person data and linked articles', function (): void {
     $this->actingAs(admin())
         ->post(route('team-members.store'), teamMemberInput(['photo' => UploadedFile::fake()->image('photo.jpg')]))
         ->assertSessionHasNoErrors();
@@ -67,7 +67,7 @@ it('creates an author page with matching Person data and linked articles', funct
     $this->get(route('sitemap'))->assertSee('/authors/', false);
 });
 
-it('keeps a hidden author off the site', function () {
+it('keeps a hidden author off the site', function (): void {
     $author = TeamMember::factory()->author()->hidden()->create(['name' => 'מחבר מוסתר']);
     $blog = Blog::factory()->create(['author_id' => $author->id]);
 
@@ -76,17 +76,17 @@ it('keeps a hidden author off the site', function () {
     $this->get(route('sitemap'))->assertDontSee('/authors/', false);
 });
 
-it('describes an author page by name and role when the summary is empty', function () {
+it('describes an author page by name and role when the summary is empty', function (): void {
     $author = TeamMember::factory()->author()->create(['name' => 'ישראל ישראלי', 'role' => 'בעלים', 'summary' => '']);
 
     $this->get(route('authors.show', $author))->assertSee('<meta name="description" content="ישראל ישראלי – בעלים">', false);
 });
 
-it('gives no author page to a team member without a profile', function () {
+it('gives no author page to a team member without a profile', function (): void {
     $this->get(route('authors.show', TeamMember::factory()->create()))->assertNotFound();
 });
 
-it('requires a role and a summary only before a person is shown', function () {
+it('requires a role and a summary only before a person is shown', function (): void {
     $this->actingAs(admin());
 
     $this->post(route('team-members.store'), teamMemberInput(['role' => null, 'summary' => null]))->assertSessionHasErrors(['role', 'summary']);
@@ -95,14 +95,14 @@ it('requires a role and a summary only before a person is shown', function () {
     expect(TeamMember::sole()->is_published)->toBeFalse();
 });
 
-it('rejects unsafe and incomplete links', function () {
+it('rejects unsafe and incomplete links', function (): void {
     $this->actingAs(admin())->post(route('team-members.store'), teamMemberInput([
         'linkedin_url' => 'javascript:alert(1)',
         'links' => [['type' => 'project', 'title' => 'קישור', 'url' => 'javascript:alert(1)'], ['type' => 'other', 'title' => 'ללא כתובת', 'url' => null]],
     ]))->assertSessionHasErrors(['linkedin_url', 'links.0.url', 'links.1.url']);
 });
 
-it('replaces the photo and keeps the articles when a person is deleted', function () {
+it('replaces the photo and keeps the articles when a person is deleted', function (): void {
     Storage::disk('public')->put('team/old.jpg', 'old');
     $author = TeamMember::factory()->author()->create(['photo' => 'storage/team/old.jpg']);
     $blog = Blog::factory()->create(['author_id' => $author->id]);
@@ -120,7 +120,7 @@ it('replaces the photo and keeps the articles when a person is deleted', functio
     expect($blog->fresh()->author_id)->toBeNull();
 });
 
-it('lets only people with an author page write articles', function () {
+it('lets only people with an author page write articles', function (): void {
     $member = TeamMember::factory()->create();
     $author = TeamMember::factory()->author()->create();
     $blog = Blog::factory()->create();

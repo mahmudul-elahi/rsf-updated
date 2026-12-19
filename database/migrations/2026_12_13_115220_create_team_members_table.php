@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('team_members', function (Blueprint $table) {
+        Schema::create('team_members', function (Blueprint $table): void {
             $table->id();
             $table->string('name');
             $table->string('role')->nullable();

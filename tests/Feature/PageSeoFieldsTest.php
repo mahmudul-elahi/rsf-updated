@@ -26,7 +26,7 @@ function pageInput(array $overrides = []): array
     ];
 }
 
-it('saves the SEO fields of a page and prints them on the public page', function () {
+it('saves the SEO fields of a page and prints them on the public page', function (): void {
     $this->actingAs(admin())->post(route('pages.store'), pageInput())->assertRedirect(route('pages.index'));
 
     $page = Page::sole();
@@ -41,7 +41,7 @@ it('saves the SEO fields of a page and prints them on the public page', function
         ->assertSee('property="og:image" content="'.asset($page->image).'"', false);
 });
 
-it('replaces the social image and clears the keywords when a page is updated', function () {
+it('replaces the social image and clears the keywords when a page is updated', function (): void {
     Storage::disk('public')->put('pages/old.jpg', 'old');
     $page = Page::factory()->create(['image' => 'storage/pages/old.jpg']);
     $page->syncTags(['ישן']);
@@ -56,7 +56,7 @@ it('replaces the social image and clears the keywords when a page is updated', f
     publicDisk()->assertMissing('pages/old.jpg')->assertExists(str_replace('storage/', '', $page->image));
 });
 
-it('keeps the current social image when no new one is uploaded', function () {
+it('keeps the current social image when no new one is uploaded', function (): void {
     $page = Page::factory()->create(['image' => 'storage/pages/current.jpg']);
 
     $this->actingAs(admin())
@@ -66,7 +66,7 @@ it('keeps the current social image when no new one is uploaded', function () {
     expect($page->fresh()->image)->toBe('storage/pages/current.jpg');
 });
 
-it('deletes the social image with the page', function () {
+it('deletes the social image with the page', function (): void {
     Storage::disk('public')->put('pages/social.jpg', 'image');
     $page = Page::factory()->create(['image' => 'storage/pages/social.jpg']);
 
@@ -75,7 +75,7 @@ it('deletes the social image with the page', function () {
     publicDisk()->assertMissing('pages/social.jpg');
 });
 
-it('rejects an invalid social image and page type', function () {
+it('rejects an invalid social image and page type', function (): void {
     $this->actingAs(admin())
         ->post(route('pages.store'), pageInput([
             'image' => UploadedFile::fake()->create('file.pdf', 10, 'application/pdf'),
@@ -86,7 +86,7 @@ it('rejects an invalid social image and page type', function () {
     expect(Page::count())->toBe(0);
 });
 
-it('shows the saved SEO fields in the page forms', function () {
+it('shows the saved SEO fields in the page forms', function (): void {
     $page = Page::factory()->create(['schema_type' => PageSchemaType::FAQ]);
     $page->syncTags(['אודיו גייד']);
 
@@ -97,14 +97,14 @@ it('shows the saved SEO fields in the page forms', function () {
         ->assertSee('<option value="FAQPage" selected>', false);
 });
 
-it('prints the keywords of an article that were saved in the admin locale', function () {
+it('prints the keywords of an article that were saved in the admin locale', function (): void {
     $blog = Blog::factory()->create();
     $blog->syncTags(['תרגום סימולטני']);
 
     $this->get(route('blogs.show_detail', $blog))->assertSee('name="keywords" content="תרגום סימולטני"', false);
 });
 
-it('uses the SEO settings on the homepage', function () {
+it('uses the SEO settings on the homepage', function (): void {
     Setting::create(['key' => 'site_name', 'value' => 'שם האתר']);
     Setting::create(['key' => 'seo_title', 'value' => 'כותרת לחיפוש']);
     Setting::create(['key' => 'seo_description', 'value' => 'תיאור לחיפוש']);
@@ -118,7 +118,7 @@ it('uses the SEO settings on the homepage', function () {
         ->assertSee('property="og:image" content="'.asset('storage/settings/social.jpg').'"', false);
 });
 
-it('falls back to the default social image', function () {
+it('falls back to the default social image', function (): void {
     $this->get(route('contact.index'))
         ->assertSee('property="og:image" content="'.asset('frontend/img/social-default.jpg').'"', false);
 });

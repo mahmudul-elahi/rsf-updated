@@ -9,6 +9,9 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -20,21 +23,21 @@ class ProductController extends Controller
         private readonly GenerateUniqueSlug $generateUniqueSlug,
     ) {}
 
-    public function index()
+    public function index(): Factory|View
     {
         $products = Product::latest()->paginate(10);
 
-        return view('backend.products.index', compact('products'));
+        return view('backend.products.index', ['products' => $products]);
     }
 
-    public function create()
+    public function create(): Factory|View
     {
         $categories = ProductCategory::ordered()->get();
 
-        return view('backend.products.create', compact('categories'));
+        return view('backend.products.create', ['categories' => $categories]);
     }
 
-    public function store(StoreProductRequest $request)
+    public function store(StoreProductRequest $request): RedirectResponse
     {
         $data = $request->validated();
 
@@ -52,25 +55,25 @@ class ProductController extends Controller
 
         if ($request->filled('meta_keyword')) {
             $tags = collect(explode(',', $request->meta_keyword))
-                ->map(fn ($t) => trim($t))
+                ->map(fn ($t): string => trim($t))
                 ->filter()
-                ->toArray();
+                ->all();
 
             $product->syncTags($tags);
         }
 
-        return redirect()->route('products.index')
+        return to_route('products.index')
             ->with('success', 'Product created successfully!');
     }
 
-    public function edit(Product $product)
+    public function edit(Product $product): Factory|View
     {
         $categories = ProductCategory::ordered()->get();
 
-        return view('backend.products.edit', compact('product', 'categories'));
+        return view('backend.products.edit', ['product' => $product, 'categories' => $categories]);
     }
 
-    public function update(UpdateProductRequest $request, Product $product)
+    public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
         $data = $request->validated();
 
@@ -102,20 +105,20 @@ class ProductController extends Controller
 
         if ($request->filled('meta_keyword')) {
             $tags = collect(explode(',', $request->meta_keyword))
-                ->map(fn ($t) => trim($t))
+                ->map(fn ($t): string => trim($t))
                 ->filter()
-                ->toArray();
+                ->all();
 
             $product->syncTags($tags);
         } else {
             $product->syncTags([]);
         }
 
-        return redirect()->route('products.index')
+        return to_route('products.index')
             ->with('success', 'Product updated successfully!');
     }
 
-    public function destroy(Product $product)
+    public function destroy(Product $product): RedirectResponse
     {
         $product->delete();
 

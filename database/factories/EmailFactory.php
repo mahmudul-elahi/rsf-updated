@@ -28,7 +28,7 @@ class EmailFactory extends Factory
             'details' => $this->faker->paragraph(4),
 
             'is_read' => $isRead,
-            'read_at' => $isRead ? now()->subDays(rand(0, 10)) : null,
+            'read_at' => $isRead ? now()->subDays(random_int(0, 10)) : null,
 
             'is_fav' => $isFav,
 

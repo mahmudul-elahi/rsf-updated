@@ -16,7 +16,7 @@ function aboutPage(): Page
     ]);
 }
 
-it('shows the sections of the About page in order and ends with a contact link', function () {
+it('shows the sections of the About page in order and ends with a contact link', function (): void {
     TeamMember::factory()->create(['name' => 'חברת צוות', 'role' => 'מפיקה', 'sort_order' => 2]);
     TeamMember::factory()->author()->create(['name' => 'בעלים', 'sort_order' => 1, 'slug' => 'owner']);
     TeamMember::factory()->hidden()->create(['name' => 'מוסתר']);
@@ -37,7 +37,7 @@ it('shows the sections of the About page in order and ends with a contact link',
     $this->get(route('home'))->assertSee('alt="לקוח"', false)->assertDontSee('alt="שותף"', false);
 });
 
-it('hides the About sections that have no content yet', function () {
+it('hides the About sections that have no content yet', function (): void {
     Project::factory()->create(['is_featured' => false]);
 
     aboutPage();
@@ -49,7 +49,7 @@ it('hides the About sections that have no content yet', function () {
         ->assertDontSee('client-logos', false);
 });
 
-it('saves the selected projects from the admin', function () {
+it('saves the selected projects from the admin', function (): void {
     $project = Project::factory()->create();
     $input = ['title' => $project->title, 'description' => 'תיאור'];
 
@@ -60,18 +60,18 @@ it('saves the selected projects from the admin', function () {
     expect($project->fresh()->is_featured)->toBeFalse();
 });
 
-it('shows the About page at /about and moves its old address there', function () {
+it('shows the About page at /about and moves its old address there', function (): void {
     $about = aboutPage();
 
     $this->get('/about')->assertOk()->assertSee('<link rel="canonical" href="'.url('/about').'">', false);
     $this->get(route('pages.show_detail', $about))->assertRedirect(route('about'))->assertStatus(301);
 });
 
-it('has nothing at /about until there is an About page', function () {
+it('has nothing at /about until there is an About page', function (): void {
     $this->get('/about')->assertNotFound();
 });
 
-it('links the About page at /about from the menus, the sitemap and llms.txt', function () {
+it('links the About page at /about from the menus, the sitemap and llms.txt', function (): void {
     $about = aboutPage();
     Menu::create(['name' => 'אודות', 'type' => 'page', 'type_id' => $about->id, 'show_in_footer' => true]);
 
@@ -80,7 +80,7 @@ it('links the About page at /about from the menus, the sitemap and llms.txt', fu
     $this->get(route('llms'))->assertSee(route('about'), false);
 });
 
-it('turns custom menu links to the old About address into links to the page', function () {
+it('turns custom menu links to the old About address into links to the page', function (): void {
     $about = Page::factory()->create(['schema_type' => PageSchemaType::ABOUT, 'slug' => 'אודות']);
     $custom = Menu::create(['name' => 'אודות', 'url' => '/pages/'.rawurlencode('אודות'), 'type' => 'custom']);
     $other = Menu::create(['name' => 'פרטיות', 'url' => '/pages/פרטיות', 'type' => 'custom']);

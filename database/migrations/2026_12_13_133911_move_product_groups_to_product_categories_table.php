@@ -16,7 +16,7 @@ return new class extends Migration
 
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->foreignId('product_category_id')->nullable()->after('category')->constrained()->nullOnDelete();
         });
 
@@ -33,7 +33,7 @@ return new class extends Migration
             DB::table('products')->where('category', $key)->update(['product_category_id' => $id]);
         }
 
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->dropColumn('category');
         });
     }
@@ -43,7 +43,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->string('category')->nullable()->after('heading');
         });
 
@@ -55,7 +55,7 @@ return new class extends Migration
             }
         }
 
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('product_category_id');
         });
 

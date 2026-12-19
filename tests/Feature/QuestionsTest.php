@@ -24,7 +24,7 @@ function questionsPageInput(array $overrides = []): array
     ];
 }
 
-it('saves question rows and shows them by topic with one FAQ description', function () {
+it('saves question rows and shows them by topic with one FAQ description', function (): void {
     $this->actingAs(admin())->post(route('pages.store'), questionsPageInput())->assertSessionHasNoErrors();
 
     $page = Page::sole();
@@ -41,7 +41,7 @@ it('saves question rows and shows them by topic with one FAQ description', funct
     $this->get(route('pages.edit', $page))->assertOk()->assertSee('value="צריך אינטרנט?"', false);
 });
 
-it('keeps the order of rows that were moved in the form', function () {
+it('keeps the order of rows that were moved in the form', function (): void {
     $page = Page::factory()->create();
 
     $this->actingAs(admin())->put(route('pages.update', $page), questionsPageInput(['faq' => [
@@ -53,7 +53,7 @@ it('keeps the order of rows that were moved in the form', function () {
     expect(array_column($page->fresh()->faq, 'question'))->toBe(['ראשונה?', 'שנייה?', 'שלישית?']);
 });
 
-it('removes all rows when the form is saved without any', function () {
+it('removes all rows when the form is saved without any', function (): void {
     $page = Page::factory()->create(['faq' => [['question' => 'שאלה?', 'answer' => 'תשובה.']]]);
 
     $this->actingAs(admin())->put(route('pages.update', $page), questionsPageInput(['title' => $page->title, 'faq' => '']))->assertSessionHasNoErrors();
@@ -61,7 +61,7 @@ it('removes all rows when the form is saved without any', function () {
     expect($page->fresh()->faq)->toBe([]);
 });
 
-it('requires content on other pages and complete question rows', function () {
+it('requires content on other pages and complete question rows', function (): void {
     $this->actingAs(admin())
         ->post(route('pages.store'), questionsPageInput([
             'schema_type' => PageSchemaType::WEB_PAGE->value,
@@ -72,7 +72,7 @@ it('requires content on other pages and complete question rows', function () {
     expect(Page::count())->toBe(0);
 });
 
-it('shows questions at the end of an article only when it has them', function () {
+it('shows questions at the end of an article only when it has them', function (): void {
     $blog = Blog::factory()->create();
 
     $this->get(route('blogs.show_detail', $blog))->assertOk()->assertDontSee('faq-section', false)->assertDontSee('FAQPage', false);
@@ -88,7 +88,7 @@ it('shows questions at the end of an article only when it has them', function ()
     $this->get(route('blogs.edit', $blog))->assertOk()->assertSee('value="שאלה על המאמר?"', false);
 });
 
-it('moves simple question content to rows and leaves other content alone', function () {
+it('moves simple question content to rows and leaves other content alone', function (): void {
     $html = '<h3>כמה עולה פרויקט כזה?</h3><p>תלוי.</p><h3>שאלה חדשה?</h3><p>א&nbsp;</p><p>ב</p><h3>מה זה אודיו גייד?</h3><p>מדריך &quot;קולי&quot;.</p>';
     $linked = '<h3>שאלה?</h3><p>ראו <a href="/contact">כאן</a></p>';
     $simple = Page::factory()->create(['schema_type' => PageSchemaType::FAQ, 'content' => $html]);

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,7 @@ use Spatie\Tags\HasTags;
 
 class Product extends Model
 {
+    /** @use HasFactory<ProductFactory> */
     use HasFactory, HasTags;
 
     protected $fillable = [
@@ -51,7 +53,7 @@ class Product extends Model
     {
         parent::boot();
 
-        static::deleting(function ($product) {
+        static::deleting(function ($product): void {
             if ($product->image) {
                 $path = Str::after($product->image, 'storage/');
                 Storage::disk('public')->delete($path);

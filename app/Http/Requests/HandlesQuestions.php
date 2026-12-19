@@ -24,9 +24,16 @@ trait HandlesQuestions
      */
     public function questions(): array
     {
-        return collect($this->validated('faq') ?? [])
+        /** @var array<int, array{group?: string|null, question?: string|null, answer?: string|null}> $rows */
+        $rows = $this->validated('faq') ?? [];
+
+        return collect($rows)
             ->filter(fn (array $row): bool => filled($row['question'] ?? null))
-            ->map(fn (array $row): array => array_filter($row, filled(...)))
+            ->map(fn (array $row): array => [
+                ...(filled($row['group'] ?? null) ? ['group' => (string) $row['group']] : []),
+                'question' => (string) $row['question'],
+                'answer' => (string) ($row['answer'] ?? ''),
+            ])
             ->values()
             ->all();
     }

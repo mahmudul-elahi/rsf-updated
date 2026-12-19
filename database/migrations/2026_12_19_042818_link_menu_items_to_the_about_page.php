@@ -35,9 +35,4 @@ return new class extends Migration
 
         Menu::forgetFrontendCache();
     }
-
-    /**
-     * The converted items still lead to the About page, so there is nothing to undo.
-     */
-    public function down(): void {}
 };

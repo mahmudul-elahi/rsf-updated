@@ -27,7 +27,7 @@ function productInput(array $overrides = []): array
     ];
 }
 
-it('groups the products in the order of the categories with ungrouped products last', function () {
+it('groups the products in the order of the categories with ungrouped products last', function (): void {
     Product::factory()->create(['heading' => 'ללא קבוצה']);
     Product::factory()->for(ProductCategory::factory()->state(['name' => 'קבוצת שמע', 'sort_order' => 20]), 'category')->create(['heading' => 'אוזניות']);
     Product::factory()->for(ProductCategory::factory()->state(['name' => 'קבוצת מדריכים', 'sort_order' => 10]), 'category')->create(['heading' => 'מדריך']);
@@ -40,7 +40,7 @@ it('groups the products in the order of the categories with ungrouped products l
     ])->assertDontSee('קבוצה ריקה');
 });
 
-it('shows the introduction and the start of the description on each card', function () {
+it('shows the introduction and the start of the description on each card', function (): void {
     Setting::create(['key' => 'products_intro', 'value' => 'פתיח מההגדרות']);
     Product::factory()->create(['summary' => 'משפט קצר', 'description' => '<p>תחילת התיאור</p>']);
 
@@ -52,7 +52,7 @@ it('shows the introduction and the start of the description on each card', funct
         ->assertSee('למידע נוסף');
 });
 
-it('answers questions about choosing a product and lists the products for search engines', function () {
+it('answers questions about choosing a product and lists the products for search engines', function (): void {
     $product = Product::factory()->create(['heading' => 'נגן TWISTER']);
 
     $html = $this->get(route('products.all'))
@@ -71,11 +71,11 @@ it('answers questions about choosing a product and lists the products for search
         ]);
 });
 
-it('suggests other products from the same category first', function () {
+it('suggests other products from the same category first', function (): void {
     $category = ProductCategory::factory()->create();
     $product = Product::factory()->for($category, 'category')->create(['heading' => 'המוצר עצמו']);
     Product::factory()->for($category, 'category')->create(['heading' => 'מאותה קבוצה', 'created_at' => now()->subYear()]);
-    Product::factory()->count(3)->sequence(fn ($sequence) => ['heading' => 'אחר '.$sequence->index])->create();
+    Product::factory()->count(3)->sequence(fn ($sequence): array => ['heading' => 'אחר '.$sequence->index])->create();
 
     $html = str($this->get(route('products.show_detail', $product))->assertOk()->getContent())->between('מוצרים נוספים', '</section>');
 
@@ -84,7 +84,7 @@ it('suggests other products from the same category first', function () {
         ->and($html->before('אחר ')->toString())->toContain('מאותה קבוצה');
 });
 
-it('splits a description into an introduction and topics', function (string $html, string $intro, array $topics) {
+it('splits a description into an introduction and topics', function (string $html, string $intro, array $topics): void {
     expect(ContentSections::from($html))->toBe(['intro' => $intro, 'topics' => $topics]);
 })->with([
     'introduction and topics' => ['<p>א</p><h2>ב</h2><p>ג</p><h3>ד</h3><h2>ה</h2>', '<p>א</p>', ['<h2>ב</h2><p>ג</p><h3>ד</h3>', '<h2>ה</h2>']],
@@ -93,7 +93,7 @@ it('splits a description into an introduction and topics', function (string $htm
     'empty' => ['', '', []],
 ]);
 
-it('shows topics, gallery images, and questions on the product page', function () {
+it('shows topics, gallery images, and questions on the product page', function (): void {
     $product = Product::factory()->create([
         'description' => '<p>פתיח</p><h2>נושא ראשון</h2><p>טקסט</p>',
         'gallery' => ['storage/products/one.png', 'storage/products/two.png'],
@@ -109,7 +109,7 @@ it('shows topics, gallery images, and questions on the product page', function (
         ->and(substr_count($html, 'class="product-topic-image"'))->toBe(2);
 });
 
-it('saves the group, sentence, images, and questions from the admin', function () {
+it('saves the group, sentence, images, and questions from the admin', function (): void {
     $category = ProductCategory::factory()->create(['name' => 'קבוצת מדריכים']);
 
     $this->actingAs(admin())->post(route('products.store'), productInput(['product_category_id' => $category->id]))->assertSessionHasNoErrors();
@@ -126,7 +126,7 @@ it('saves the group, sentence, images, and questions from the admin', function (
     $this->get(route('products.create'))->assertOk()->assertSee('קבוצת מדריכים');
 });
 
-it('removes chosen gallery images, keeps the rest, and adds new ones', function () {
+it('removes chosen gallery images, keeps the rest, and adds new ones', function (): void {
     Storage::disk('public')->put('products/a.png', 'a');
     Storage::disk('public')->put('products/b.png', 'b');
     Storage::disk('public')->put('products/other.png', 'other');
@@ -145,7 +145,7 @@ it('removes chosen gallery images, keeps the rest, and adds new ones', function 
         ->assertExists(['products/b.png', 'products/other.png', str_replace('storage/', '', $gallery[1])]);
 });
 
-it('deletes the gallery files with the product', function () {
+it('deletes the gallery files with the product', function (): void {
     Storage::disk('public')->put('products/a.png', 'a');
     $product = Product::factory()->create(['gallery' => ['storage/products/a.png']]);
 
@@ -154,7 +154,7 @@ it('deletes the gallery files with the product', function () {
     publicDisk()->assertMissing('products/a.png');
 });
 
-it('rejects an unknown group, an invalid image, and an incomplete question', function () {
+it('rejects an unknown group, an invalid image, and an incomplete question', function (): void {
     $this->actingAs(admin())->post(route('products.store'), productInput([
         'product_category_id' => 0,
         'gallery' => [UploadedFile::fake()->create('file.pdf', 10, 'application/pdf')],

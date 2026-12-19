@@ -36,7 +36,7 @@ class MenuController extends Controller
 
         Menu::create($data);
 
-        return redirect()->route('menus.index')->with('success', 'Menu item added.');
+        return to_route('menus.index')->with('success', 'Menu item added.');
     }
 
     public function edit(Menu $menu): View
@@ -58,7 +58,7 @@ class MenuController extends Controller
 
         $menu->update($data);
 
-        return redirect()->route('menus.index')->with('success', 'Menu item updated.');
+        return to_route('menus.index')->with('success', 'Menu item updated.');
     }
 
     public function destroy(Menu $menu): RedirectResponse
@@ -66,7 +66,7 @@ class MenuController extends Controller
         $menu->children()->delete();
         $menu->delete();
 
-        return redirect()->route('menus.index')->with('success', 'Menu item deleted.');
+        return to_route('menus.index')->with('success', 'Menu item deleted.');
     }
 
     public function reorder(ReorderMenuRequest $request): JsonResponse

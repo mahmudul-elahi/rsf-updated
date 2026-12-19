@@ -31,7 +31,7 @@ class Accessibility extends Model
     {
         parent::boot();
 
-        static::deleting(function ($accessibility) {
+        static::deleting(function ($accessibility): void {
             if (! $accessibility->image) {
                 return;
             }

@@ -55,7 +55,7 @@ class HeadingOutline
     private static function withClass(string $attributes, string $class): string
     {
         if (preg_match('/\bclass\s*=\s*(["\'])/i', $attributes)) {
-            return preg_replace('/\bclass\s*=\s*(["\'])/i', '$0'.$class.' ', $attributes, 1);
+            return (string) preg_replace('/\bclass\s*=\s*(["\'])/i', '$0'.$class.' ', $attributes, 1);
         }
 
         return $attributes.' class="'.$class.'"';

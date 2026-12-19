@@ -16,7 +16,7 @@ dataset('content with an address', [
     'team member' => [TeamMember::class, 'team-members.update', ['name' => 'שם חדש']],
 ]);
 
-it('keeps the web address when the title changes', function (string $modelClass, string $updateRoute, array $input) {
+it('keeps the web address when the title changes', function (string $modelClass, string $updateRoute, array $input): void {
     $record = $modelClass::factory()->create(['slug' => 'original-address']);
 
     $this->actingAs(admin())
@@ -26,7 +26,7 @@ it('keeps the web address when the title changes', function (string $modelClass,
     expect($record->refresh()->slug)->toBe('original-address');
 })->with('content with an address');
 
-it('gives a new page an address from its Hebrew title and numbers repeated titles', function () {
+it('gives a new page an address from its Hebrew title and numbers repeated titles', function (): void {
     Page::factory()->create(['slug' => 'השכרת-מערכות']);
 
     $this->actingAs(admin())

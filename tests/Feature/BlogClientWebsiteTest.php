@@ -4,7 +4,7 @@ use App\Models\Blog;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
-test('admin can create a blog with a client website', function () {
+test('admin can create a blog with a client website', function (): void {
     Storage::fake('public');
 
     $response = $this
@@ -26,7 +26,7 @@ test('admin can create a blog with a client website', function () {
     ]);
 });
 
-test('admin can update a blog client website', function () {
+test('admin can update a blog client website', function (): void {
     $blog = Blog::factory()->create(['client_website' => null]);
 
     $response = $this
@@ -44,7 +44,7 @@ test('admin can update a blog client website', function () {
     expect($blog->refresh()->client_website)->toBe('https://updated-site.com');
 });
 
-test('client website must be a valid url', function () {
+test('client website must be a valid url', function (): void {
     $response = $this
         ->actingAs(superAdmin())
         ->post(route('blogs.store'), [
@@ -57,7 +57,7 @@ test('client website must be a valid url', function () {
     $response->assertSessionHasErrors('client_website');
 });
 
-test('client website button is shown on the frontend blog page', function () {
+test('client website button is shown on the frontend blog page', function (): void {
     $blog = Blog::factory()->create(['client_website' => 'https://example.com']);
 
     $this->get(route('blogs.show_detail', $blog))
@@ -66,7 +66,7 @@ test('client website button is shown on the frontend blog page', function () {
         ->assertSee('מעבר לאתר');
 });
 
-test('client website button is hidden when the blog has no website', function () {
+test('client website button is hidden when the blog has no website', function (): void {
     $blog = Blog::factory()->create(['client_website' => null]);
 
     $this->get(route('blogs.show_detail', $blog))

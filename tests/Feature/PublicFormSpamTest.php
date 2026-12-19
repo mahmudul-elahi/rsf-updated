@@ -26,11 +26,11 @@ function sendContactForm(array $overrides = []): Testable
         ->call('send');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     config(['mail.to_address' => 'team@example.com']);
 });
 
-it('emails the team straight away when the contact form is sent', function () {
+it('emails the team straight away when the contact form is sent', function (): void {
     Mail::fake();
 
     sendContactForm()->assertHasNoErrors()->assertSee('הודעתך נשלחה בהצלחה!');
@@ -38,7 +38,7 @@ it('emails the team straight away when the contact form is sent', function () {
     Mail::assertSent(ContactSubmissionNotification::class, fn ($mail) => $mail->hasTo('team@example.com'));
 });
 
-it('keeps the message and thanks the visitor when the email cannot be sent', function () {
+it('keeps the message and thanks the visitor when the email cannot be sent', function (): void {
     Exceptions::fake();
     Mail::shouldReceive('to')->andThrow(new TransportException('SMTP is down'));
 
@@ -48,7 +48,7 @@ it('keeps the message and thanks the visitor when the email cannot be sent', fun
     Exceptions::assertReported(TransportException::class);
 });
 
-it('pretends to accept a bot that fills in the hidden field but saves nothing and logs the drop', function () {
+it('pretends to accept a bot that fills in the hidden field but saves nothing and logs the drop', function (): void {
     Mail::fake();
     Log::spy();
 
@@ -56,10 +56,10 @@ it('pretends to accept a bot that fills in the hidden field but saves nothing an
 
     expect(Email::count())->toBe(0);
     Mail::assertNothingSent();
-    Log::shouldHaveReceived('notice')->once()->withArgs(fn (string $message, array $context) => $context['hidden_field_length'] === 20);
+    Log::shouldHaveReceived('notice')->once()->withArgs(fn (string $message, array $context): bool => $context['hidden_field_length'] === 20);
 });
 
-it('stops a visitor after too many contact messages', function () {
+it('stops a visitor after too many contact messages', function (): void {
     Mail::fake();
 
     foreach (range(1, GuardPublicForm::MAX_SUBMISSIONS) as $attempt) {
@@ -76,7 +76,7 @@ it('stops a visitor after too many contact messages', function () {
     expect(Email::count())->toBe(GuardPublicForm::MAX_SUBMISSIONS);
 });
 
-it('gives the contact email from the settings for privacy requests', function () {
+it('gives the contact email from the settings for privacy requests', function (): void {
     Setting::create(['key' => 'contact_email', 'value' => 'privacy@example.com']);
 
     Livewire::test('frontend.contact-form')

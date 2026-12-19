@@ -2,7 +2,7 @@
 
 use App\Models\Setting;
 
-test('saving settings stores the address and confirms it in a toast', function () {
+test('saving settings stores the address and confirms it in a toast', function (): void {
     $admin = admin();
 
     $response = $this->actingAs($admin)
@@ -14,7 +14,7 @@ test('saving settings stores the address and confirms it in a toast', function (
     expect(Setting::where('key', 'contact_address')->value('value'))->toBe('רחוב הרצל 1, תל אביב');
 });
 
-test('a rejected settings form shows the validation error in a toast', function () {
+test('a rejected settings form shows the validation error in a toast', function (): void {
     $response = $this->actingAs(admin())
         ->followingRedirects()
         ->from(route('settings.index'))

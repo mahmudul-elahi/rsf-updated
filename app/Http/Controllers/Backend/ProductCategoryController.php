@@ -15,7 +15,7 @@ class ProductCategoryController extends Controller
     {
         $categories = ProductCategory::ordered()->withCount('products')->get();
 
-        return view('backend.product-categories.index', compact('categories'));
+        return view('backend.product-categories.index', ['categories' => $categories]);
     }
 
     public function store(StoreProductCategoryRequest $request): RedirectResponse

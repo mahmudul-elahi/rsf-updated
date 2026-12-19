@@ -6,8 +6,8 @@ use App\Models\Page;
 use App\Models\Product;
 use App\Models\Setting;
 
-it('welcomes search engines and AI crawlers on the live site and keeps them out of private pages', function () {
-    $this->app->detectEnvironment(fn () => 'production');
+it('welcomes search engines and AI crawlers on the live site and keeps them out of private pages', function (): void {
+    $this->app->detectEnvironment(fn (): string => 'production');
 
     $robots = $this->get('/robots.txt')->assertOk()->assertHeader('Content-Type', 'text/plain; charset=UTF-8')->getContent();
 
@@ -21,11 +21,11 @@ it('welcomes search engines and AI crawlers on the live site and keeps them out 
         ->and($robots)->not->toContain('Disallow: /livewire');
 });
 
-it('asks every crawler to stay away from a copy that is not the live site', function () {
+it('asks every crawler to stay away from a copy that is not the live site', function (): void {
     $this->get('/robots.txt')->assertOk()->assertSeeText("User-agent: *\nDisallow: /", escape: false);
 });
 
-it('summarises the company and links its public pages in llms.txt', function () {
+it('summarises the company and links its public pages in llms.txt', function (): void {
     Setting::create(['key' => 'site_description', 'value' => '<p>פתרונות הדרכה קולית למוזיאונים</p>']);
     Setting::create(['key' => 'contact_email', 'value' => 'info@example.com']);
     $product = Product::factory()->create(['heading' => 'מדריך קולי [Pro]', 'meta_description' => 'מכשיר הדרכה']);

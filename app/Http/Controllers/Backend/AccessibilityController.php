@@ -8,6 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAccessibilityRequest;
 use App\Http\Requests\UpdateAccessibilityRequest;
 use App\Models\Accessibility;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 
 class AccessibilityController extends Controller
@@ -20,17 +23,17 @@ class AccessibilityController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): Factory|View
     {
         $accessibilities = Accessibility::latest()->paginate(10);
 
-        return view('backend.accessibilities.index', compact('accessibilities'));
+        return view('backend.accessibilities.index', ['accessibilities' => $accessibilities]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): Factory|View
     {
         return view('backend.accessibilities.create');
     }
@@ -38,7 +41,7 @@ class AccessibilityController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreAccessibilityRequest $request)
+    public function store(StoreAccessibilityRequest $request): RedirectResponse
     {
         $data = $request->validated();
 
@@ -51,32 +54,31 @@ class AccessibilityController extends Controller
 
         $accessibility = Accessibility::create($data);
 
-        if ($request->filled('meta_keyword') && method_exists($accessibility, 'syncTags')) {
+        if ($request->filled('meta_keyword')) {
             $tags = collect(explode(',', $request->meta_keyword))
-                ->map(fn ($tag) => trim($tag))
+                ->map(fn ($tag): string => trim($tag))
                 ->filter()
-                ->toArray();
+                ->all();
 
             $accessibility->syncTags($tags);
         }
 
-        return redirect()
-            ->route('accessibilities.index')
+        return to_route('accessibilities.index')
             ->with('success', 'Accessibility item created successfully.');
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Accessibility $accessibility)
+    public function edit(Accessibility $accessibility): Factory|View
     {
-        return view('backend.accessibilities.edit', compact('accessibility'));
+        return view('backend.accessibilities.edit', ['accessibility' => $accessibility]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateAccessibilityRequest $request, Accessibility $accessibility)
+    public function update(UpdateAccessibilityRequest $request, Accessibility $accessibility): RedirectResponse
     {
         $data = $request->validated();
 
@@ -95,24 +97,21 @@ class AccessibilityController extends Controller
 
         $accessibility->update($data);
 
-        if (method_exists($accessibility, 'syncTags')) {
-            $tags = collect(explode(',', (string) $request->input('meta_keyword')))
-                ->map(fn ($tag) => trim($tag))
-                ->filter()
-                ->toArray();
+        $tags = collect(explode(',', (string) $request->input('meta_keyword')))
+            ->map(fn (string $tag): string => trim($tag))
+            ->filter()
+            ->all();
 
-            $accessibility->syncTags($tags);
-        }
+        $accessibility->syncTags($tags);
 
-        return redirect()
-            ->route('accessibilities.index')
+        return to_route('accessibilities.index')
             ->with('success', 'Accessibility item updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Accessibility $accessibility)
+    public function destroy(Accessibility $accessibility): RedirectResponse
     {
         $accessibility->delete();
 

@@ -2,7 +2,7 @@
 
 use App\Models\Menu;
 
-test('items hidden from the top menu still appear in the footer', function () {
+test('items hidden from the top menu still appear in the footer', function (): void {
     $information = Menu::create(['name' => 'מידע כללי', 'url' => '#', 'type' => 'custom', 'show_in_header' => true]);
     Menu::create(['name' => 'שאלות', 'url' => '/pages/faq', 'type' => 'custom', 'parent_id' => $information->id, 'show_in_header' => true]);
     Menu::create(['name' => 'פרטיות', 'url' => '/pages/privacy', 'type' => 'custom', 'parent_id' => $information->id, 'show_in_header' => false, 'show_in_footer' => true]);
@@ -16,7 +16,7 @@ test('items hidden from the top menu still appear in the footer', function () {
         ->toContain('/pages/privacy');
 });
 
-test('a parent item opens its submenu, which starts with its own page', function () {
+test('a parent item opens its submenu, which starts with its own page', function (): void {
     $about = Menu::create(['name' => 'אודות', 'url' => '/pages/about', 'type' => 'custom']);
     Menu::create(['name' => 'שאלות', 'url' => '/pages/faq', 'type' => 'custom', 'parent_id' => $about->id]);
 
@@ -25,7 +25,7 @@ test('a parent item opens its submenu, which starts with its own page', function
         ->assertSeeInOrder(['data-bs-toggle="menu"', 'אודות', 'class="menu"', 'href="/pages/about"', 'href="/pages/faq"'], escape: false);
 });
 
-test('admin can hide a menu item from the top menu', function () {
+test('admin can hide a menu item from the top menu', function (): void {
     $menu = Menu::create(['name' => 'פרטיות', 'url' => '/pages/privacy', 'type' => 'custom']);
 
     $this->actingAs(admin())
@@ -42,7 +42,7 @@ test('admin can hide a menu item from the top menu', function () {
     $this->assertDatabaseHas('menus', ['id' => $menu->id, 'show_in_header' => false, 'show_in_footer' => true]);
 });
 
-test('navigation migration renames items and moves legal pages to the footer', function () {
+test('navigation migration renames items and moves legal pages to the footer', function (): void {
     $information = Menu::create(['name' => 'מידע', 'url' => '#', 'type' => 'custom']);
     $about = Menu::create(['name' => 'אודות', 'url' => '/pages/about', 'type' => 'custom', 'parent_id' => $information->id]);
     $privacy = Menu::create(['name' => 'פרטיות', 'url' => '/pages/privacy', 'type' => 'custom', 'parent_id' => $information->id]);

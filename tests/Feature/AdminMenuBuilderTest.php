@@ -7,7 +7,7 @@ function menuItem(string $name, ?Menu $parent = null, int $order = 1): Menu
     return Menu::create(['name' => $name, 'url' => '/'.$name, 'type' => 'custom', 'parent_id' => $parent?->id, 'order' => $order]);
 }
 
-test('reordering the menu updates the website menu straight away', function () {
+test('reordering the menu updates the website menu straight away', function (): void {
     $first = menuItem('first', order: 1);
     $second = menuItem('second', order: 2);
     $this->get(route('contact.index'))->assertSeeInOrder(['href="/first"', 'href="/second"'], escape: false);
@@ -23,7 +23,7 @@ test('reordering the menu updates the website menu straight away', function () {
     $this->get(route('contact.index'))->assertSeeInOrder(['href="/second"', 'href="/first"'], escape: false);
 });
 
-test('dropping an item under another makes it a sub-item', function () {
+test('dropping an item under another makes it a sub-item', function (): void {
     $about = menuItem('about', order: 1);
     $faq = menuItem('faq', order: 2);
 
@@ -37,7 +37,7 @@ test('dropping an item under another makes it a sub-item', function () {
     $this->assertDatabaseHas('menus', ['id' => $faq->id, 'parent_id' => $about->id, 'order' => 1]);
 });
 
-test('reordering cannot nest items more than one level deep', function (Closure $items) {
+test('reordering cannot nest items more than one level deep', function (Closure $items): void {
     $about = menuItem('about', order: 1);
     $faq = menuItem('faq', $about);
     $privacy = menuItem('privacy', order: 2);
@@ -50,12 +50,12 @@ test('reordering cannot nest items more than one level deep', function (Closure 
     $this->assertDatabaseHas('menus', ['id' => $privacy->id, 'parent_id' => null]);
     $this->assertDatabaseHas('menus', ['id' => $about->id, 'parent_id' => null]);
 })->with([
-    'under a sub-item' => [fn ($about, $faq, $privacy) => [['id' => $privacy->id, 'parent_id' => $faq->id, 'order' => 1]]],
-    'an item with sub-items under another' => [fn ($about, $faq, $privacy) => [['id' => $about->id, 'parent_id' => $privacy->id, 'order' => 1]]],
-    'under itself' => [fn ($about, $faq, $privacy) => [['id' => $privacy->id, 'parent_id' => $privacy->id, 'order' => 1]]],
+    'under a sub-item' => [fn ($about, $faq, $privacy): array => [['id' => $privacy->id, 'parent_id' => $faq->id, 'order' => 1]]],
+    'an item with sub-items under another' => [fn ($about, $faq, $privacy): array => [['id' => $about->id, 'parent_id' => $privacy->id, 'order' => 1]]],
+    'under itself' => [fn ($about, $faq, $privacy): array => [['id' => $privacy->id, 'parent_id' => $privacy->id, 'order' => 1]]],
 ]);
 
-test('a custom link needs an address', function () {
+test('a custom link needs an address', function (): void {
     $this->actingAs(admin())
         ->post(route('menus.store'), ['name' => 'Partners', 'type' => 'custom', 'url' => ''])
         ->assertSessionHasErrors(['url' => 'Enter the address this custom link should open.']);
@@ -63,7 +63,7 @@ test('a custom link needs an address', function () {
     $this->assertDatabaseMissing('menus', ['name' => 'Partners']);
 });
 
-test('an item linking to a page needs a page that exists', function () {
+test('an item linking to a page needs a page that exists', function (): void {
     $this->actingAs(admin())
         ->post(route('menus.store'), ['name' => 'About', 'type' => 'page', 'type_id' => 999])
         ->assertSessionHasErrors('type_id');
@@ -71,7 +71,7 @@ test('an item linking to a page needs a page that exists', function () {
     $this->assertDatabaseMissing('menus', ['name' => 'About']);
 });
 
-test('a new item goes at the end of its level and only keeps the fields for its link type', function () {
+test('a new item goes at the end of its level and only keeps the fields for its link type', function (): void {
     $about = menuItem('about');
     menuItem('faq', $about, order: 4);
 
@@ -89,7 +89,7 @@ test('a new item goes at the end of its level and only keeps the fields for its 
     $this->assertDatabaseHas('menus', ['name' => 'Contact', 'parent_id' => $about->id, 'order' => 5, 'url' => null, 'show_in_footer' => false]);
 });
 
-test('an item with sub-items stays at the top level', function () {
+test('an item with sub-items stays at the top level', function (): void {
     $about = menuItem('about');
     menuItem('faq', $about);
     $services = menuItem('services', order: 2);
@@ -101,7 +101,7 @@ test('an item with sub-items stays at the top level', function () {
     $this->assertDatabaseHas('menus', ['id' => $about->id, 'parent_id' => null]);
 });
 
-test('the menu builder lists sub-items under their item', function () {
+test('the menu builder lists sub-items under their item', function (): void {
     $about = menuItem('about');
     menuItem('faq', $about);
 
@@ -111,7 +111,7 @@ test('the menu builder lists sub-items under their item', function () {
         ->assertSeeInOrder(['data-id="'.$about->id.'"', 'class="menu-children"', '>faq</a>'], escape: false);
 });
 
-test('the menu builder lists several sub-items without loading each one separately', function () {
+test('the menu builder lists several sub-items without loading each one separately', function (): void {
     $about = menuItem('about');
     menuItem('faq', $about);
     menuItem('team', $about, 2);

@@ -8,6 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePageRequest;
 use App\Http\Requests\UpdatePageRequest;
 use App\Models\Page;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -18,19 +21,19 @@ class PageController extends Controller
         private readonly GenerateUniqueSlug $generateUniqueSlug,
     ) {}
 
-    public function index()
+    public function index(): Factory|View
     {
         $pages = Page::latest()->paginate(10);
 
-        return view('backend.pages.index', compact('pages'));
+        return view('backend.pages.index', ['pages' => $pages]);
     }
 
-    public function create()
+    public function create(): Factory|View
     {
         return view('backend.pages.create');
     }
 
-    public function store(StorePageRequest $request)
+    public function store(StorePageRequest $request): RedirectResponse
     {
         $data = $request->validated();
         $data['content'] ??= '';
@@ -50,24 +53,23 @@ class PageController extends Controller
         $page = Page::create($data);
         $page->syncTags($this->keywords($request->meta_keyword));
 
-        return redirect()
-            ->route('pages.index')
+        return to_route('pages.index')
             ->with('success', 'Page created successfully!');
     }
 
-    public function show(string $page)
+    public function show(string $page): RedirectResponse
     {
         $pageModel = Page::where('id', $page)->orWhere('slug', $page)->firstOrFail();
 
-        return redirect()->route('pages.edit', $pageModel);
+        return to_route('pages.edit', $pageModel);
     }
 
-    public function edit(Page $page)
+    public function edit(Page $page): Factory|View
     {
-        return view('backend.pages.edit', compact('page'));
+        return view('backend.pages.edit', ['page' => $page]);
     }
 
-    public function update(UpdatePageRequest $request, Page $page)
+    public function update(UpdatePageRequest $request, Page $page): RedirectResponse
     {
         $data = $request->validated();
         $data['content'] ??= '';
@@ -92,12 +94,11 @@ class PageController extends Controller
         $page->update($data);
         $page->syncTags($this->keywords($request->meta_keyword));
 
-        return redirect()
-            ->route('pages.index')
+        return to_route('pages.index')
             ->with('success', 'Page updated successfully!');
     }
 
-    public function destroy(Page $page)
+    public function destroy(Page $page): RedirectResponse
     {
         $page->delete();
 

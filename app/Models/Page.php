@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PageSchemaType;
+use Database\Factories\PageFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -13,6 +14,7 @@ class Page extends Model
 {
     public const RELATED_ITEMS_COUNT = 4;
 
+    /** @use HasFactory<PageFactory> */
     use HasFactory, HasTags;
 
     protected $fillable = [
@@ -50,7 +52,7 @@ class Page extends Model
     {
         parent::boot();
 
-        static::deleting(function ($page) {
+        static::deleting(function ($page): void {
             if ($page->image) {
                 Storage::disk('public')->delete(Str::after($page->image, 'storage/'));
             }

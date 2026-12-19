@@ -25,10 +25,10 @@ class HeadsetInquiryNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'פנייה חדשה – אוזניות אישיות',
             replyTo: [
                 new Address($this->email->email, $this->email->full_name),
             ],
+            subject: 'פנייה חדשה – אוזניות אישיות',
         );
     }
 

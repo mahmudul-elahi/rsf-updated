@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->string('category')->nullable()->after('heading');
             $table->string('summary')->nullable()->after('category');
             $table->json('gallery')->nullable()->after('description');
@@ -18,7 +18,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->dropColumn(['category', 'summary', 'gallery', 'faq']);
         });
     }

@@ -2,7 +2,7 @@
 
 use App\Models\Blog;
 
-it('keeps the editor formatting but drops scripts and unsafe links', function () {
+it('keeps the editor formatting but drops scripts and unsafe links', function (): void {
     $html = <<<'HTML'
         <h2>כותרת משנה</h2>
         <p onclick="steal()">פסקה עם <strong>הדגשה</strong> ו<a href="https://example.com/guide">קישור</a>.</p>
@@ -28,7 +28,7 @@ it('keeps the editor formatting but drops scripts and unsafe links', function ()
         ->not->toContain('<iframe');
 });
 
-it('shows a sanitized article on its page', function () {
+it('shows a sanitized article on its page', function (): void {
     $blog = Blog::factory()->create(['description' => '<p>תוכן <strong>מודגש</strong></p><img src="x" onerror="steal()">']);
 
     $this->get(route('blogs.show_detail', $blog))->assertOk()->assertSee('<strong>מודגש</strong>', false)->assertDontSee('onerror', false);

@@ -47,6 +47,11 @@ return new class extends Migration
     public function down(): void
     {
         $product = DB::table('products')->where('slug', self::PRODUCT_SLUG)->first();
+
+        if ($product === null) {
+            return;
+        }
+
         $gallery = json_decode($product->gallery ?? '[]', true) ?: [];
         $added = array_filter($gallery, fn (string $image): bool => str_contains($image, 'products/smartphone-visitors-'));
 

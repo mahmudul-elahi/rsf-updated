@@ -20,7 +20,7 @@ class ClientController extends Controller
     {
         $clients = Client::ordered()->get();
 
-        return view('backend.clients.index', compact('clients'));
+        return view('backend.clients.index', ['clients' => $clients]);
     }
 
     public function store(StoreClientRequest $request): RedirectResponse

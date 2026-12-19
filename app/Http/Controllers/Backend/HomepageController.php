@@ -12,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 
 class HomepageController extends Controller
 {
@@ -39,7 +40,7 @@ class HomepageController extends Controller
             ));
         }
 
-        $content['contact_fields'] = $content['contact_fields'] ?? [];
+        $content['contact_fields'] ??= [];
 
         $this->updateHeroImage($request);
 
@@ -63,9 +64,9 @@ class HomepageController extends Controller
         $newImage = null;
 
         if ($request->hasFile('hero_image')) {
-            $path = $this->storeUploadedImage->handle($request->file('hero_image'), 'settings', maxSide: HomepageContent::HERO_IMAGE_MAX_SIDE);
-
-            if ($path === false) {
+            try {
+                $path = $this->storeUploadedImage->handle($request->file('hero_image'), 'settings', maxSide: HomepageContent::HERO_IMAGE_MAX_SIDE);
+            } catch (RuntimeException) {
                 throw ValidationException::withMessages(['hero_image' => 'The image could not be saved. Please try again.']);
             }
 

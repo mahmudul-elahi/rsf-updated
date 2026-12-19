@@ -33,6 +33,4 @@ Route::livewire('products', 'pages::products.index')->name('products.all');
 Route::livewire('products/{product:slug}', 'pages::products.show')->name('products.show_detail');
 Route::livewire('pages/{page:slug}', 'pages::pages.show')->name('pages.show_detail');
 
-Route::get('/googlee4e113795df4f674.html', function () {
-    return 'google-site-verification: googlee4e113795df4f674.html';
-});
+Route::get('/googlee4e113795df4f674.html', fn (): string => 'google-site-verification: googlee4e113795df4f674.html');

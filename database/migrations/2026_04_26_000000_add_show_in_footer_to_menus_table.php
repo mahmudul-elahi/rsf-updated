@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('menus', function (Blueprint $table) {
+        Schema::table('menus', function (Blueprint $table): void {
             $table->boolean('show_in_footer')->default(false)->after('is_active');
         });
     }
 
     public function down(): void
     {
-        Schema::table('menus', function (Blueprint $table) {
+        Schema::table('menus', function (Blueprint $table): void {
             $table->dropColumn('show_in_footer');
         });
     }

@@ -7,11 +7,11 @@ use Spatie\LaravelPasskeys\Support\Config;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         $authenticatableClass = Config::getAuthenticatableModel();
 
-        Schema::create('passkeys', function (Blueprint $table) use ($authenticatableClass) {
+        Schema::create('passkeys', function (Blueprint $table) use ($authenticatableClass): void {
             $table->id();
 
             // The users table is MyISAM on the shared host, which has no foreign keys:

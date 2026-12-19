@@ -16,7 +16,7 @@ function articleInput(array $overrides = []): array
     ];
 }
 
-it('keeps drafts and scheduled articles off the article list and the sitemap', function () {
+it('keeps drafts and scheduled articles off the article list and the sitemap', function (): void {
     Blog::factory()->create(['heading' => 'מאמר שפורסם']);
     $draft = Blog::factory()->draft()->create(['heading' => 'טיוטה']);
     $scheduled = Blog::factory()->scheduled()->create(['heading' => 'מאמר מתוזמן']);
@@ -25,14 +25,14 @@ it('keeps drafts and scheduled articles off the article list and the sitemap', f
     $this->get(route('sitemap'))->assertOk()->assertDontSee(rawurlencode($draft->slug))->assertDontSee(rawurlencode($scheduled->slug));
 });
 
-it('hides a draft from visitors but lets the admin preview it', function () {
+it('hides a draft from visitors but lets the admin preview it', function (): void {
     $draft = Blog::factory()->draft()->create();
 
     $this->get(route('blogs.show_detail', $draft))->assertNotFound();
     $this->actingAs(admin())->get(route('blogs.show_detail', $draft))->assertOk()->assertSee($draft->heading);
 });
 
-it('shows a scheduled article from its publish day', function () {
+it('shows a scheduled article from its publish day', function (): void {
     $article = Blog::factory()->create(['published_at' => now()->addDays(3)->startOfDay()]);
 
     $this->get(route('blogs.show_detail', $article))->assertNotFound();
@@ -43,7 +43,7 @@ it('shows a scheduled article from its publish day', function () {
     $this->get(route('blogs.all'))->assertSee($article->heading);
 });
 
-it('leaves unpublished articles off author pages and related links', function () {
+it('leaves unpublished articles off author pages and related links', function (): void {
     $author = TeamMember::factory()->author()->create();
     Blog::factory()->draft()->create(['author_id' => $author->id, 'heading' => 'טיוטה של המחבר']);
     $draft = Blog::factory()->draft()->create(['heading' => 'טיוטה קשורה']);
@@ -53,7 +53,7 @@ it('leaves unpublished articles off author pages and related links', function ()
     $this->get(route('pages.show_detail', $page))->assertOk()->assertDontSee('טיוטה קשורה');
 });
 
-it('publishes a new article now when no date is chosen', function () {
+it('publishes a new article now when no date is chosen', function (): void {
     Storage::fake('public');
     $this->freezeSecond();
 
@@ -62,7 +62,7 @@ it('publishes a new article now when no date is chosen', function () {
     expect(Blog::sole()->published_at->equalTo(now()))->toBeTrue();
 });
 
-it('saves a new article as a draft or for a later day', function (array $input, ?string $expected) {
+it('saves a new article as a draft or for a later day', function (array $input, ?string $expected): void {
     Storage::fake('public');
 
     $this->actingAs(admin())->post(route('blogs.store'), articleInput($input))->assertSessionHasNoErrors();
@@ -73,7 +73,7 @@ it('saves a new article as a draft or for a later day', function (array $input, 
     'scheduled' => [['published_at' => '2030-01-01'], '2030-01-01 00:00:00'],
 ]);
 
-it('keeps the original publish time when an article is saved on the same day', function () {
+it('keeps the original publish time when an article is saved on the same day', function (): void {
     $article = Blog::factory()->create(['published_at' => '2026-03-05 14:22:00']);
 
     $this->actingAs(admin())->put(route('blogs.update', $article), [
@@ -86,7 +86,7 @@ it('keeps the original publish time when an article is saved on the same day', f
     expect($article->refresh()->published_at->toDateTimeString())->toBe('2026-03-05 14:22:00');
 });
 
-it('turns a published article back into a draft', function () {
+it('turns a published article back into a draft', function (): void {
     $article = Blog::factory()->create();
 
     $this->actingAs(admin())->put(route('blogs.update', $article), [
@@ -99,7 +99,7 @@ it('turns a published article back into a draft', function () {
     $this->actingAs(admin())->get(route('blogs.index'))->assertSee('Draft');
 });
 
-it('rejects a publish date that is not a date', function () {
+it('rejects a publish date that is not a date', function (): void {
     Storage::fake('public');
 
     $this->actingAs(admin())->post(route('blogs.store'), articleInput(['published_at' => 'soon']))->assertSessionHasErrors('published_at');

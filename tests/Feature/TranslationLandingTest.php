@@ -25,7 +25,7 @@ function submitTranslationForm(array $answers): Testable
     return Livewire::test('frontend.translation-inquiry-form')->set($answers)->call('submit');
 }
 
-it('renders the translation landing page', function () {
+it('renders the translation landing page', function (): void {
     $this->get(route('translate.index'))
         ->assertOk()
         ->assertSee('תרגום סימולטני בזמן אמת')
@@ -33,7 +33,7 @@ it('renders the translation landing page', function () {
         ->assertSeeLivewire('frontend.translation-inquiry-form');
 });
 
-it('renders configured social links in the footer', function () {
+it('renders configured social links in the footer', function (): void {
     View::share('settings', [
         'facebook_url' => 'https://facebook.com/rsfisrael',
         'instagram_url' => 'https://instagram.com/rsfisrael',
@@ -50,7 +50,7 @@ it('renders configured social links in the footer', function () {
         ->assertSee('https://x.com/rsfisrael', escape: false);
 });
 
-it('omits the social links block when no urls are configured', function () {
+it('omits the social links block when no urls are configured', function (): void {
     View::share('settings', []);
 
     $this->get(route('translate.index'))
@@ -58,7 +58,7 @@ it('omits the social links block when no urls are configured', function () {
         ->assertDontSee('foot-social');
 });
 
-it('stores a submission, composes the details and emails the team', function () {
+it('stores a submission, composes the details and emails the team', function (): void {
     Mail::fake();
 
     submitTranslationForm(validTranslatePayload())
@@ -77,7 +77,7 @@ it('stores a submission, composes the details and emails the team', function () 
     Mail::assertSent(TranslationInquiryNotification::class);
 });
 
-it('validates required fields', function () {
+it('validates required fields', function (): void {
     submitTranslationForm(['need_type' => ''])
         ->assertHasErrors([
             'full_name',
@@ -89,7 +89,7 @@ it('validates required fields', function () {
     expect(Email::count())->toBe(0);
 });
 
-it('rejects a need type outside the allowed list', function () {
+it('rejects a need type outside the allowed list', function (): void {
     submitTranslationForm(validTranslatePayload([
         'need_type' => 'משהו אחר לגמרי',
     ]))->assertHasErrors('need_type');
@@ -97,7 +97,7 @@ it('rejects a need type outside the allowed list', function () {
     expect(Email::count())->toBe(0);
 });
 
-it('stops a visitor after too many translation requests', function () {
+it('stops a visitor after too many translation requests', function (): void {
     Mail::fake();
     $answers = validTranslatePayload();
 

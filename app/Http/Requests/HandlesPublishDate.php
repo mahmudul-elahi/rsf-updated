@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 trait HandlesPublishDate
 {
@@ -21,7 +21,7 @@ trait HandlesPublishDate
      * When the article goes live: null keeps it as a draft, and a future day schedules it.
      * An empty date publishes now, and the same day as before keeps the original time.
      */
-    public function publishedAt(?Carbon $current = null): ?Carbon
+    public function publishedAt(?CarbonInterface $current = null): ?CarbonInterface
     {
         if ($this->boolean('is_draft')) {
             return null;

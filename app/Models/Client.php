@@ -45,7 +45,7 @@ class Client extends Model
     {
         parent::boot();
 
-        static::deleting(function ($client) {
+        static::deleting(function ($client): void {
             if ($client->logo) {
                 Storage::disk('public')->delete(Str::after($client->logo, 'storage/'));
             }

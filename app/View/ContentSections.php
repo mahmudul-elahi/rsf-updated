@@ -14,6 +14,6 @@ class ContentSections
         $parts = preg_split('/(?=<h2\b)/i', HeadingOutline::normalize($html)) ?: [];
         $intro = str_starts_with(strtolower($parts[0] ?? ''), '<h2') ? '' : (string) array_shift($parts);
 
-        return ['intro' => $intro, 'topics' => array_values($parts)];
+        return ['intro' => $intro, 'topics' => $parts];
     }
 }

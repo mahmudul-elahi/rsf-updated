@@ -18,7 +18,7 @@ return new class extends Migration
 
     public function up(): void
     {
-        Schema::table('pages', function (Blueprint $table) {
+        Schema::table('pages', function (Blueprint $table): void {
             $table->string('image')->nullable()->after('content');
             $table->string('schema_type')->default('WebPage')->after('meta_description');
         });
@@ -30,7 +30,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('pages', function (Blueprint $table) {
+        Schema::table('pages', function (Blueprint $table): void {
             $table->dropColumn(['image', 'schema_type']);
         });
     }

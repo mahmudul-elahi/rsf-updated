@@ -8,22 +8,22 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('pages', function (Blueprint $table) {
+        Schema::table('pages', function (Blueprint $table): void {
             $table->json('faq')->nullable()->after('content');
         });
 
-        Schema::table('blogs', function (Blueprint $table) {
+        Schema::table('blogs', function (Blueprint $table): void {
             $table->json('faq')->nullable()->after('description');
         });
     }
 
     public function down(): void
     {
-        Schema::table('pages', function (Blueprint $table) {
+        Schema::table('pages', function (Blueprint $table): void {
             $table->dropColumn('faq');
         });
 
-        Schema::table('blogs', function (Blueprint $table) {
+        Schema::table('blogs', function (Blueprint $table): void {
             $table->dropColumn('faq');
         });
     }

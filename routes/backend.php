@@ -18,7 +18,7 @@ use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\TeamMemberController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->group(function () {
+Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->group(function (): void {
     Route::get('dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
     Route::get('profile', [ProfileController::class, 'edit'])->name('admin.profile.edit');
@@ -53,7 +53,7 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::patch('messages/{email}/fav', [EmailController::class, 'fav'])
         ->name('messages.fav');
 
-    Route::controller(SettingController::class)->group(function () {
+    Route::controller(SettingController::class)->group(function (): void {
         Route::get('settings', 'index')->name('settings.index');
         Route::put('settings/update', 'update')->name('settings.update');
     });

@@ -127,7 +127,7 @@ class LlmsTxt
     private static function accessibility(): array
     {
         return Accessibility::query()->latest()->get()
-            ->map(fn (Accessibility $item): string => self::link($item->heading, route('accessibility.show_detail', $item), $item->meta_description ?: $item->description))
+            ->map(fn (Accessibility $item): string => self::link((string) $item->heading, route('accessibility.show_detail', $item), $item->meta_description ?: $item->description))
             ->all();
     }
 
@@ -172,6 +172,6 @@ class LlmsTxt
      */
     private static function text(string $text): string
     {
-        return trim(preg_replace('/\s+/u', ' ', str_replace(['[', ']'], ['(', ')'], html_entity_decode($text, ENT_QUOTES | ENT_HTML5))));
+        return trim((string) preg_replace('/\s+/u', ' ', str_replace(['[', ']'], ['(', ')'], html_entity_decode($text, ENT_QUOTES | ENT_HTML5))));
     }
 }

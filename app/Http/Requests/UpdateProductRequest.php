@@ -11,14 +11,6 @@ class UpdateProductRequest extends FormRequest
     use HandlesQuestions;
 
     /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return true;
-    }
-
-    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -26,19 +18,19 @@ class UpdateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:10240',
-            'heading' => 'required|string|max:255',
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:10240'],
+            'heading' => ['required', 'string', 'max:255'],
             'product_category_id' => ['nullable', 'integer', Rule::exists('product_categories', 'id')],
-            'summary' => 'nullable|string|max:255',
-            'gallery' => 'nullable|array|max:6',
-            'gallery.*' => 'image|mimes:jpg,jpeg,png,webp,gif|max:10240',
-            'remove_gallery' => 'nullable|array',
-            'remove_gallery.*' => 'string',
+            'summary' => ['nullable', 'string', 'max:255'],
+            'gallery' => ['nullable', 'array', 'max:6'],
+            'gallery.*' => ['image', 'mimes:jpg,jpeg,png,webp,gif', 'max:10240'],
+            'remove_gallery' => ['nullable', 'array'],
+            'remove_gallery.*' => ['string'],
             ...$this->questionRules(max: 3),
-            'description' => 'required|string',
-            'meta_title' => 'nullable|string|max:255',
-            'meta_description' => 'nullable|string',
-            'meta_keyword' => 'nullable|string',
+            'description' => ['required', 'string'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string'],
+            'meta_keyword' => ['nullable', 'string'],
         ];
     }
 }

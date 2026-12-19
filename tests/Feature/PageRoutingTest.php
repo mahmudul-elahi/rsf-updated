@@ -2,7 +2,7 @@
 
 use App\Models\Page;
 
-test('admin pages route redirects by slug or id to edit page', function () {
+test('admin pages route redirects by slug or id to edit page', function (): void {
     $admin = admin();
     $page = Page::factory()->create([
         'title' => 'הצהרת נגישות',
@@ -20,7 +20,7 @@ test('admin pages route redirects by slug or id to edit page', function () {
         ->assertRedirect(route('pages.edit', $page));
 });
 
-test('public page is accessible via frontend route', function () {
+test('public page is accessible via frontend route', function (): void {
     $page = Page::factory()->create([
         'title' => 'הצהרת נגישות',
         'slug' => 'הצהרת-נגישות',

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('accessibilities', function (Blueprint $table) {
+        Schema::create('accessibilities', function (Blueprint $table): void {
             $table->id();
             $table->text('title');
             $table->string('url')->nullable();

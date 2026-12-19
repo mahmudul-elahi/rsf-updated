@@ -7,11 +7,11 @@ use Illuminate\Support\Facades\Storage;
 
 beforeEach(fn () => Storage::fake('public'));
 
-it('hides the logo strip until a client is added', function () {
+it('hides the logo strip until a client is added', function (): void {
     $this->get(route('home'))->assertOk()->assertDontSee('client-logos', false);
 });
 
-it('adds a client and shows the logo on the homepage in order', function () {
+it('adds a client and shows the logo on the homepage in order', function (): void {
     Client::factory()->create(['name' => 'מוזיאון שני', 'sort_order' => 5]);
 
     $this->actingAs(admin())->post(route('clients.store'), [
@@ -26,7 +26,7 @@ it('adds a client and shows the logo on the homepage in order', function () {
     $this->get(route('home'))->assertSeeInOrder(['client-logos', 'alt="מוזיאון ראשון"', 'alt="מוזיאון שני"', 'home-overview'], false);
 });
 
-it('keeps the logo when only the name changes and removes the old file when it is replaced', function () {
+it('keeps the logo when only the name changes and removes the old file when it is replaced', function (): void {
     Storage::disk('public')->put('clients/old.png', 'old');
     $client = Client::factory()->create(['logo' => 'storage/clients/old.png']);
     $this->actingAs(admin());
@@ -38,7 +38,7 @@ it('keeps the logo when only the name changes and removes the old file when it i
     publicDisk()->assertMissing('clients/old.png')->assertExists(str_replace('storage/', '', $client->fresh()->logo));
 });
 
-it('deletes the logo file with the client', function () {
+it('deletes the logo file with the client', function (): void {
     Storage::disk('public')->put('clients/logo.png', 'logo');
     $client = Client::factory()->create(['logo' => 'storage/clients/logo.png']);
 
@@ -48,7 +48,7 @@ it('deletes the logo file with the client', function () {
     publicDisk()->assertMissing('clients/logo.png');
 });
 
-it('rejects an invalid logo and website', function () {
+it('rejects an invalid logo and website', function (): void {
     $this->actingAs(admin())->post(route('clients.store'), [
         'name' => 'מוזיאון',
         'logo' => UploadedFile::fake()->create('logo.pdf', 10, 'application/pdf'),
@@ -56,13 +56,13 @@ it('rejects an invalid logo and website', function () {
     ])->assertSessionHasErrors(['logo', 'website']);
 });
 
-it('lists the clients in the admin', function () {
+it('lists the clients in the admin', function (): void {
     Client::factory()->create(['name' => 'מוזיאון בדיקה']);
 
     $this->actingAs(admin())->get(route('clients.index'))->assertOk()->assertSee('מוזיאון בדיקה');
 });
 
-it('shows a client without a logo by name until a logo is uploaded', function () {
+it('shows a client without a logo by name until a logo is uploaded', function (): void {
     $this->actingAs(admin())->post(route('clients.store'), ['name' => 'בית בדיקה'])->assertSessionHasNoErrors();
 
     $client = Client::sole();
@@ -76,7 +76,7 @@ it('shows a client without a logo by name until a logo is uploaded', function ()
     $this->get(route('home'))->assertSee('alt="בית בדיקה"', false)->assertDontSee('client-name', false);
 });
 
-it('deletes a client without a logo', function () {
+it('deletes a client without a logo', function (): void {
     $client = Client::factory()->create(['logo' => null]);
 
     $this->actingAs(admin())->delete(route('clients.destroy', $client))->assertSessionHasNoErrors();
@@ -84,7 +84,7 @@ it('deletes a client without a logo', function () {
     expect(Client::count())->toBe(0);
 });
 
-it('adds the default clients once and keeps their edited details', function () {
+it('adds the default clients once and keeps their edited details', function (): void {
     $this->seed(ClientSeeder::class);
     $count = Client::count();
     Client::where('name', 'ראש הנקרה')->update(['sort_order' => 99]);

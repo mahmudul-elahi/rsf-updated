@@ -102,11 +102,6 @@ return new class extends Migration
     }
 
     /**
-     * The texts stay in place: by then RSF may have edited them.
-     */
-    public function down(): void {}
-
-    /**
      * One article had its keyword list saved as the description and its description saved as keywords.
      */
     private function swapMisplacedBlogFields(): void

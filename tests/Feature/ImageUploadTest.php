@@ -30,7 +30,7 @@ function detailedPhoto(string $name, int $width, int $height): UploadedFile
     return new UploadedFile($path, $name, test: true);
 }
 
-it('saves a large photo as a smaller webp image without changing its shape', function () {
+it('saves a large photo as a smaller webp image without changing its shape', function (): void {
     $photo = detailedPhoto('photo.png', 2000, 1000);
 
     $path = (new StoreUploadedImage)->handle($photo, 'products');
@@ -43,7 +43,7 @@ it('saves a large photo as a smaller webp image without changing its shape', fun
         ->and(publicDisk()->size($path))->toBeLessThan($photo->getSize());
 });
 
-it('does not enlarge a small photo', function () {
+it('does not enlarge a small photo', function (): void {
     $path = (new StoreUploadedImage)->handle(detailedPhoto('photo.jpg', 400, 320), 'blogs');
 
     [$width, $height] = getimagesize(publicDisk()->path($path));
@@ -51,7 +51,7 @@ it('does not enlarge a small photo', function () {
     expect([$width, $height])->toBe([400, 320]);
 });
 
-it('keeps files that should not be converted as they are', function (UploadedFile $file) {
+it('keeps files that should not be converted as they are', function (UploadedFile $file): void {
     $contents = $file->getContent();
 
     $path = (new StoreUploadedImage)->handle($file, 'clients');
@@ -64,7 +64,7 @@ it('keeps files that should not be converted as they are', function (UploadedFil
     'damaged photo' => fn () => UploadedFile::fake()->createWithContent('photo.png', substr(UploadedFile::fake()->image('photo.png', 50, 50)->getContent(), 0, 40)),
 ]);
 
-it('optimizes an image uploaded in the admin', function () {
+it('optimizes an image uploaded in the admin', function (): void {
     $this->actingAs(admin())
         ->post(route('clients.store'), ['name' => 'מוזיאון', 'logo' => detailedPhoto('logo.png', 800, 400)])
         ->assertSessionHasNoErrors();
@@ -75,7 +75,7 @@ it('optimizes an image uploaded in the admin', function () {
     publicDisk()->assertExists(str_replace('storage/', '', $logo));
 });
 
-it('saves the sharing image as jpg and leaves the browser icon unchanged', function () {
+it('saves the sharing image as jpg and leaves the browser icon unchanged', function (): void {
     $this->actingAs(admin())
         ->put(route('settings.update'), [
             'og_image' => detailedPhoto('share.png', 1200, 630),
@@ -87,7 +87,7 @@ it('saves the sharing image as jpg and leaves the browser icon unchanged', funct
         ->and(Setting::where('key', 'site_favicon')->value('value'))->toEndWith('.png');
 });
 
-it('accepts phone photos of up to 10 MB', function (int $kilobytes, bool $isAccepted) {
+it('accepts phone photos of up to 10 MB', function (int $kilobytes, bool $isAccepted): void {
     $response = $this->actingAs(admin())->post(route('clients.store'), [
         'name' => 'מוזיאון',
         'logo' => UploadedFile::fake()->image('photo.jpg', 50, 50)->size($kilobytes),

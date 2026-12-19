@@ -27,7 +27,7 @@ function submitHeadsetForm(array $answers): Testable
     return Livewire::test('frontend.headset-inquiry-form')->set($answers)->call('submit');
 }
 
-it('renders the landing page', function () {
+it('renders the landing page', function (): void {
     $this->get(route('headsets.index'))
         ->assertOk()
         ->assertSee('אוזניות אישיות')
@@ -35,7 +35,7 @@ it('renders the landing page', function () {
         ->assertSee(route('pages.show_detail', 'פרטיות'));
 });
 
-it('stores a submission, composes the answers and emails the team', function () {
+it('stores a submission, composes the answers and emails the team', function (): void {
     Mail::fake();
 
     submitHeadsetForm(validHeadsetPayload())
@@ -54,7 +54,7 @@ it('stores a submission, composes the answers and emails the team', function () 
     Mail::assertSent(HeadsetInquiryNotification::class);
 });
 
-it('caps the quantity label at 5000+', function () {
+it('caps the quantity label at 5000+', function (): void {
     Mail::fake();
 
     submitHeadsetForm(validHeadsetPayload(['quantity' => 6000]));
@@ -62,7 +62,7 @@ it('caps the quantity label at 5000+', function () {
     expect(Email::sole()->details)->toContain('כמות אוזניות: 5000+');
 });
 
-it('uses the free-text value when "other" is selected', function () {
+it('uses the free-text value when "other" is selected', function (): void {
     Mail::fake();
 
     submitHeadsetForm(validHeadsetPayload([
@@ -73,7 +73,7 @@ it('uses the free-text value when "other" is selected', function () {
     expect(Email::sole()->details)->toContain('סוג ארגון: עמותה');
 });
 
-it('requires the free-text value when "other" is selected', function () {
+it('requires the free-text value when "other" is selected', function (): void {
     submitHeadsetForm(validHeadsetPayload([
         'organization_type' => 'אחר',
         'organization_type_other' => '',
@@ -82,7 +82,7 @@ it('requires the free-text value when "other" is selected', function () {
     expect(Email::count())->toBe(0);
 });
 
-it('validates required fields and privacy consent', function () {
+it('validates required fields and privacy consent', function (): void {
     submitHeadsetForm(['quantity' => 0])
         ->assertHasErrors([
             'organization_type',
@@ -99,7 +99,7 @@ it('validates required fields and privacy consent', function () {
     expect(Email::count())->toBe(0);
 });
 
-it('rejects options outside the allowed list', function () {
+it('rejects options outside the allowed list', function (): void {
     submitHeadsetForm(validHeadsetPayload([
         'priority' => 'משהו אחר לגמרי',
     ]))->assertHasErrors('priority');
@@ -107,7 +107,7 @@ it('rejects options outside the allowed list', function () {
     expect(Email::count())->toBe(0);
 });
 
-it('stops a visitor after too many headset requests', function () {
+it('stops a visitor after too many headset requests', function (): void {
     Mail::fake();
     $answers = validHeadsetPayload();
 

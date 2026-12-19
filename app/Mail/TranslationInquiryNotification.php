@@ -25,10 +25,10 @@ class TranslationInquiryNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'פנייה חדשה – תרגום סימולטני',
             replyTo: [
                 new Address($this->email->email, $this->email->full_name),
             ],
+            subject: 'פנייה חדשה – תרגום סימולטני',
         );
     }
 

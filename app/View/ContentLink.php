@@ -5,6 +5,8 @@ namespace App\View;
 use App\Models\Blog;
 use App\Models\Page;
 use App\Models\Product;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
@@ -12,6 +14,11 @@ use Illuminate\Support\Str;
  */
 class ContentLink
 {
+    /**
+     * Each type's model, its title column, its public route and its group label in the admin.
+     *
+     * @var array<string, array{class-string<Product|Blog|Page>, string, string, string}>
+     */
     private const TYPES = [
         'product' => [Product::class, 'heading', 'products.show_detail', 'Products'],
         'blog' => [Blog::class, 'heading', 'blogs.show_detail', 'Articles'],
@@ -29,19 +36,25 @@ class ContentLink
         $items = collect($keys)
             ->groupBy(fn (string $key): string => Str::before($key, ':'))
             ->only(array_keys(self::TYPES))
-            ->flatMap(function ($keys, string $type): array {
-                [$model, $title, $route] = self::TYPES[$type];
+            ->flatMap(function (Collection $keys, string $type): array {
+                [, $title, $route] = self::TYPES[$type];
 
-                return $model::query()
-                    ->when($model === Blog::class, fn ($query) => $query->published())
+                /** @var class-string<Product|Blog|Page> $model */
+                $model = self::TYPES[$type][0];
+
+                $query = $model === Blog::class ? Blog::query()->published() : $model::query();
+
+                return $query
                     ->findMany($keys->map(fn (string $key): string => Str::after($key, ':')))
-                    ->mapWithKeys(fn ($item): array => ["{$type}:{$item->id}" => [
-                        'title' => $item->{$title},
+                    ->mapWithKeys(fn (Product|Blog|Page $item): array => ["{$type}:{$item->id}" => [
+                        'title' => (string) $item->getAttribute($title),
                         'url' => $item instanceof Page ? $item->url() : route($route, $item),
                         'image' => $item->image,
                     ]])
                     ->all();
             });
+
+        /** @var Collection<string, array{title: string, url: string, image: string|null}> $items */
 
         return collect($keys)->map(fn (string $key): ?array => $items->get($key))->filter()->values()->all();
     }
@@ -58,13 +71,16 @@ class ContentLink
         $options = [];
 
         foreach ($types as $type) {
-            [$model, $title, , $label] = self::TYPES[$type];
+            [, $title, , $label] = self::TYPES[$type];
+
+            /** @var class-string<Product|Blog|Page> $model */
+            $model = self::TYPES[$type][0];
 
             $options[$label] = $model::query()
-                ->when($type === 'page', fn ($query) => $query->whereNull('redirect_to')->whereKeyNot($except?->id))
+                ->when($type === 'page', fn (Builder $query) => $query->whereNull('redirect_to')->whereKeyNot($except?->id))
                 ->latest()
                 ->get(['id', $title])
-                ->mapWithKeys(fn ($item): array => ["{$type}:{$item->id}" => $item->{$title}])
+                ->mapWithKeys(fn (Product|Blog|Page $item): array => ["{$type}:{$item->id}" => (string) $item->getAttribute($title)])
                 ->all();
         }
 

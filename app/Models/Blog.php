@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\BlogFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +14,7 @@ use Spatie\Tags\HasTags;
 
 class Blog extends Model
 {
+    /** @use HasFactory<BlogFactory> */
     use HasFactory, HasTags;
 
     protected $fillable = [
@@ -81,7 +83,7 @@ class Blog extends Model
     {
         parent::boot();
 
-        static::deleting(function ($blog) {
+        static::deleting(function ($blog): void {
             if ($blog->image) {
                 Storage::disk('public')->delete(Str::after($blog->image, 'storage/'));
             }

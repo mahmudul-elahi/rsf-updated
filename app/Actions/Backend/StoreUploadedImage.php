@@ -5,6 +5,7 @@ namespace App\Actions\Backend;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Image\ImageException;
 use Illuminate\Support\Facades\Image;
+use RuntimeException;
 
 /**
  * Saves an uploaded image on the public disk, made smaller for the website when possible.
@@ -20,15 +21,17 @@ class StoreUploadedImage
     private const MEMORY_LIMIT = '512M';
 
     /**
-     * @param  int  $maxSide  The longest side the saved image may have, in pixels
-     * @return string|false The path on the public disk
+     * @param  int<1, max>  $maxSide  The longest side the saved image may have, in pixels
+     * @return string The path on the public disk
+     *
+     * @throws RuntimeException When the disk refuses the file
      */
-    public function handle(UploadedFile $file, string $directory, string $format = 'webp', int $maxSide = self::MAX_SIDE): string|false
+    public function handle(UploadedFile $file, string $directory, string $format = 'webp', int $maxSide = self::MAX_SIDE): string
     {
         $size = $this->photoSize($file);
 
         if ($size === null) {
-            return $file->store($directory, 'public');
+            return $this->stored($file->store($directory, 'public'));
         }
 
         $this->allowEnoughMemory();
@@ -43,12 +46,20 @@ class StoreUploadedImage
         } catch (ImageException $exception) {
             report($exception);
 
-            return $file->store($directory, 'public');
+            return $this->stored($file->store($directory, 'public'));
         }
 
-        return $isSmaller || max($size) > $maxSide
+        return $this->stored($isSmaller || max($size) > $maxSide
             ? $image->store($directory, 'public')
-            : $file->store($directory, 'public');
+            : $file->store($directory, 'public'));
+    }
+
+    /**
+     * Laravel's store() answers false instead of throwing when the disk cannot write the file.
+     */
+    private function stored(string|false $path): string
+    {
+        return $path !== false ? $path : throw new RuntimeException('The uploaded image could not be saved.');
     }
 
     /**
@@ -72,7 +83,7 @@ class StoreUploadedImage
 
     private function allowEnoughMemory(): void
     {
-        $limit = ini_parse_quantity((string) ini_get('memory_limit'));
+        $limit = ini_parse_quantity(ini_get('memory_limit'));
 
         if ($limit > 0 && $limit < ini_parse_quantity(self::MEMORY_LIMIT)) {
             ini_set('memory_limit', self::MEMORY_LIMIT);

@@ -36,7 +36,7 @@ class Email extends Model
     /**
      * Messages that have been in the trash longer than TRASH_DAYS.
      *
-     * @return Builder<static>
+     * @return Builder<Email>
      */
     public function prunable(): Builder
     {

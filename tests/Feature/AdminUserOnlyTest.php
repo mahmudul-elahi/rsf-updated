@@ -6,14 +6,14 @@ use Database\Seeders\RoleAndSuperAdminSeeder;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
-test('system only defines the admin role', function () {
+test('system only defines the admin role', function (): void {
     $cases = UserRole::cases();
 
     expect($cases)->toHaveCount(1)
         ->and($cases[0]->value)->toBe('admin');
 });
 
-test('seeder creates only one user with role admin and no other users', function () {
+test('seeder creates only one user with role admin and no other users', function (): void {
     $this->seed(RoleAndSuperAdminSeeder::class);
 
     // Only one role exists in the database
@@ -30,13 +30,13 @@ test('seeder creates only one user with role admin and no other users', function
         ->and($admin->roles)->toHaveCount(1);
 });
 
-test('seeder gives the admin a random password outside a local copy', function () {
+test('seeder gives the admin a random password outside a local copy', function (): void {
     $this->seed(RoleAndSuperAdminSeeder::class);
 
     expect(Hash::check('12345678', User::sole()->password))->toBeFalse();
 });
 
-test('admin can access backend dashboard', function () {
+test('admin can access backend dashboard', function (): void {
     $admin = admin();
 
     $response = $this
@@ -46,7 +46,7 @@ test('admin can access backend dashboard', function () {
     $response->assertOk();
 });
 
-test('unauthenticated or non admin user cannot access backend dashboard', function () {
+test('unauthenticated or non admin user cannot access backend dashboard', function (): void {
     // Unauthenticated
     $this->get(route('dashboard'))->assertRedirect(route('login'));
 

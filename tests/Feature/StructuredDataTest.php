@@ -20,7 +20,7 @@ function schemaNodes(string $html): Collection
         ->keyBy('@type');
 }
 
-it('describes the organization and website on every public page', function (string $route) {
+it('describes the organization and website on every public page', function (string $route): void {
     Setting::create(['key' => 'contact_phone', 'value' => '054-4697447']);
     Setting::create(['key' => 'facebook_url', 'value' => 'https://www.facebook.com/rsf']);
     Setting::create(['key' => 'linkedin_url', 'value' => 'https://www.linkedin.com/in/someone/']);
@@ -34,7 +34,7 @@ it('describes the organization and website on every public page', function (stri
         ->and($nodes['WebSite']['publisher']['@id'])->toBe($nodes['Organization']['@id']);
 })->with(['home', 'contact.index', 'translate.index']);
 
-it('gives the organization the city from the settings and the country it serves', function () {
+it('gives the organization the city from the settings and the country it serves', function (): void {
     Setting::create(['key' => 'contact_address', 'value' => 'Tel Aviv']);
 
     $organization = schemaNodes($this->get(route('home'))->assertOk()->getContent())['Organization'];
@@ -43,7 +43,7 @@ it('gives the organization the city from the settings and the country it serves'
         ->and($organization['areaServed']['name'])->toBe('Israel');
 });
 
-it('names the company the same way in the title, link preview, and structured data', function (string $route) {
+it('names the company the same way in the title, link preview, and structured data', function (string $route): void {
     Setting::create(['key' => 'site_name', 'value' => 'RSF Test']);
     Setting::create(['key' => 'seo_title', 'value' => 'כותרת לחיפוש']);
 
@@ -58,7 +58,7 @@ it('names the company the same way in the title, link preview, and structured da
         ->and($nodes['WebSite'])->name->toBe('RSF Test')->not->toHaveKey('alternateName');
 })->with(['home', 'contact.index', 'translate.index']);
 
-it('uses the matching type on listing, contact, and landing pages', function (string $route, string $type) {
+it('uses the matching type on listing, contact, and landing pages', function (string $route, string $type): void {
     expect(schemaNodes($this->get(route($route))->getContent()))->toHaveKey($type);
 })->with([
     ['home', 'WebPage'],
@@ -71,7 +71,7 @@ it('uses the matching type on listing, contact, and landing pages', function (st
     ['translate.index', 'WebPage'],
 ]);
 
-it('describes a product without inventing a price and lists its breadcrumbs', function () {
+it('describes a product without inventing a price and lists its breadcrumbs', function (): void {
     $product = Product::create([
         'image' => 'storage/products/look.png',
         'heading' => 'מיני טבלט </script> "LOOK"',
@@ -88,7 +88,7 @@ it('describes a product without inventing a price and lists its breadcrumbs', fu
         ->and(array_column($nodes['BreadcrumbList']['itemListElement'], 'name'))->toBe(['דף הבית', 'מוצרים', $product->heading]);
 });
 
-it('describes articles and projects and credits the company', function () {
+it('describes articles and projects and credits the company', function (): void {
     $blog = Blog::factory()->create(['meta_description' => 'תיאור המאמר']);
     $project = Project::factory()->create();
 
@@ -103,7 +103,7 @@ it('describes articles and projects and credits the company', function () {
         ->and($work['CreativeWork']['name'])->toBe($project->title);
 });
 
-it('builds FAQ data from question headings and their answers', function () {
+it('builds FAQ data from question headings and their answers', function (): void {
     $page = Page::factory()->create([
         'schema_type' => PageSchemaType::FAQ,
         'content' => '<h2>מבוא</h2><p>פתיחה</p><h3>מה זה אודיו גייד?</h3><p>מדריך קולי&nbsp;למבקרים.</p><ul><li>ידני</li><li>אוטומטי</li></ul><h3>שאלה ללא תשובה?</h3>',
@@ -118,7 +118,7 @@ it('builds FAQ data from question headings and their answers', function () {
     ]]);
 });
 
-it('uses the type selected for an editable page', function (PageSchemaType $type, string $content, string $node, ?string $mainEntity) {
+it('uses the type selected for an editable page', function (PageSchemaType $type, string $content, string $node, ?string $mainEntity): void {
     $page = Page::factory()->create(['schema_type' => $type, 'content' => $content]);
 
     $nodes = schemaNodes($this->get($page->url())->getContent());
