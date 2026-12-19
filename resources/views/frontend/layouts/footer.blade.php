@@ -114,7 +114,7 @@
                            @endforeach
                        @endforelse
                        <li>
-                           <button type="button" class="bg-transparent border-0 p-0 text-reset footer-cookie-settings" x-data
+                           <button type="button" class="bg-transparent border-0 p-0 footer-cookie-settings" x-data
                                x-on:click="$dispatch('open-cookie-settings')">הגדרות עוגיות</button>
                        </li>
                    </ul>
