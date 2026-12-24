@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Blog;
 use App\Models\Product;
 use App\View\ContentSections;
 use App\View\Excerpt;
@@ -28,6 +29,22 @@ new class extends Component
             ->whereKeyNot($this->product->getKey())
             ->when($this->product->product_category_id, fn ($query, int $categoryId) => $query->orderByRaw('product_category_id = ? desc', [$categoryId]))
             ->latest()
+            ->take(3)
+            ->get();
+    }
+
+    /**
+     * Articles that suggest this product.
+     *
+     * @return Collection<int, Blog>
+     */
+    #[Computed]
+    public function articles(): Collection
+    {
+        return Blog::query()
+            ->published()
+            ->whereJsonContains('related_items', 'product:'.$this->product->getKey())
+            ->latest('published_at')
             ->take(3)
             ->get();
     }
@@ -65,6 +82,10 @@ new class extends Component
                     <li class="breadcrumb-divider" aria-hidden="true"></li>
                     <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('products.all') }}" wire:navigate>מוצרים</a></li>
                     <li class="breadcrumb-divider" aria-hidden="true"></li>
+                    @if ($product->category)
+                        <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('products.all') }}#category-{{ $product->category->id }}">{{ $product->category->name }}</a></li>
+                        <li class="breadcrumb-divider" aria-hidden="true"></li>
+                    @endif
                     <li class="breadcrumb-item active" aria-current="page">{{ $product->heading }}</li>
                 </ol>
             </nav>
@@ -122,4 +143,12 @@ new class extends Component
             </div>
         </section>
     @endif
+
+    <x-frontend.content-cards title="מאמרים בנושא" :more-url="route('blogs.all')" more-label="לכל המאמרים"
+        :items="$this->articles->map(fn (Blog $article): array => [
+            'title' => $article->heading,
+            'url' => route('blogs.show_detail', $article),
+            'image' => $article->image,
+            'text' => $article->meta_description ?: Excerpt::fromHtml($article->description, 110),
+        ])->all()" />
 </div>

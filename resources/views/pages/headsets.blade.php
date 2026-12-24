@@ -12,7 +12,7 @@ new class extends Component
     {
         $description = 'אוזניות אישיות לכל צורך, כמות ותקציב – מפתרון חסכוני לחלוקה רחבה ועד אוזניות איכותיות לשימוש קבוע. מלאו שאלון קצר וקבלו התאמה והצעת מחיר.';
 
-        return $this->view()->title('אוזניות אישיות – התאמת פתרון')->layoutData([
+        return $this->view()->title('אוזניות אישיות לכנסים, להדרכות ולמוזיאונים')->layoutData([
             'socialTitle' => 'אוזניות אישיות | '.SiteSettings::siteName(),
             'description' => $description,
             'keywords' => 'אוזניות אישיות, אוזניות לכנסים, אוזניות חד פעמיות, אוזניות למוזיאונים',

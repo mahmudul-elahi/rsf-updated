@@ -3,8 +3,11 @@
 use App\Models\Accessibility;
 use App\View\Excerpt;
 use App\View\ImageSize;
+use App\View\NextInLine;
 use App\View\StructuredData;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -12,6 +15,15 @@ new class extends Component
 {
     #[Locked]
     public Accessibility $accessibility;
+
+    /**
+     * @return Collection<int, Accessibility>
+     */
+    #[Computed]
+    public function otherArticles(): Collection
+    {
+        return NextInLine::after(Accessibility::query()->latest()->orderByDesc('id'), $this->accessibility);
+    }
 
     public function render(): View
     {
@@ -56,4 +68,12 @@ new class extends Component
             </div>
         </div>
     </section>
+
+    <x-frontend.content-cards title="עוד בנושא נגישות" :more-url="route('accessibility.index')" more-label="לכל פתרונות הנגישות"
+        :items="$this->otherArticles->map(fn (Accessibility $article): array => [
+            'title' => (string) $article->heading,
+            'url' => route('accessibility.show_detail', $article),
+            'image' => $article->image,
+            'text' => $article->meta_description ?: Excerpt::fromHtml($article->description, 110),
+        ])->all()" />
 </div>

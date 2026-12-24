@@ -29,7 +29,7 @@ class ContentLink
      * Items that were deleted since, and articles visitors cannot see yet, are left out.
      *
      * @param  array<int, string>  $keys
-     * @return array<int, array{title: string, url: string, image: string|null}>
+     * @return array<int, array{title: string, url: string, image: string|null, text: string}>
      */
     public static function resolve(array $keys): array
     {
@@ -50,11 +50,12 @@ class ContentLink
                         'title' => (string) $item->getAttribute($title),
                         'url' => $item instanceof Page ? $item->url() : route($route, $item),
                         'image' => $item->image,
+                        'text' => (string) ($item instanceof Product ? ($item->summary ?: $item->meta_description) : $item->meta_description),
                     ]])
                     ->all();
             });
 
-        /** @var Collection<string, array{title: string, url: string, image: string|null}> $items */
+        /** @var Collection<string, array{title: string, url: string, image: string|null, text: string}> $items */
 
         return collect($keys)->map(fn (string $key): ?array => $items->get($key))->filter()->values()->all();
     }

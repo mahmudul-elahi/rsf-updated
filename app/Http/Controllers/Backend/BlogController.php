@@ -39,6 +39,10 @@ class BlogController extends Controller
     {
         $data = $request->validated();
 
+        if (isset($data['related_items'])) {
+            $data['related_items'] = array_values(array_unique(array_filter($data['related_items'])));
+        }
+
         $data['faq'] = $request->questions();
         $data['published_at'] = $request->publishedAt();
         $data['slug'] = $this->generateUniqueSlug->handle(Blog::class, $request->heading, 'blog');
@@ -71,6 +75,10 @@ class BlogController extends Controller
     public function update(UpdateBlogRequest $request, Blog $blog): RedirectResponse
     {
         $data = $request->validated();
+
+        if (isset($data['related_items'])) {
+            $data['related_items'] = array_values(array_unique(array_filter($data['related_items'])));
+        }
 
         if ($request->has('faq')) {
             $data['faq'] = $request->questions();

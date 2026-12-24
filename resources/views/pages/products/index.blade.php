@@ -4,6 +4,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\View\Excerpt;
 use App\View\ImageSize;
+use App\View\PageTitle;
 use App\View\SiteSettings;
 use App\View\StructuredData;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -72,11 +73,11 @@ new class extends Component
 
     public function render(): View
     {
-        $description = 'גלו את מגוון המוצרים שלנו לשמע, תרגום ומולטימדיה עבור מוזיאונים, אתרי תיירות וכנסים.';
+        $description = 'מדריכים קוליים, נגנים עם אוזניות מובנות, טאבלטים, פתרונות לסמארטפון, אוזניות ורמקולים כיווניים למוזיאונים, לאתרי תיירות ולמרכזי מבקרים.';
 
-        return $this->view()->title('המוצרים שלנו')->layoutData([
+        return $this->view()->title(PageTitle::numbered('המוצרים שלנו | מערכות הדרכה קולית ואוזניות למוזיאונים', $this->getPage()))->layoutData([
             'socialTitle' => 'המוצרים שלנו | '.SiteSettings::siteName(),
-            'description' => $description,
+            'description' => PageTitle::numbered($description, $this->getPage()),
             'keywords' => 'מערכות הדרכה קולית, מדריך קולי למוזיאונים, אוזניות למערכות הדרכה',
             'schema' => [
                 StructuredData::webPage('מוצרים', $description, 'CollectionPage', [
@@ -111,8 +112,11 @@ new class extends Component
             <div wire:loading.class="opacity-50" wire:target="search">
                 <div class="products-results">
                     @forelse ($this->products->groupBy('product_category_id') as $categoryId => $products)
-                        <section class="products-group" wire:key="group-{{ $categoryId ?: 'other' }}">
+                        <section class="products-group" id="category-{{ $categoryId ?: 'other' }}" wire:key="group-{{ $categoryId ?: 'other' }}">
                             <h2>{{ $products->first()->category?->name ?? 'פתרונות נוספים' }}</h2>
+                            @if (filled($products->first()->category?->description))
+                                <p class="products-group-intro">{{ $products->first()->category->description }}</p>
+                            @endif
                             <ul class="list-unstyled m-0">
                                 @foreach ($products as $product)
                                     <li class="products-item" wire:key="product-{{ $product->id }}">

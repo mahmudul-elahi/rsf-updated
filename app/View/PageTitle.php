@@ -14,6 +14,14 @@ class PageTitle
 
     private const string SEPARATOR = ' | ';
 
+    /**
+     * Pages 2 and up of a list name their number, so search engines do not see the same title and description twice.
+     */
+    public static function numbered(string $text, int $page): string
+    {
+        return $page > 1 ? "{$text} – עמוד {$page}" : $text;
+    }
+
     public static function for(?string $title, string $siteName): string
     {
         $title = trim((string) $title);

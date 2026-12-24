@@ -3,6 +3,7 @@
 use App\Models\Blog;
 use App\View\Excerpt;
 use App\View\ImageSize;
+use App\View\PageTitle;
 use App\View\SiteSettings;
 use App\View\StructuredData;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -45,11 +46,11 @@ new class extends Component
 
     public function render(): View
     {
-        $description = 'מאמרים, טיפים ועדכונים בתחום פתרונות שמע, תרגום ומולטימדיה לאירועים ומוזיאונים.';
+        $description = 'מאמרים ומדריכים על הדרכה קולית, אודיו גייד, נגישות ותרגום סימולטני: איך בוחרים פתרון, כמה זה עולה ומה עובד במוזיאונים ובכנסים.';
 
-        return $this->view()->title('בלוג')->layoutData([
+        return $this->view()->title(PageTitle::numbered('בלוג | הדרכה קולית, אודיו גייד ותרגום סימולטני', $this->getPage()))->layoutData([
             'socialTitle' => 'בלוג | '.SiteSettings::siteName(),
-            'description' => $description,
+            'description' => PageTitle::numbered($description, $this->getPage()),
             'keywords' => 'מאמרים על הדרכה קולית, אודיו גייד, תרגום סימולטני',
             'schema' => [
                 StructuredData::webPage('בלוג', $description, 'CollectionPage'),

@@ -11,12 +11,12 @@ new class extends Component
     public function render(): View
     {
         $settings = SiteSettings::all();
-        $description = 'צרו איתנו קשר לקבלת מידע על פתרונות שמע, תרגום ומולטימדיה לאירועים, מוזיאונים ואתרי תיירות.';
+        $description = 'צרו קשר עם RSF Israel AV לייעוץ ללא עלות על הדרכה קולית, אודיו גייד, תרגום סימולטני והשכרת מערכות למוזיאונים, לאתרי תיירות ולכנסים.';
 
         return $this->view([
             'settings' => $settings,
             'homepage' => HomepageContent::from($settings),
-        ])->title('צור קשר')->layoutData([
+        ])->title('צור קשר | הדרכה קולית ותרגום סימולטני')->layoutData([
             'socialTitle' => 'צור קשר | '.SiteSettings::siteName(),
             'description' => $description,
             'keywords' => 'צור קשר RSF Israel, ייעוץ להדרכה קולית, מערכות הדרכה למוזיאונים',

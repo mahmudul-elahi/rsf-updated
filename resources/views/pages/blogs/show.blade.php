@@ -2,10 +2,13 @@
 
 use App\Enums\UserRole;
 use App\Models\Blog;
+use App\View\ContentLink;
 use App\View\Excerpt;
 use App\View\ImageSize;
+use App\View\NextInLine;
 use App\View\StructuredData;
 use Illuminate\Contracts\View\View;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -20,6 +23,21 @@ new class extends Component
     public function mount(): void
     {
         abort_unless($this->blog->isPublished() || auth()->user()?->hasRole(UserRole::ADMIN->value), 404);
+    }
+
+    /**
+     * The items chosen in the admin, or the next articles when none were chosen.
+     *
+     * @return array<int, array{title: string, url: string, image: ?string, text: string}>
+     */
+    #[Computed]
+    public function relatedItems(): array
+    {
+        return ContentLink::resolve($this->blog->related_items ?? []) ?: ContentLink::resolve(
+            NextInLine::after(Blog::query()->published()->latest('published_at')->orderByDesc('id'), $this->blog)
+                ->map(fn (Blog $blog): string => "blog:{$blog->id}")
+                ->all(),
+        );
     }
 
     public function render(): View
@@ -81,4 +99,6 @@ new class extends Component
     </section>
 
     <x-frontend.faq title="שאלות נוספות בנושא" :items="$blog->faq ?? []" />
+
+    <x-frontend.content-cards title="עוד בנושא" :more-url="route('blogs.all')" more-label="לכל המאמרים" :items="$this->relatedItems" />
 </div>

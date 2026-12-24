@@ -14,6 +14,8 @@ use Spatie\Tags\HasTags;
 
 class Blog extends Model
 {
+    public const RELATED_ITEMS_COUNT = 3;
+
     /** @use HasFactory<BlogFactory> */
     use HasFactory, HasTags;
 
@@ -23,6 +25,7 @@ class Blog extends Model
         'heading',
         'description',
         'faq',
+        'related_items',
         'client_website',
         'meta_title',
         'meta_description',
@@ -37,6 +40,7 @@ class Blog extends Model
     {
         return [
             'faq' => 'array',
+            'related_items' => 'array',
             'published_at' => 'datetime',
         ];
     }

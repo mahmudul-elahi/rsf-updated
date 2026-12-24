@@ -3,6 +3,7 @@
 use App\Models\Project;
 use App\View\Excerpt;
 use App\View\ImageSize;
+use App\View\PageTitle;
 use App\View\SiteSettings;
 use App\View\StructuredData;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -51,11 +52,11 @@ new class extends Component
 
     public function render(): View
     {
-        $description = 'פרויקטים שביצענו עבור מוזיאונים, אתרי תיירות וכנסים – פתרונות שמע, תרגום ומולטימדיה בפועל.';
+        $description = 'פרויקטים של מדריך קולי, סיור מולטימדיה והנגשה שביצענו במוזיאונים, באתרי תיירות ובמרכזי מבקרים בישראל, ממצדה וראש הנקרה ועד נמל קיסריה.';
 
-        return $this->view()->title('הפרויקטים שלנו')->layoutData([
+        return $this->view()->title(PageTitle::numbered('הפרויקטים שלנו | מדריך קולי במוזיאונים ובאתרי תיירות', $this->getPage()))->layoutData([
             'socialTitle' => 'הפרויקטים שלנו | '.SiteSettings::siteName(),
-            'description' => $description,
+            'description' => PageTitle::numbered($description, $this->getPage()),
             'keywords' => 'פרויקטים של הדרכה קולית, מדריך קולי למוזיאונים, סיור קולי',
             'schema' => [
                 StructuredData::webPage('פרויקטים', $description, 'CollectionPage'),
@@ -95,7 +96,7 @@ new class extends Component
                                     <h2>{{ $project->title }}</h2>
                                     <p>{{ Excerpt::fromHtml($project->description, 150, '...') }}</p>
                                     <div class="text-center md:text-start">
-                                        <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
+                                        <a href="{{ route('projects.show_detail', $project) }}" class="button button-primary" aria-label="פרטי הפרויקט: {{ $project->title }}" wire:navigate>פרטי הפרויקט <i class="bi bi-arrow-left-short" aria-hidden="true"></i></a>
                                     </div>
                                 </div>
                                 <div class="md:col-5 order-1 {{ $isEven ? 'md:order-1' : 'md:order-2' }}">

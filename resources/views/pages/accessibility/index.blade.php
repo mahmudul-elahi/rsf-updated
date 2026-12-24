@@ -47,7 +47,7 @@ new class extends Component
     public function render(): View
     {
         $content = $this->content();
-        $description = Str::limit(implode(' ', $content['intro']), 160);
+        $description = Excerpt::fromHtml(e(implode(' ', $content['intro'])), 155);
 
         return $this->view([
             'content' => $content,

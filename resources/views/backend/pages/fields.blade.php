@@ -1,27 +1,10 @@
-<fieldset class="mb-3">
-    <legend class="form-label fs-6">Products and articles beside the text</legend>
-    @php($relatedOptions = \App\View\ContentLink::options(['product', 'blog']))
-    <div class="row g-2">
-        @for ($i = 0; $i < \App\Models\Page::RELATED_ITEMS_COUNT; $i++)
-            <div class="col-md-6">
-                <select name="related_items[]" class="form-select" aria-label="Related item {{ $i + 1 }}">
-                    <option value="">None</option>
-                    @foreach ($relatedOptions as $group => $options)
-                        <optgroup label="{{ $group }}">
-                            @foreach ($options as $key => $title)
-                                <option value="{{ $key }}" @selected(old("related_items.$i", $page?->related_items[$i] ?? '') === $key)>{{ $title }}</option>
-                            @endforeach
-                        </optgroup>
-                    @endforeach
-                </select>
-            </div>
-        @endfor
-    </div>
-    <small class="form-text text-muted">Each is shown with its image and links to its page.</small>
-    @error('related_items.*')
-        <div class="text-danger">{{ $message }}</div>
-    @enderror
-</fieldset>
+@include('backend.includes.related-items', [
+    'legend' => 'Products and articles beside the text',
+    'hint' => 'Each is shown with its image and links to its page.',
+    'types' => ['product', 'blog'],
+    'count' => \App\Models\Page::RELATED_ITEMS_COUNT,
+    'selected' => $page?->related_items,
+])
 
 <div class="form-check mb-3">
     <input type="hidden" name="show_contact" value="0">

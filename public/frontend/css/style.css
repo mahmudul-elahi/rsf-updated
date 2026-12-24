@@ -3176,6 +3176,15 @@ input[dir="ltr"] {
     content: "";
 }
 
+.products-group {
+    scroll-margin-top: 140px;
+}
+
+.products-group-intro {
+    max-width: 75ch;
+    margin: -12px 0 28px;
+}
+
 .products-group .products-item {
     margin-bottom: 24px;
     padding: 40px 48px;

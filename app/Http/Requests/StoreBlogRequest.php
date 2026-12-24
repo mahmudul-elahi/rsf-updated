@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Blog;
+use App\View\ContentLink;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -21,6 +23,8 @@ class StoreBlogRequest extends FormRequest
             'heading' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'client_website' => ['nullable', 'url', 'max:255'],
+            'related_items' => ['sometimes', 'array', 'max:'.Blog::RELATED_ITEMS_COUNT],
+            'related_items.*' => ['nullable', Rule::in(ContentLink::keys(['product', 'blog', 'page']))],
             ...$this->questionRules(max: 3),
             ...$this->publishRules(),
             'meta_title' => ['nullable', 'string', 'max:255'],

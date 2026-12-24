@@ -101,6 +101,14 @@
                 'hint' => 'Optional. Shown at the end of the article.',
             ])
 
+            @include('backend.includes.related-items', [
+                'legend' => 'Related items below the article',
+                'hint' => 'Links to other pages help visitors and search engines. When none are chosen, the next articles are shown.',
+                'types' => ['product', 'blog', 'page'],
+                'count' => \App\Models\Blog::RELATED_ITEMS_COUNT,
+                'selected' => $blog->related_items,
+            ])
+
             <div class="mb-3">
                 <label class="form-label">Meta Title</label>
                 <input type="text" name="meta_title" class="form-control @error('meta_title') is-invalid @enderror"

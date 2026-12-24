@@ -3,6 +3,7 @@
 use App\Models\Project;
 use App\View\Excerpt;
 use App\View\ImageSize;
+use App\View\NextInLine;
 use App\View\StructuredData;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
@@ -21,7 +22,7 @@ new class extends Component
     #[Computed]
     public function otherProjects(): Collection
     {
-        return Project::query()->whereKeyNot($this->project->getKey())->latest()->take(3)->get();
+        return NextInLine::after(Project::query()->latest()->orderByDesc('id'), $this->project);
     }
 
     public function render(): View

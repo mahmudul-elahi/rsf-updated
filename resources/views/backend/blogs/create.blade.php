@@ -92,6 +92,14 @@
                 'hint' => 'Optional. Shown at the end of the article.',
             ])
 
+            @include('backend.includes.related-items', [
+                'legend' => 'Related items below the article',
+                'hint' => 'Links to other pages help visitors and search engines. When none are chosen, the next articles are shown.',
+                'types' => ['product', 'blog', 'page'],
+                'count' => \App\Models\Blog::RELATED_ITEMS_COUNT,
+                'selected' => [],
+            ])
+
             <div class="mb-3">
                 <label for="meta_title" class="form-label">Meta Title</label>
                 <input type="text" name="meta_title" id="meta_title"

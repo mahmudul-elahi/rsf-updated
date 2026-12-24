@@ -39,6 +39,7 @@
                 <div class="col-12 col-md"><input type="text" name="name" dir="rtl" class="form-control" placeholder="Category name" aria-label="Category name" value="" required></div>
                 <div class="col-4 col-md-2"><input type="number" min="0" name="sort_order" class="form-control" placeholder="Order" aria-label="Order" value=""></div>
                 <div class="col-8 col-md-auto"><button type="submit" class="btn btn-primary w-100">Add category</button></div>
+                <div class="col-12"><textarea name="description" dir="rtl" rows="2" maxlength="500" class="form-control" placeholder="Short text under the title (optional)" aria-label="Category text"></textarea></div>
             </div>
         </form>
     </div>
@@ -56,6 +57,7 @@
                         <button type="submit" form="delete-category-{{ $category->id }}" class="btn btn-outline-danger admin-icon-button" aria-label="Delete {{ $category->name }}" title="Delete"
                             data-confirm="Delete this category? Its products stay on the site under “Other solutions”."><i class="bi bi-trash3" aria-hidden="true"></i></button>
                     </div>
+                    <div class="col-12"><textarea name="description" dir="rtl" rows="2" maxlength="500" class="form-control" placeholder="Short text under the title (optional)" aria-label="Category text">{{ $category->description }}</textarea></div>
                 </div>
             </form>
             <small class="text-muted d-block mt-2">{{ $category->products_count }} {{ Str::plural('product', $category->products_count) }}</small>

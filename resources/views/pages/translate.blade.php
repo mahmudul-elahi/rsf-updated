@@ -58,6 +58,7 @@ new #[Layout('layouts::landing')] class extends Component
         </div>
     </nav>
 
+    <main>
     <header class="hero">
         <div class="wrap">
             <span class="eyebrow"><span class="dot"></span> המפיץ הרשמי של Nubart TRANSLATE בישראל</span>
@@ -253,6 +254,7 @@ new #[Layout('layouts::landing')] class extends Component
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="translate-footer">
         <div class="wrap foot-inner">
