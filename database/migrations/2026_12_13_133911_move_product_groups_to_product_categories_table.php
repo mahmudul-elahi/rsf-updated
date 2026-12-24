@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /** The fixed groups in their order on the products page. */
-    private const CATEGORIES = [
+    private const array CATEGORIES = [
         'audio_guide' => 'מדריכים קוליים ומכשירי מולטימדיה',
         'smartphone' => 'הדרכה בסמארטפון של המבקר',
         'sound' => 'אוזניות ורמקולים',

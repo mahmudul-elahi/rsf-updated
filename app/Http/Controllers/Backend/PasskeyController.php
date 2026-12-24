@@ -16,7 +16,7 @@ use Throwable;
 
 class PasskeyController extends Controller
 {
-    private const OPTIONS_SESSION_KEY = 'passkey-registration-options';
+    private const string OPTIONS_SESSION_KEY = 'passkey-registration-options';
 
     /**
      * The challenge the browser signs to create a new passkey for the signed-in admin.

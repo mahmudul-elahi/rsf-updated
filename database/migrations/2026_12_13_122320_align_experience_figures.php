@@ -11,7 +11,7 @@ return new class extends Migration
      *
      * @var array<int, array{0: string, 1: string, 2: string, 3: string, 4: string}>
      */
-    private const CORRECTIONS = [
+    private const array CORRECTIONS = [
         ['pages', 'תרגום-סימולטני-באמצעות-ai-לכנסים-ואירועים', 'content', 'כבר מעל 25 שנה, במוזיאונים', 'מאז 2008, במוזיאונים'],
         ['blogs', 'סיור-שמע-דיגיטלי-מבוסס-qr-בלי-אפליקציה-בלי-ציוד-בכל-שפה', 'description', 'לאורך יותר מ־25 שנות עבודה עם', 'לאורך שנות עבודה רבות עם'],
         ['blogs', 'איך-לשדרג-את-חוויית-הביקור-באתר-תיירות-או-מרכז-מבקרים', 'description', 'כבר מעל 25 שנה — משלב', 'מאז 2008 — משלב'],

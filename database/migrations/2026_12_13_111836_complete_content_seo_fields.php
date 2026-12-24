@@ -16,7 +16,7 @@ return new class extends Migration
      *
      * @var array<string, array<string, array{0: string|null, 1: string}>>
      */
-    private const MISSING = [
+    private const array MISSING = [
         'projects' => [
             'מדריך-קולי-במרכז-מורשת-נשות-הדסה' => ['מסך מגע אינטראקטיבי בצורת ספר פתוח במרכז מורשת נשות הדסה: סרטים, תמונות היסטוריות והקלטות נדירות שמספרים את סיפור הארגון.', 'מרכז מורשת נשות הדסה, מסך אינטראקטיבי למרכז מבקרים, מדריך קולי'],
             'תערוכת-the-wonder-of-learning-the-hundred-languages-of-children' => ['שירות הדרכה קולית לקבוצות בתערוכה הבינלאומית The Wonder of Learning במרכז יצחק רבין בתל אביב, עם תכנים מוקלטים ואיכות סאונד גבוהה.', 'הדרכה קולית לתערוכות, The Wonder of Learning, הדרכה קולית לקבוצות'],
@@ -56,7 +56,7 @@ return new class extends Migration
      *
      * @var array<int, array{0: string, 1: string, 2: string, 3: string, 4: string}>
      */
-    private const CORRECTIONS = [
+    private const array CORRECTIONS = [
         ['products', 'רמקולים-כיווניים', 'meta_title', '/RSF Israe$/u', 'RSF Israel'],
         ['products', 'רמקולים-כיווניים', 'meta_description', '/^מקולים/u', 'רמקולים'],
         ['pages', 'שדרוג-חוויה', 'meta_description', '/^תרונות/u', 'פתרונות'],
@@ -65,7 +65,7 @@ return new class extends Migration
         ['accessibilities', 'פתרונות-טכנולוגיים-לאנשים-עם-מוגבלויות', 'meta_description', '/^פתרונות טכנולוגיים לנגישות\s*$/u', 'פתרונות טכנולוגיים לנגישות במוזיאונים ובמרכזי מבקרים: מערכות שמע, פתרונות סמארטפון, תכנים רב-לשוניים והתאמות קוגניטיביות לפי צורכי האתר.'],
     ];
 
-    private const MODELS = [
+    private const array MODELS = [
         'projects' => Project::class,
         'accessibilities' => Accessibility::class,
         'pages' => Page::class,

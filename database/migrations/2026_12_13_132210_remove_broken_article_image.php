@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\DB;
 return new class extends Migration
 {
     /** A temporary browser address that was pasted into the editor and never loads for visitors. */
-    private const BROKEN_IMAGE = '<figure class="image image-style-side"><img src="blob:https://claude.ai/e6802b36-512e-4fb8-8ad2-7e7a1b5372be" alt="blog_2products.jpg"></figure>';
+    private const string BROKEN_IMAGE = '<figure class="image image-style-side"><img src="blob:https://claude.ai/e6802b36-512e-4fb8-8ad2-7e7a1b5372be" alt="blog_2products.jpg"></figure>';
 
-    private const NEXT_HEADING = '<h2>איך בוחרים אוזניות חד פעמיות?</h2>';
+    private const string NEXT_HEADING = '<h2>איך בוחרים אוזניות חד פעמיות?</h2>';
 
     public function up(): void
     {

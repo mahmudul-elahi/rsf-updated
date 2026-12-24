@@ -7,10 +7,10 @@ use Illuminate\Support\Str;
 
 return new class extends Migration
 {
-    private const PRODUCT_SLUG = 'אפליקציית-סמארטפון';
+    private const string PRODUCT_SLUG = 'אפליקציית-סמארטפון';
 
     /** Articles whose photos show visitors using their own phones. */
-    private const ARTICLE_SLUGS = [
+    private const array ARTICLE_SLUGS = [
         'אפליקציית-הדרכה-למוזיאון-או-מרכז-מבקרים-איך-בוחרים-פתרון-נכון',
         'סיור-שמע-דיגיטלי-מבוסס-qr-בלי-אפליקציה-בלי-ציוד-בכל-שפה',
     ];

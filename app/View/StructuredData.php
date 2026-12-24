@@ -16,16 +16,16 @@ use DOMElement;
  */
 class StructuredData
 {
-    private const COMPANY_LEGAL_NAME = 'אר.אס.אף ישראל (אי. וי.) בע"מ';
+    private const string COMPANY_LEGAL_NAME = 'אר.אס.אף ישראל (אי. וי.) בע"מ';
 
-    private const FOUNDING_YEAR = '2008';
+    private const string FOUNDING_YEAR = '2008';
 
     /**
      * What the company works on, so search engines and AI assistants can match it to questions.
      *
      * @var array<int, string>
      */
-    private const KNOWS_ABOUT = [
+    private const array KNOWS_ABOUT = [
         'מדריך קולי', 'אודיו גייד', 'Audio guide', 'מערכות הדרכה קולית', 'הדרכה בסמארטפון',
         'תרגום סימולטני', 'AI simultaneous translation', 'אוזניות', 'הפקת תוכן רב-לשוני',
         'נגישות במוזיאונים', 'חוויית מבקר', 'Museums', 'Visitor centers', 'Heritage sites',

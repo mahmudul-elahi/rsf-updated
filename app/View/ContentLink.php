@@ -19,7 +19,7 @@ class ContentLink
      *
      * @var array<string, array{class-string<Product|Blog|Page>, string, string, string}>
      */
-    private const TYPES = [
+    private const array TYPES = [
         'product' => [Product::class, 'heading', 'products.show_detail', 'Products'],
         'blog' => [Blog::class, 'heading', 'blogs.show_detail', 'Articles'],
         'page' => [Page::class, 'title', 'pages.show_detail', 'Pages'],

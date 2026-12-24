@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    private const OLD = '25 שנות ניסיון';
+    private const string OLD = '25 שנות ניסיון';
 
-    private const NEW = 'יותר מ-30 שנות ניסיון';
+    private const string NEW = 'יותר מ-30 שנות ניסיון';
 
     /**
      * The homepage statistics use the founders' 30+ years, so the texts beside them must agree.

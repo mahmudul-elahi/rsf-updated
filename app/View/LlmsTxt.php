@@ -19,7 +19,7 @@ use Illuminate\Support\Collection;
  */
 class LlmsTxt
 {
-    private const DESCRIPTION_LENGTH = 200;
+    private const int DESCRIPTION_LENGTH = 200;
 
     public static function render(): string
     {

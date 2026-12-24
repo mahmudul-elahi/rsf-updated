@@ -9,7 +9,7 @@ return new class extends Migration
      * A contact line with a missing word that was saved as a heading, and empty SEO labels that
      * were pasted at the end of an article. Each pair is [old, new].
      */
-    private const CORRECTIONS = [
+    private const array CORRECTIONS = [
         ['<h2>מוזמנים ליצור איתנו לפרטים נוספים.</h2>', '<p>מוזמנים ליצור איתנו קשר לפרטים נוספים.</p>'],
         ['<p><strong>Meta Title:</strong><br>&nbsp;</p><p><strong>Meta Description:</strong><br>&nbsp;</p><p><strong>מילת מפתח מרכזית:</strong>.</p>', ''],
     ];

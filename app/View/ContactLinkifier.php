@@ -5,10 +5,10 @@ namespace App\View;
 class ContactLinkifier
 {
     /** Israeli phone numbers (local or +972), or email addresses. */
-    private const CONTACT_PATTERN = '/(?<phone>(?<![\d\w+-])(?:\+?972[-\s]?|0)(?:5\d|7\d|[23489])[-\s]?\d{3}[-\s]?\d{4}(?![\d-]))|(?<email>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/u';
+    private const string CONTACT_PATTERN = '/(?<phone>(?<![\d\w+-])(?:\+?972[-\s]?|0)(?:5\d|7\d|[23489])[-\s]?\d{3}[-\s]?\d{4}(?![\d-]))|(?<email>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/u';
 
     /** Invitations to get in touch, such as "contact us" or "tell us about". */
-    private const INVITATION_PATTERN = '/(?<!\p{L})(?:צרו (?:(?:איתנו|עמנו) )?קשר|ליצור (?:איתנו|עמנו) קשר|פנו אלינו|(?:אפשר|ניתן|מוזמנים) לפנות אלינו|כתבו לנו|דברו איתנו|בואו נדבר|ש?כדאי שנדבר|ספרו לנו(?= (?:על|מתי))|נשמח (?:לחשוב|לבחון) יחד|נשמח לשמוע)(?!\p{L})/u';
+    private const string INVITATION_PATTERN = '/(?<!\p{L})(?:צרו (?:(?:איתנו|עמנו) )?קשר|ליצור (?:איתנו|עמנו) קשר|פנו אלינו|(?:אפשר|ניתן|מוזמנים) לפנות אלינו|כתבו לנו|דברו איתנו|בואו נדבר|ש?כדאי שנדבר|ספרו לנו(?= (?:על|מתי))|נשמח (?:לחשוב|לבחון) יחד|נשמח לשמוע)(?!\p{L})/u';
 
     /**
      * Turn phone numbers and email addresses in editor HTML into left-to-right links, and

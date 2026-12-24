@@ -13,7 +13,7 @@ class AddSecurityHeaders
      *
      * @var array<string, string>
      */
-    private const HEADERS = [
+    private const array HEADERS = [
         'X-Content-Type-Options' => 'nosniff',
         'X-Frame-Options' => 'SAMEORIGIN',
         'Referrer-Policy' => 'strict-origin-when-cross-origin',

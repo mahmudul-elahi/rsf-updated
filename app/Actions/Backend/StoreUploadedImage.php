@@ -16,9 +16,9 @@ class StoreUploadedImage
 
     public const QUALITY = 80;
 
-    private const MAX_PIXELS = 50_000_000;
+    private const int MAX_PIXELS = 50_000_000;
 
-    private const MEMORY_LIMIT = '512M';
+    private const string MEMORY_LIMIT = '512M';
 
     /**
      * @param  int<1, max>  $maxSide  The longest side the saved image may have, in pixels

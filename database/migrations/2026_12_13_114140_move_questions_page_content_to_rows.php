@@ -12,7 +12,7 @@ return new class extends Migration
      *
      * @var array<string, array<int, string>>
      */
-    private const GROUPS = [
+    private const array GROUPS = [
         'היכרות עם הפתרונות' => [
             'מה זה אודיו גייד?',
             'איך פועל מדריך קולי?',
@@ -49,14 +49,14 @@ return new class extends Migration
         ],
     ];
 
-    private const OTHER_GROUP = 'שאלות נוספות';
+    private const string OTHER_GROUP = 'שאלות נוספות';
 
     /**
      * Spelling and agreement only.
      *
      * @var array<string, string>
      */
-    private const CORRECTIONS = [
+    private const array CORRECTIONS = [
         'לקבוצות למערכות הדרכה לבודדים?' => 'לקבוצות למערכת הדרכה לבודדים?',
         'מכשירים למבקרים בודדים מתאימה לביקור עצמאי' => 'מכשירים למבקרים בודדים מתאימים לביקור עצמאי',
         'אפליקיציית למבקרים בודדים' => 'אפליקציה למבקרים בודדים',

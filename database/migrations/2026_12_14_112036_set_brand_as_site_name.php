@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    private const DESCRIPTION = 'מדריכים קוליים ופתרונות מולטימדיה למוזיאונים ואתרי תיירות';
+    private const string DESCRIPTION = 'מדריכים קוליים ופתרונות מולטימדיה למוזיאונים ואתרי תיירות';
 
-    private const BRAND = 'RSF Israel AV';
+    private const string BRAND = 'RSF Israel AV';
 
     /**
      * The site name held a description, so page titles and link previews named the company differently from the structured data.

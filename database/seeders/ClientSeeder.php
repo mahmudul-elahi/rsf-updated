@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class ClientSeeder extends Seeder
 {
     /** Sites named on the project pages. */
-    private const CLIENTS = [
+    private const array CLIENTS = [
         'מרכז המבקרים של בנק ישראל',
         'המוזיאון הישראלי במרכז יצחק רבין',
         'גן לאומי מצדה',
@@ -25,7 +25,7 @@ class ClientSeeder extends Seeder
     ];
 
     /** Technology partners named on the project pages. */
-    private const PARTNERS = [
+    private const array PARTNERS = [
         'Nubart',
     ];
 

@@ -12,7 +12,7 @@ class PageTitle
      */
     public const MAX_LENGTH = 60;
 
-    private const SEPARATOR = ' | ';
+    private const string SEPARATOR = ' | ';
 
     public static function for(?string $title, string $siteName): string
     {

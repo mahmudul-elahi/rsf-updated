@@ -10,7 +10,7 @@ return new class extends Migration
      * Uploaded photos that have a lighter WebP copy with the same name beside them, by table and column.
      * A gallery column holds a list of photos.
      */
-    private const PHOTOS = [
+    private const array PHOTOS = [
         'projects' => [
             'image' => [
                 'projects/6JLAX7YBVV1FKXiJ7hf5JkvSes2E4zYkqPU6yxbh.png',

@@ -6,7 +6,7 @@ use Illuminate\Support\Str;
 
 class HeadingOutline
 {
-    private const HEADING_PATTERN = '/<h([1-6])\b([^>]*)>(.*?)<\/h\1\s*>/isu';
+    private const string HEADING_PATTERN = '/<h([1-6])\b([^>]*)>(.*?)<\/h\1\s*>/isu';
 
     /**
      * Fit editor headings under the page's H1: drop empty headings, paragraphs, and list items, and make the highest

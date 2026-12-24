@@ -27,7 +27,7 @@ class HomepageContent
     /** Contact form fields that can be switched off; name and email are always needed to reply. */
     public const OPTIONAL_CONTACT_FIELDS = ['company_name', 'phone', 'details'];
 
-    private const DRAFT = [
+    private const array DRAFT = [
         'hero_title' => 'כל מבקר שומע, מבין ומתחבר לסיפור שלכם',
         'hero_subtitle' => 'הדרכה קולית, אפליקציות והפקת תוכן למוזיאונים, לאתרי תיירות ולמרכזי מבקרים. גם כשהקבוצה גדולה, הסביבה רועשת והמבקרים דוברים שפות שונות.',
         'consultation_label' => 'לתיאום ייעוץ חינם',

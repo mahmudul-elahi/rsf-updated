@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 return new class extends Migration
 {
     /** Heavy photos that have a lighter WebP copy with the same name beside them. */
-    private const PHOTOS = [
+    private const array PHOTOS = [
         'projects' => [
             'projects/7FbWPmyXfSoSjqLe3Xx5lUkFEvkhMTIgkHixVhRm.png',
             'projects/vR9yQQudMzd3WE1jhmMBKRj7wFRKHhqrt1HWb8Tp.png',

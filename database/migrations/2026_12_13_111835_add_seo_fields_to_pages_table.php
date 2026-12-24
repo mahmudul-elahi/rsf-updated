@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    private const TYPES_BY_SLUG = [
+    private const array TYPES_BY_SLUG = [
         'אודות' => 'AboutPage',
         'שאלות-ותשובות' => 'FAQPage',
         'השכרת-מערכות' => 'Service',

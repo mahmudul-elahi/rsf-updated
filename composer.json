@@ -6,7 +6,7 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "intervention/image": "^4.2",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
@@ -96,7 +96,7 @@
             "block-insecure": false
         },
         "platform": {
-            "php": "8.3.37"
+            "php": "8.3.38"
         }
     },
     "minimum-stability": "stable",
