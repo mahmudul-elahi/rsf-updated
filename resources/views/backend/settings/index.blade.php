@@ -171,19 +171,6 @@
                     </div>
                 </div>
 
-                <div class="col-md-6">
-
-                    <h5 class="mb-3">System Settings</h5>
-
-                    <input type="hidden" name="maintenance_mode" value="false">
-
-                    <div class="form-check form-switch mb-3">
-                        <input class="form-check-input" type="checkbox" name="maintenance_mode" value="true"
-                            {{ ($settings['maintenance_mode'] ?? 'false') === 'true' ? 'checked' : '' }}>
-                        <label class="form-check-label">Enable Maintenance Mode</label>
-                    </div>
-                </div>
-
             </div>
 
 

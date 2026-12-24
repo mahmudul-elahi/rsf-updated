@@ -43,11 +43,11 @@ class ClientController extends Controller
         $data['sort_order'] ??= $client->sort_order;
 
         if ($request->hasFile('logo')) {
+            $data['logo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('logo'), 'clients');
+
             if ($client->logo) {
                 Storage::disk('public')->delete(Str::after($client->logo, 'storage/'));
             }
-
-            $data['logo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('logo'), 'clients');
         }
 
         $client->update($data);

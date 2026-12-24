@@ -66,8 +66,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Invalidate caches on model mutation
-        Setting::saved(fn () => Cache::forget(SiteSettings::CACHE_KEY));
-        Setting::deleted(fn () => Cache::forget(SiteSettings::CACHE_KEY));
+        Setting::saved(fn () => SiteSettings::forget());
+        Setting::deleted(fn () => SiteSettings::forget());
 
         Page::saved(fn () => Cache::forget('frontend_pages'));
         Page::deleted(fn () => Cache::forget('frontend_pages'));

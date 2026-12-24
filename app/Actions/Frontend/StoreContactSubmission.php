@@ -28,7 +28,7 @@ class StoreContactSubmission
             'company_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:255', Rule::regex('/^[0-9+ -]+$/')],
-            'details' => ['required', 'string'],
+            'details' => ['required', 'string', 'max:5000'],
         ])
             ->reject(fn (array $rules, string $field): bool => in_array($field, HomepageContent::OPTIONAL_CONTACT_FIELDS, true)
                 && ! in_array($field, $optionalFields, true))

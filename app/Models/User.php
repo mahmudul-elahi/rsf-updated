@@ -41,11 +41,6 @@ class User extends Authenticatable implements HasPasskeys, MustVerifyEmail
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    /**
      * The users table has no foreign keys on the shared host, so a user's passkeys go with them here.
      */
     protected static function booted(): void
@@ -53,6 +48,11 @@ class User extends Authenticatable implements HasPasskeys, MustVerifyEmail
         static::deleting(fn (User $user) => $user->passkeys()->delete());
     }
 
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [

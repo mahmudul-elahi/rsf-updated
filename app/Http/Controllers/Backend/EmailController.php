@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Throwable;
 
 class EmailController extends Controller
 {
@@ -50,11 +51,17 @@ class EmailController extends Controller
             'message' => ['required', 'string'],
         ]);
 
-        Mail::to($validated['recipient_email'])->send(new AdminEmailReply(
-            recipientName: $email->full_name,
-            subjectLine: $validated['subject'],
-            messageBody: $validated['message'],
-        ));
+        try {
+            Mail::to($validated['recipient_email'])->send(new AdminEmailReply(
+                recipientName: $email->full_name,
+                subjectLine: $validated['subject'],
+                messageBody: $validated['message'],
+            ));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return back()->withInput()->with('error', 'The reply could not be sent. Check the mail settings and try again.');
+        }
 
         return to_route('emails.show', $email)
             ->with('success', 'Reply sent successfully.');

@@ -58,11 +58,11 @@ class TeamMemberController extends Controller
         $data['sort_order'] ??= $teamMember->sort_order;
 
         if ($request->hasFile('photo')) {
+            $data['photo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('photo'), 'team');
+
             if ($teamMember->photo) {
                 Storage::disk('public')->delete(Str::after($teamMember->photo, 'storage/'));
             }
-
-            $data['photo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('photo'), 'team');
         }
 
         $teamMember->update($data);

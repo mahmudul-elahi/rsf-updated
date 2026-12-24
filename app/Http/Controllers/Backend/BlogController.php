@@ -79,12 +79,12 @@ class BlogController extends Controller
         $data['published_at'] = $request->publishedAt($blog->published_at);
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'blogs');
+            $data['image'] = 'storage/'.$path;
+
             if ($blog->image) {
                 Storage::disk('public')->delete(Str::after($blog->image, 'storage/'));
             }
-
-            $path = $this->storeUploadedImage->handle($request->file('image'), 'blogs');
-            $data['image'] = 'storage/'.$path;
         }
 
         $blog->update($data);

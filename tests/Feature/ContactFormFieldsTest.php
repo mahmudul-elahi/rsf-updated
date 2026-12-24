@@ -65,3 +65,14 @@ it('does not send before the privacy terms are confirmed', function (): void {
 
     expect(Email::count())->toBe(0);
 });
+
+it('refuses a message that is too long', function (int $length, bool $isAccepted): void {
+    $form = Livewire::test('frontend.contact-form')
+        ->set(['full_name' => 'ישראל', 'company_name' => 'חברה', 'email' => 'visitor@example.com', 'phone' => '050-0000000', 'details' => str_repeat('א', $length)])
+        ->call('requestPrivacyConfirmation');
+
+    $isAccepted ? $form->assertHasNoErrors() : $form->assertHasErrors(['details' => 'max']);
+})->with([
+    'at the limit' => [5000, true],
+    'over the limit' => [5001, false],
+]);

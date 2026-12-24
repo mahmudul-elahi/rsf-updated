@@ -83,6 +83,9 @@ class AccessibilityController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'accessibilities');
+            $data['image'] = 'storage/'.$path;
+
             if ($accessibility->image) {
                 $oldImagePath = str_starts_with($accessibility->image, 'storage/')
                     ? substr($accessibility->image, 8)
@@ -90,9 +93,6 @@ class AccessibilityController extends Controller
 
                 Storage::disk('public')->delete($oldImagePath);
             }
-
-            $path = $this->storeUploadedImage->handle($request->file('image'), 'accessibilities');
-            $data['image'] = 'storage/'.$path;
         }
 
         $accessibility->update($data);

@@ -1,6 +1,10 @@
 <?php
 
+use App\Mail\AdminEmailReply;
 use App\Models\Email;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Exception\TransportException;
 
 test('the sidebar and inbox show how many messages are unread', function (): void {
     Email::factory()->count(2)->create(['is_read' => false]);
@@ -86,4 +90,31 @@ test('messages are removed for good after their time in the trash', function ():
 
 test('the trash is only for the admin', function (): void {
     $this->get(route('emails.trash'))->assertRedirect(route('login'));
+});
+
+test('a reply is emailed to the visitor', function (): void {
+    Mail::fake();
+    $email = Email::factory()->create();
+
+    $this->actingAs(admin())
+        ->post(route('emails.reply', $email), ['recipient_email' => 'visitor@example.com', 'subject' => 'Re: Your inquiry', 'message' => 'Thank you'])
+        ->assertRedirect(route('emails.show', $email))
+        ->assertSessionHas('success');
+
+    Mail::assertSent(AdminEmailReply::class, fn (AdminEmailReply $mail): bool => $mail->hasTo('visitor@example.com') && $mail->messageBody === 'Thank you');
+});
+
+test('a reply that cannot be sent keeps the written text and tells the admin', function (): void {
+    Exceptions::fake();
+    Mail::shouldReceive('to')->andThrow(new TransportException('SMTP is down'));
+    $email = Email::factory()->create();
+
+    $this->actingAs(admin())
+        ->from(route('emails.show', $email))
+        ->post(route('emails.reply', $email), ['recipient_email' => 'visitor@example.com', 'subject' => 'Re: Your inquiry', 'message' => 'A long reply'])
+        ->assertRedirect(route('emails.show', $email))
+        ->assertSessionHas('error', 'The reply could not be sent. Check the mail settings and try again.')
+        ->assertSessionHasInput('message', 'A long reply');
+
+    Exceptions::assertReported(TransportException::class);
 });

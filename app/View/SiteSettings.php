@@ -14,9 +14,11 @@ class SiteSettings
 {
     public const CACHE_KEY = 'frontend_settings';
 
-    private const DEFAULT_SITE_NAME = 'RSF Israel AV';
+    private const string DEFAULT_SITE_NAME = 'RSF Israel AV';
 
     /**
+     * Remembered for the rest of the request, because one page asks for the settings many times.
+     *
      * @return array<string, string|null>
      */
     public static function all(): array
@@ -27,13 +29,18 @@ class SiteSettings
             return $shared;
         }
 
-        return Cache::rememberForever(self::CACHE_KEY, function (): array {
+        return Cache::memo()->rememberForever(self::CACHE_KEY, function (): array {
             if (! Schema::hasTable('settings')) {
                 return [];
             }
 
             return Setting::select('key', 'value')->pluck('value', 'key')->toArray();
         });
+    }
+
+    public static function forget(): void
+    {
+        Cache::memo()->forget(self::CACHE_KEY);
     }
 
     /**

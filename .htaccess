@@ -1,6 +1,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Let the host prove it owns the domain when it renews the SSL certificate
+    RewriteRule ^\.well-known/ - [L]
+
     # Block access to hidden files and directories (like .env, .git)
     RewriteRule ^\.(.*)$ - [F,L]
 

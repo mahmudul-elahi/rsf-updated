@@ -35,8 +35,6 @@ class SettingSeeder extends Seeder
             ['key' => 'seo_description', 'value' => 'Best platform for your needs'],
             ['key' => 'seo_keywords', 'value' => 'website, platform, laravel'],
             ['key' => 'og_image', 'value' => null],
-
-            ['key' => 'maintenance_mode', 'value' => 'false'],
         ];
 
         DB::table('settings')->insert($settings);

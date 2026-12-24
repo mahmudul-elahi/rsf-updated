@@ -10,6 +10,7 @@ The project runs in Docker through Laravel Sail (PHP 8.3, MySQL 8.4, Mailpit and
 
 ```bash
 cp .env.example .env
+docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app composer:2 composer install --ignore-platform-reqs --no-scripts
 vendor/bin/sail up -d
 vendor/bin/sail artisan key:generate
 vendor/bin/sail artisan migrate --seed

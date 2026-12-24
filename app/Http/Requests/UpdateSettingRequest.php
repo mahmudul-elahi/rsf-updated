@@ -37,7 +37,6 @@ class UpdateSettingRequest extends FormRequest
             'seo_keywords' => ['nullable', 'string', 'max:255'],
             'seo_description' => ['nullable', 'string'],
             'og_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
-            'maintenance_mode' => ['nullable', 'in:true,false,0,1'],
         ];
     }
 }

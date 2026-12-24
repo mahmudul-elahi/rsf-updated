@@ -6,13 +6,14 @@ use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateSettingRequest;
 use App\Models\Setting;
+use App\View\SiteSettings;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class SettingController extends Controller
 {
@@ -40,18 +41,18 @@ class SettingController extends Controller
 
                 if ($request->hasFile($key)) {
 
+                    $path = match ($key) {
+                        'site_favicon' => $request->file($key)->store('settings', 'public') ?: throw new RuntimeException('The site icon could not be saved.'),
+                        'og_image' => $this->storeUploadedImage->handle($request->file($key), 'settings', 'jpg'),
+                        default => $this->storeUploadedImage->handle($request->file($key), 'settings'),
+                    };
+
                     if ($setting && $setting->value) {
                         $oldPath = Str::after($setting->value, 'storage/');
                         if (Storage::disk('public')->exists($oldPath)) {
                             Storage::disk('public')->delete($oldPath);
                         }
                     }
-
-                    $path = match ($key) {
-                        'site_favicon' => $request->file($key)->store('settings', 'public'),
-                        'og_image' => $this->storeUploadedImage->handle($request->file($key), 'settings', 'jpg'),
-                        default => $this->storeUploadedImage->handle($request->file($key), 'settings'),
-                    };
 
                     Setting::updateOrCreate(
                         ['key' => $key],
@@ -61,25 +62,14 @@ class SettingController extends Controller
                     continue;
                 }
 
-                if ($key === 'maintenance_mode') {
-                    $value = $request->maintenance_mode ? 'true' : 'false';
-                }
-
                 Setting::updateOrCreate(
                     ['key' => $key],
                     ['value' => $value]
                 );
             }
-
-            if (! $request->has('maintenance_mode')) {
-                Setting::updateOrCreate(
-                    ['key' => 'maintenance_mode'],
-                    ['value' => 'false']
-                );
-            }
         });
 
-        Cache::forget('frontend_settings');
+        SiteSettings::forget();
 
         return back()->with('success', 'Settings updated successfully.');
     }

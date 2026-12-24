@@ -83,12 +83,12 @@ class PageController extends Controller
         }
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'pages');
+            $data['image'] = 'storage/'.$path;
+
             if ($page->image) {
                 Storage::disk('public')->delete(Str::after($page->image, 'storage/'));
             }
-
-            $path = $this->storeUploadedImage->handle($request->file('image'), 'pages');
-            $data['image'] = 'storage/'.$path;
         }
 
         $page->update($data);

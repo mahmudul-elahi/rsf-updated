@@ -68,12 +68,12 @@ class ProjectController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'projects');
+            $data['image'] = 'storage/'.$path;
+
             if ($project->image) {
                 Storage::disk('public')->delete(str_replace('storage/', '', $project->image));
             }
-
-            $path = $this->storeUploadedImage->handle($request->file('image'), 'projects');
-            $data['image'] = 'storage/'.$path;
         }
 
         $project->update($data);

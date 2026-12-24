@@ -36,10 +36,13 @@ class ProfileController extends Controller
         $user->name = $validated['name'];
 
         if ($request->hasFile('avatar')) {
+            $path = $this->storeUploadedImage->handle($request->file('avatar'), 'avatars');
+
             if ($user->avatar) {
                 Storage::disk('public')->delete($user->avatar);
             }
-            $user->avatar = $this->storeUploadedImage->handle($request->file('avatar'), 'avatars');
+
+            $user->avatar = $path;
         }
 
         $user->save();

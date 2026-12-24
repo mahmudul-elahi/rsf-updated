@@ -78,15 +78,15 @@ class ProductController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $path = $this->storeUploadedImage->handle($request->file('image'), 'products');
+            $data['image'] = 'storage/'.$path;
+
             if ($product->image) {
                 $oldImagePath = Str::after($product->image, 'storage/');
                 if (Storage::disk('public')->exists($oldImagePath)) {
                     Storage::disk('public')->delete($oldImagePath);
                 }
             }
-
-            $path = $this->storeUploadedImage->handle($request->file('image'), 'products');
-            $data['image'] = 'storage/'.$path;
         }
 
         $removedImages = array_intersect($product->gallery ?? [], $data['remove_gallery'] ?? []);
