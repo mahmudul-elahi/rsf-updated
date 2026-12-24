@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://rsf-israel.com'),
+    'url' => env('APP_URL', 'https://www.rsf-israel.com'),
 
     /*
     |--------------------------------------------------------------------------

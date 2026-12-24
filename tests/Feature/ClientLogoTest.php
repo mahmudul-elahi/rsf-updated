@@ -94,3 +94,13 @@ it('adds the default clients once and keeps their edited details', function (): 
     expect(Client::count())->toBe($count)
         ->and(Client::where('name', 'ראש הנקרה')->value('sort_order'))->toBe(99);
 });
+
+it('lays the logos out in two rows, or one when there are only a few', function (int $clients, int $columns): void {
+    Client::factory()->count($clients)->create();
+
+    $this->get(route('home'))->assertOk()->assertSee("--logo-columns: {$columns}\"", false);
+})->with([
+    'an even number' => [10, 5],
+    'an odd number' => [11, 6],
+    'a few' => [4, 4],
+]);

@@ -81,3 +81,9 @@ test('deleting a user removes their passkeys', function (): void {
 
     $this->assertModelMissing($passkey);
 });
+
+test('passkeys belong to the domain without www, so they work on both addresses', function (): void {
+    config(['app.url' => 'https://www.rsf-israel.com']);
+
+    expect((require config_path('passkeys.php'))['relying_party']['id'])->toBe('rsf-israel.com');
+});

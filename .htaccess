@@ -10,9 +10,13 @@
     # Block access to composer/package manifests and sensitive configs
     RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|\.env.*|phpunit\.xml)$ - [F,L]
 
-    # One address per page: send www.rsf-israel.com to rsf-israel.com
-    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+    # One address per page: http and the address without www move to https://www.rsf-israel.com in a single step.
+    # A host that handles https in front of Apache says so in X-Forwarded-Proto, which keeps this from looping.
+    RewriteCond %{HTTP_HOST} ^rsf-israel\.com(:\d+)?$ [NC,OR]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP_HOST} ^(www\.)?rsf-israel\.com(:\d+)?$ [NC]
+    RewriteCond %{HTTP_HOST}|%{HTTP:X-Forwarded-Proto} !^www\..*\|https$ [NC]
+    RewriteRule ^ https://www.rsf-israel.com%{REQUEST_URI} [R=301,L]
 
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ /public/$1 [L,QSA]

@@ -4,7 +4,8 @@
     <section class="client-logos" dir="rtl">
         <div class="container">
             <h2>{{ $title }}</h2>
-            <ul>
+            {{-- Two rows, however many logos there are; a handful stays on one --}}
+            <ul style="--logo-columns: {{ $clients->count() > 5 ? (int) ceil($clients->count() / 2) : $clients->count() }}">
                 @foreach ($clients as $client)
                     <li>
                         @if ($client->website)

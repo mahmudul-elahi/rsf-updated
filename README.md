@@ -38,9 +38,9 @@ The live site runs on shared hosting, with no background workers, Redis or queue
   ```
 
 - **After uploading new code**, run `php artisan migrate --force` and `php artisan optimize`.
-- **Production `.env`**: set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://rsf-israel.com` (no `www`: the root `.htaccess` sends `www` to it), `LOG_LEVEL=warning`, `QUEUE_CONNECTION=sync` (there is no queue worker), the `MAIL_*` values, `GOOGLE_ANALYTICS_ID`, and an `INDEXNOW_KEY` (any 8 to 128 letters, digits or dashes) so search engines hear about new and changed pages at once.
+- **Production `.env`**: set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://www.rsf-israel.com` (with `www`: the root `.htaccess` sends every other version of the address to it), `LOG_LEVEL=warning`, `QUEUE_CONNECTION=sync` (there is no queue worker), the `MAIL_*` values, `GOOGLE_ANALYTICS_ID`, and an `INDEXNOW_KEY` (any 8 to 128 letters, digits or dashes) so search engines hear about new and changed pages at once.
 - **Requirements**: PHP 8.3 or newer with the `ctype`, `dom`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer` and `gd` extensions. `storage/`, `bootstrap/cache/` and `public/storage/` must be writable by PHP.
-- **First upload**: delete any old `public/robots.txt`, because the site now builds robots.txt itself. Then add the site to Google Search Console and Bing Webmaster Tools and submit `https://rsf-israel.com/sitemap.xml`.
+- **First upload**: delete any old `public/robots.txt`, because the site now builds robots.txt itself. Then add the site to Google Search Console and Bing Webmaster Tools and submit `https://www.rsf-israel.com/sitemap.xml`.
 
 ## Where things are
 

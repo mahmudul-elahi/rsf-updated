@@ -2793,9 +2793,15 @@ input[dir="ltr"] {
     }
 }
 
+/* The links sit in the middle of the space between the logo and the contact button, further apart on wider screens */
 @container (width >= 1280px) {
     .navbar .navbar-nav {
         margin-inline-start: 20px;
+        column-gap: clamp(12px, 12px + (100cqi - 1280px) * 0.1, 28px);
+    }
+
+    .navbar .nav-item:first-child {
+        margin-inline-start: auto;
     }
 
     .navbar .nav-item-contact {
@@ -2848,21 +2854,30 @@ input[dir="ltr"] {
     text-align: center;
 }
 
+/* The number of columns comes from the page, so the logos always fill two rows.
+   When the screen is too narrow for them, the rows scroll sideways instead of wrapping. */
 .client-logos ul {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(var(--logo-columns), minmax(108px, 180px));
     align-items: center;
-    justify-content: center;
-    gap: 32px 56px;
+    justify-items: center;
+    justify-content: safe center;
+    gap: 36px 40px;
     margin: 0;
     padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.client-logos ul::-webkit-scrollbar {
+    display: none;
 }
 
 .client-logos img {
     display: block;
     height: 56px;
     width: auto;
-    max-width: 160px;
+    max-width: min(160px, 100%);
     object-fit: contain;
 }
 
@@ -3089,12 +3104,11 @@ input[dir="ltr"] {
     }
 
     .client-logos ul {
-        gap: 24px 32px;
+        gap: 28px 24px;
     }
 
     .client-logos img {
         height: 44px;
-        max-width: 120px;
     }
 }
 

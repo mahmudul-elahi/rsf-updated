@@ -33,7 +33,7 @@ return [
      */
     'relying_party' => [
         'name' => config('app.name'),
-        'id' => parse_url(config('app.url'), PHP_URL_HOST),
+        'id' => preg_replace('/^www\./', '', (string) parse_url((string) config('app.url'), PHP_URL_HOST)),
         'icon' => null,
     ],
 
