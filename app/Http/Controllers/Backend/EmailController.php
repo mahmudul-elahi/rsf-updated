@@ -3,101 +3,64 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
-use App\Mail\AdminEmailReply;
+use App\Http\Requests\ReplyEmailRequest;
 use App\Models\Email;
-use Illuminate\Contracts\View\Factory;
+use App\Services\Backend\EmailService;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\View\View;
-use Throwable;
 
 class EmailController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(): Factory|\Illuminate\Contracts\View\View
-    {
-        $emails = Email::orderBy('is_fav', 'desc')->latest()
-            ->paginate(10);
+    public function __construct(private readonly EmailService $emailService) {}
 
+    public function index(): View
+    {
         return view('backend.emails.index', [
-            'emails' => $emails,
-            'unreadMessages' => Email::where('is_read', false)->count(),
+            'emails' => $this->emailService->paginate(),
+            'unreadMessages' => $this->emailService->unreadCount(),
         ]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Email $email): Factory|\Illuminate\Contracts\View\View
+    public function show(Email $email): View
     {
-        if (! $email->is_read) {
-            $email->forceFill([
-                'is_read' => true,
-                'read_at' => now(),
-            ])->save();
-        }
+        $this->emailService->open($email);
 
         return view('backend.emails.show', ['email' => $email]);
     }
 
-    public function reply(Request $request, Email $email): RedirectResponse
+    public function reply(ReplyEmailRequest $request, Email $email): RedirectResponse
     {
-        $validated = $request->validate([
-            'recipient_email' => ['required', 'email', 'max:255'],
-            'subject' => ['required', 'string', 'max:255'],
-            'message' => ['required', 'string'],
-        ]);
+        $isSent = $this->emailService->reply(
+            $email,
+            $request->validated('recipient_email'),
+            $request->validated('subject'),
+            $request->validated('message'),
+        );
 
-        try {
-            Mail::to($validated['recipient_email'])->send(new AdminEmailReply(
-                recipientName: $email->full_name,
-                subjectLine: $validated['subject'],
-                messageBody: $validated['message'],
-            ));
-        } catch (Throwable $exception) {
-            report($exception);
-
+        if (! $isSent) {
             return back()->withInput()->with('error', 'The reply could not be sent. Check the mail settings and try again.');
         }
 
-        return to_route('emails.show', $email)
-            ->with('success', 'Reply sent successfully.');
+        return to_route('emails.show', $email)->with('success', 'Reply sent successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function mark_as_read(Email $email): RedirectResponse
     {
-        $email->forceFill([
-            'is_read' => true,
-            'read_at' => now(),
-        ])->save();
+        $this->emailService->markAsRead($email);
 
         return back();
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function fav(Email $email): RedirectResponse
     {
-        $email->forceFill([
-            'is_fav' => ! $email->is_fav,
-        ])->save();
+        $this->emailService->toggleFavourite($email);
 
         return back();
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Email $email): RedirectResponse
     {
-        $email->delete();
+        $this->emailService->moveToTrash($email);
 
         return back()->with('success', 'Message moved to trash.');
     }
@@ -108,14 +71,14 @@ class EmailController extends Controller
     public function trash(): View
     {
         return view('backend.emails.trash', [
-            'emails' => Email::onlyTrashed()->latest('deleted_at')->paginate(10),
+            'emails' => $this->emailService->paginateTrash(),
             'keepDays' => Email::TRASH_DAYS,
         ]);
     }
 
     public function restore(Email $email): RedirectResponse
     {
-        $email->restore();
+        $this->emailService->restore($email);
 
         return back()->with('success', 'Message restored to the inbox.');
     }
@@ -124,7 +87,7 @@ class EmailController extends Controller
     {
         abort_unless($email->trashed(), 404);
 
-        $email->forceDelete();
+        $this->emailService->deleteForGood($email);
 
         return back()->with('success', 'Message deleted for good.');
     }

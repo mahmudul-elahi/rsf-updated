@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class StorePageRequest extends FormRequest
 {
-    use HandlesQuestions;
+    use HandlesQuestions, HandlesRelatedItems;
 
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -31,6 +31,20 @@ class StorePageRequest extends FormRequest
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
             'meta_keyword' => ['nullable', 'string'],
+        ];
+    }
+
+    /**
+     * The validated values ready to save.
+     *
+     * @return array<string, mixed>
+     */
+    public function pageData(): array
+    {
+        return [
+            ...$this->validated(),
+            ...$this->relatedItemsData(),
+            'faq' => $this->questions(),
         ];
     }
 }

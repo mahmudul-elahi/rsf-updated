@@ -33,4 +33,17 @@ class UpdateProductRequest extends FormRequest
             'meta_keyword' => ['nullable', 'string'],
         ];
     }
+
+    /**
+     * The validated values ready to save.
+     *
+     * @return array<string, mixed>
+     */
+    public function productData(): array
+    {
+        return [
+            ...$this->validated(),
+            'faq' => $this->questions(),
+        ];
+    }
 }

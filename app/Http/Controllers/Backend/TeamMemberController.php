@@ -2,29 +2,21 @@
 
 namespace App\Http\Controllers\Backend;
 
-use App\Actions\Backend\GenerateUniqueSlug;
-use App\Actions\Backend\StoreUploadedImage;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreTeamMemberRequest;
 use App\Http\Requests\UpdateTeamMemberRequest;
 use App\Models\TeamMember;
+use App\Services\Backend\TeamMemberService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class TeamMemberController extends Controller
 {
-    public function __construct(
-        private readonly StoreUploadedImage $storeUploadedImage,
-        private readonly GenerateUniqueSlug $generateUniqueSlug,
-    ) {}
+    public function __construct(private readonly TeamMemberService $teamMemberService) {}
 
     public function index(): View
     {
-        $members = TeamMember::ordered()->withCount('blogs')->get();
-
-        return view('backend.team-members.index', ['members' => $members]);
+        return view('backend.team-members.index', ['members' => $this->teamMemberService->all()]);
     }
 
     public function create(): View
@@ -34,15 +26,7 @@ class TeamMemberController extends Controller
 
     public function store(StoreTeamMemberRequest $request): RedirectResponse
     {
-        $data = $this->attributes($request);
-        $data['sort_order'] ??= TeamMember::max('sort_order') + 1;
-        $data['slug'] = $this->generateUniqueSlug->handle(TeamMember::class, $data['name'], 'author');
-
-        if ($request->hasFile('photo')) {
-            $data['photo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('photo'), 'team');
-        }
-
-        TeamMember::create($data);
+        $this->teamMemberService->create($request->validated());
 
         return to_route('team-members.index')->with('success', 'Team member added successfully!');
     }
@@ -54,39 +38,15 @@ class TeamMemberController extends Controller
 
     public function update(UpdateTeamMemberRequest $request, TeamMember $teamMember): RedirectResponse
     {
-        $data = $this->attributes($request);
-        $data['sort_order'] ??= $teamMember->sort_order;
-
-        if ($request->hasFile('photo')) {
-            $data['photo'] = 'storage/'.$this->storeUploadedImage->handle($request->file('photo'), 'team');
-
-            if ($teamMember->photo) {
-                Storage::disk('public')->delete(Str::after($teamMember->photo, 'storage/'));
-            }
-        }
-
-        $teamMember->update($data);
+        $this->teamMemberService->update($teamMember, $request->validated());
 
         return to_route('team-members.index')->with('success', 'Team member updated successfully!');
     }
 
     public function destroy(TeamMember $teamMember): RedirectResponse
     {
-        $teamMember->delete();
+        $this->teamMemberService->delete($teamMember);
 
         return back()->with('success', 'Team member deleted successfully!');
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function attributes(StoreTeamMemberRequest|UpdateTeamMemberRequest $request): array
-    {
-        return [
-            ...$request->safe()->except('photo'),
-            'links' => array_values(array_filter($request->validated('links') ?? [], fn (array $link): bool => filled($link['url'] ?? null))),
-            'is_published' => $request->boolean('is_published'),
-            'has_profile' => $request->boolean('has_profile'),
-        ];
     }
 }

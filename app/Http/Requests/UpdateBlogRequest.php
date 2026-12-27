@@ -10,7 +10,7 @@ use Illuminate\Validation\Rule;
 
 class UpdateBlogRequest extends FormRequest
 {
-    use HandlesPublishDate, HandlesQuestions;
+    use HandlesPublishDate, HandlesQuestions, HandlesRelatedItems;
 
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -31,5 +31,25 @@ class UpdateBlogRequest extends FormRequest
             'meta_description' => ['nullable', 'string'],
             'meta_keyword' => ['nullable', 'string'],
         ];
+    }
+
+    /**
+     * The validated values ready to save, keeping the current questions when the form did not send any.
+     *
+     * @return array<string, mixed>
+     */
+    public function blogData(Blog $blog): array
+    {
+        $data = [
+            ...$this->validated(),
+            ...$this->relatedItemsData(),
+            'published_at' => $this->publishedAt($blog->published_at),
+        ];
+
+        if ($this->has('faq')) {
+            $data['faq'] = $this->questions();
+        }
+
+        return $data;
     }
 }

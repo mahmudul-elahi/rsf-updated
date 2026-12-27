@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class UpdatePageRequest extends FormRequest
 {
-    use HandlesQuestions;
+    use HandlesQuestions, HandlesRelatedItems;
 
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -32,5 +32,24 @@ class UpdatePageRequest extends FormRequest
             'meta_description' => ['nullable', 'string'],
             'meta_keyword' => ['nullable', 'string'],
         ];
+    }
+
+    /**
+     * The validated values ready to save, keeping the current questions when the form did not send any.
+     *
+     * @return array<string, mixed>
+     */
+    public function pageData(): array
+    {
+        $data = [
+            ...$this->validated(),
+            ...$this->relatedItemsData(),
+        ];
+
+        if ($this->has('faq')) {
+            $data['faq'] = $this->questions();
+        }
+
+        return $data;
     }
 }

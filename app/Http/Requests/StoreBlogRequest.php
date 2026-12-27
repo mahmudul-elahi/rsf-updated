@@ -10,7 +10,7 @@ use Illuminate\Validation\Rule;
 
 class StoreBlogRequest extends FormRequest
 {
-    use HandlesPublishDate, HandlesQuestions;
+    use HandlesPublishDate, HandlesQuestions, HandlesRelatedItems;
 
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -30,6 +30,21 @@ class StoreBlogRequest extends FormRequest
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
             'meta_keyword' => ['nullable', 'string'],
+        ];
+    }
+
+    /**
+     * The validated values ready to save.
+     *
+     * @return array<string, mixed>
+     */
+    public function blogData(): array
+    {
+        return [
+            ...$this->validated(),
+            ...$this->relatedItemsData(),
+            'faq' => $this->questions(),
+            'published_at' => $this->publishedAt(),
         ];
     }
 }
