@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MenuLocation;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -56,6 +57,26 @@ class Menu extends Model
     ];
 
     /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+            'show_in_header' => 'boolean',
+            'show_in_footer' => 'boolean',
+        ];
+    }
+
+    /**
+     * The menu this link belongs to.
+     */
+    public function location(): MenuLocation
+    {
+        return $this->show_in_footer && ! $this->show_in_header ? MenuLocation::FOOTER : MenuLocation::HEADER;
+    }
+
+    /**
      * @return BelongsTo<Menu, $this>
      */
     public function parent(): BelongsTo
@@ -89,6 +110,18 @@ class Menu extends Model
     protected function inHeader(Builder $query): Builder
     {
         return $query->where('show_in_header', true);
+    }
+
+    /**
+     * The links of one menu, in the order visitors see them.
+     *
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
+    #[Scope]
+    protected function in(Builder $query, MenuLocation $location): Builder
+    {
+        return $query->where($location->columns())->orderBy('order')->orderBy('id');
     }
 
     protected function getUrlAttribute(?string $value): string
@@ -170,6 +203,14 @@ class Menu extends Model
     public function linkTypeLabel(): string
     {
         return self::LINK_TYPES[$this->type] ?? ucfirst($this->type);
+    }
+
+    /**
+     * Whether the page, product, project or article this links to was deleted, so visitors get nowhere.
+     */
+    public function isBroken(): bool
+    {
+        return isset(self::LINKED_TYPES[$this->type]) && $this->url === '#';
     }
 
     /**

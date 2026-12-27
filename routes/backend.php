@@ -39,8 +39,10 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
     Route::resource('products', ProductController::class)->except('show');
     Route::resource('product-categories', ProductCategoryController::class)->except(['create', 'show', 'edit']);
     Route::resource('pages', PageController::class);
-    Route::resource('menus', MenuController::class)->except(['create', 'show']);
+    Route::resource('menus', MenuController::class)->except(['create', 'show', 'edit']);
     Route::post('menus/reorder', [MenuController::class, 'reorder'])->name('menus.reorder');
+    Route::put('menus/{menu}/visibility', [MenuController::class, 'updateVisibility'])->name('menus.visibility');
+    Route::post('menus/{menu}/copy', [MenuController::class, 'copy'])->name('menus.copy');
     Route::resource('accessibilities', AccessibilityController::class)->except(['show']);
     Route::get('emails/trash', [EmailController::class, 'trash'])->name('emails.trash');
     Route::patch('emails/{email}/restore', [EmailController::class, 'restore'])->withTrashed()->name('emails.restore');

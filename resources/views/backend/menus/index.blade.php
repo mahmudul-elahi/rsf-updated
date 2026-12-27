@@ -1,320 +1,355 @@
 @extends('backend.master')
 
-@section('title', 'Menu builder')
+@section('title', 'Menus')
 
 @section('style')
     <style>
-        .menu-layout {
+        .menu-builder {
             display: grid;
             gap: 1.5rem;
             align-items: start;
         }
 
         @media (min-width: 1200px) {
-            .menu-layout {
-                grid-template-columns: minmax(0, 1fr) 360px;
-            }
-
-            .menu-add {
-                position: sticky;
-                top: 1.5rem;
+            .menu-builder {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        .menu-card {
-            border: 0;
-            border-radius: 1rem;
-            background: #fff;
-            box-shadow: 0 1px 2px rgba(14, 42, 71, 0.06), 0 6px 20px rgba(14, 42, 71, 0.05);
-        }
-
-        .menu-card-head {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem 1rem;
-            padding: 1.125rem 1.25rem;
-            border-bottom: 1px solid #e8eef4;
-        }
-
-        .menu-card-head h3 {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .menu-card-head p {
-            margin: 0.125rem 0 0;
-            color: #64748b;
-            font-size: 0.8125rem;
-        }
-
+        /* Stays on screen, because the link that was moved can be far down the page */
         .menu-status {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            z-index: 1040;
+            transform: translateX(-50%);
+            pointer-events: none;
+            color: var(--admin-muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .menu-status:not(:empty) {
             display: inline-flex;
             align-items: center;
-            gap: 0.375rem;
-            color: #64748b;
-            font-size: 0.8125rem;
-            transition: opacity 0.3s ease;
-        }
-
-        .menu-status[data-state="idle"] {
-            opacity: 0;
+            gap: 0.5rem;
+            width: max-content;
+            max-width: calc(100vw - 2rem);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            background: var(--admin-surface);
+            box-shadow: 0 1px 2px rgba(14, 42, 71, 0.12), 0 8px 28px rgba(14, 42, 71, 0.2);
         }
 
         .menu-status[data-state="saved"] {
-            color: #0f7a4f;
+            color: var(--admin-success);
         }
 
         .menu-status[data-state="error"] {
-            color: #c81e3a;
+            color: var(--admin-danger);
         }
 
-        .menu-tree,
-        .menu-children {
+        .menu-panel {
+            border-radius: var(--admin-radius-card);
+            background: var(--admin-surface);
+            box-shadow: 0 1px 2px rgba(14, 42, 71, 0.06), 0 6px 20px rgba(14, 42, 71, 0.05);
+        }
+
+        .menu-panel-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.125rem 1.25rem 1rem;
+            border-bottom: 1px solid var(--admin-line-soft);
+        }
+
+        .menu-panel-head h3 {
             margin: 0;
-            padding: 0;
+            font-size: 1.0625rem;
+            font-weight: 600;
+        }
+
+        .menu-panel-head p {
+            max-width: 46ch;
+            margin: 0.25rem 0 0;
+            color: var(--admin-muted);
+            font-size: 0.8125rem;
+        }
+
+        .menu-panel-head .btn {
+            flex-shrink: 0;
+        }
+
+        .menu-list {
+            --menu-indent: 2.25rem;
+            margin: 0;
+            padding: 0.5rem;
             list-style: none;
         }
 
-        .menu-tree {
-            padding: 0.5rem;
-        }
-
-        .menu-row-main {
+        .menu-row {
+            position: relative;
             display: grid;
             grid-template-columns: auto minmax(0, 1fr) auto auto;
             align-items: center;
-            gap: 0.25rem 0.75rem;
-            padding: 0.625rem 0.5rem 0.625rem 0.25rem;
-            border-radius: 0.75rem;
-            transition: background-color 0.2s ease;
+            gap: 0.5rem;
+            min-height: 3.5rem;
+            padding: 0.375rem 0.5rem 0.375rem 0.25rem;
+            border-radius: var(--admin-radius-control);
+            background: var(--admin-surface);
+            transition: margin 0.15s ease, background-color 0.15s ease;
         }
 
-        .menu-row-main:hover {
+        .menu-row:hover {
             background: #f5f8fb;
         }
 
-        .menu-tree > .menu-row + .menu-row {
-            border-top: 1px solid #eef2f6;
+        /* A sub-item is indented and tied to the link it opens from */
+        .menu-row[data-depth="1"] {
+            margin-left: var(--menu-indent);
+        }
+
+        .menu-row[data-depth="1"]::before {
+            content: "";
+            position: absolute;
+            top: -0.375rem;
+            bottom: 50%;
+            left: -1.125rem;
+            width: 0.875rem;
+            border: solid #c4d3e2;
+            border-width: 0 0 2px 2px;
+            border-bottom-left-radius: 6px;
+        }
+
+        .menu-row[data-depth="1"] + .menu-row[data-depth="1"]::before {
+            top: calc(-50% - 1px);
         }
 
         .menu-handle {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 40px;
+            width: 2.25rem;
+            height: 2.75rem;
             padding: 0;
             border: 0;
-            border-radius: 0.5rem;
+            border-radius: var(--admin-radius-chip);
             background: transparent;
-            color: #9aabbd;
-            font-size: 1.125rem;
+            color: #8ea0b3;
+            font-size: 1.25rem;
             cursor: grab;
             touch-action: none;
         }
 
-        .menu-handle:hover,
-        .menu-handle:focus-visible {
-            background: #e8eff6;
-            color: var(--admin-ink, #0e2a47);
+        .menu-handle:hover {
+            background: #e4ecf4;
+            color: var(--admin-ink);
         }
 
-        .menu-row-text {
-            min-width: 0;
-        }
-
-        .menu-row-name {
-            display: block;
-            text-align: left;
-            overflow: hidden;
-            color: var(--admin-ink, #0e2a47);
+        .menu-name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            max-width: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--admin-ink);
+            font-size: 1rem;
             font-weight: 600;
-            text-decoration: none;
+            line-height: 1.35;
+        }
+
+        /* Cuts a long name at its end, which is on the left in Hebrew */
+        .menu-name bdi {
+            min-width: 0;
+            overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
-        .menu-row-name:hover {
-            color: var(--admin-signal, #205fa4);
+        .menu-name:hover {
+            color: var(--admin-signal);
         }
 
-        .menu-children .menu-row-name {
+        .menu-name:hover bdi {
+            text-decoration: underline;
+        }
+
+        .menu-row[data-depth="1"] .menu-name {
             font-weight: 500;
         }
 
-        .menu-row-link {
-            display: flex;
-            gap: 0.5rem;
-            min-width: 0;
-            color: #64748b;
-            font-size: 0.78rem;
-        }
-
-        .menu-row-type {
-            flex-shrink: 0;
-        }
-
-        .menu-row-url {
+        .menu-target {
+            display: block;
             overflow: hidden;
-            color: #94a3b8;
+            color: var(--admin-muted);
+            font-size: 0.8125rem;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
-        .menu-row-flags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.375rem;
+        .menu-target.is-broken {
+            color: var(--admin-danger);
         }
 
-        .menu-flag {
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            white-space: nowrap;
+        .menu-row .form-switch {
+            min-height: 0;
+            margin: 0;
         }
 
-        .menu-flag.is-top {
-            background: #e5effa;
-            color: #164778;
+        .menu-row .form-check-input {
+            margin-top: 0;
         }
 
-        .menu-flag.is-footer {
-            background: #e3f4ec;
-            color: #0f6b45;
+        .menu-row.is-off .menu-name,
+        .menu-row.is-parent-off .menu-name {
+            color: #7b8a99;
+            font-weight: 500;
         }
 
-        .menu-flag.is-off {
-            background: #eef1f4;
-            color: #64748b;
+        .menu-row.is-off .menu-target,
+        .menu-row.is-parent-off .menu-target {
+            opacity: 0.8;
         }
 
-        .menu-row.is-off > .menu-row-main .menu-row-name {
-            color: #8a99a8;
+        .menu-row.is-off .menu-name::after,
+        .menu-row.is-parent-off:not(.is-off) .menu-name::after {
+            content: "Hidden";
+            flex-shrink: 0;
+            padding: 0 0.4rem;
+            border-radius: 4px;
+            background: #e9eef3;
+            color: var(--admin-muted);
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.5;
         }
 
-        .menu-children {
-            margin: 0 0 0.375rem 1.75rem;
-            padding-left: 0.75rem;
-            border-left: 2px solid #e3ebf3;
+        .menu-row.is-parent-off:not(.is-off) .menu-name::after {
+            content: "Hidden with the link above";
         }
 
-        /* An empty sub-item list stays a thin line so nothing shifts when a drag starts. */
-        .menu-children:not(:has(> .menu-row)) {
-            height: 6px;
-            margin: -4px 0 0 2.5rem;
-            padding: 0;
-            border: 0;
-            border-radius: 3px;
+        .menu-row .row-actions-menu {
+            width: max-content;
+            max-width: min(20rem, calc(100vw - 2rem));
         }
 
-        .menu-tree.is-dragging:not(.is-dragging-parent) .menu-children:not(:has(> .menu-row)) {
-            background: repeating-linear-gradient(90deg, #9fb9d4 0 6px, transparent 6px 11px) center / 100% 2px no-repeat;
+        .menu-row .dropdown-item {
+            white-space: normal;
         }
 
-        .menu-ghost > .menu-row-main {
-            background: #e8f1fb;
-            box-shadow: inset 0 0 0 1.5px var(--admin-signal, #205fa4);
+        /* The admin theme makes every span in a dropdown 30px wide */
+        .menu-row .dropdown-item span {
+            width: auto;
         }
 
-        .menu-ghost > .menu-row-main > * {
-            opacity: 0.35;
-        }
-
-        .menu-drag {
-            border-radius: 0.75rem;
-            background: #fff;
-            box-shadow: 0 12px 32px rgba(14, 42, 71, 0.22);
-            opacity: 0.96 !important;
-        }
-
-        .menu-drag .menu-children {
+        .menu-row .dropdown-item[hidden] {
             display: none;
         }
 
-        .menu-row.is-moved > .menu-row-main {
+        /* Where the dragged link will land */
+        .menu-row.menu-ghost {
+            background: #e8f1fb;
+            box-shadow: inset 0 0 0 2px var(--admin-signal);
+        }
+
+        .menu-row.menu-ghost > * {
+            opacity: 0.45;
+        }
+
+        .menu-row.menu-drag {
+            margin-left: 0;
+            box-shadow: 0 12px 32px rgba(14, 42, 71, 0.24);
+            opacity: 0.97 !important;
+        }
+
+        .menu-row.menu-drag::before {
+            display: none;
+        }
+
+        .menu-list.is-dragging,
+        .menu-list.is-dragging * {
+            cursor: grabbing;
+        }
+
+        .menu-row.is-moved {
             animation: menu-moved 1.2s ease;
         }
 
         @keyframes menu-moved {
             from {
-                background: #dcebfa;
+                background: #d5e7fa;
             }
         }
 
-        /* Only offer the moves that make sense for where the item is. */
-        .menu-row:first-child > .menu-row-main [data-menu-move="up"],
-        .menu-row:last-child > .menu-row-main [data-menu-move="down"],
-        .menu-tree > .menu-row:first-child > .menu-row-main [data-menu-move="nest"],
-        .menu-row:has(> .menu-children > .menu-row) > .menu-row-main [data-menu-move="nest"],
-        .menu-children [data-menu-move="nest"],
-        .menu-tree > .menu-row > .menu-row-main [data-menu-move="unnest"] {
-            display: none;
+        .menu-fixed,
+        .menu-empty {
+            margin: 0;
+            color: var(--admin-muted);
+            font-size: 0.8125rem;
+        }
+
+        .menu-fixed {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            border-top: 1px solid var(--admin-line-soft);
         }
 
         .menu-empty {
-            padding: 2.5rem 1.5rem;
-            color: #64748b;
+            padding: 2rem 1.25rem;
             text-align: center;
         }
 
-        .menu-empty .bi {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #9aabbd;
-            font-size: 2rem;
+        .menu-list:has(.menu-row) + .menu-empty,
+        .menu-list:not(:has(.menu-row)) {
+            display: none;
         }
 
-        .menu-add .menu-card-body {
-            padding: 1.25rem;
+        .menu-dialog .modal-content {
+            border: 0;
+            border-radius: var(--admin-radius-card);
+        }
+
+        .menu-dialog .modal-header,
+        .menu-dialog .modal-footer {
+            border-color: var(--admin-line-soft);
+        }
+
+        /* The arrow sits on the right, so a Hebrew choice keeps clear of it */
+        .menu-dialog .form-select {
+            text-align: left;
         }
 
         @media (max-width: 575.98px) {
-            .menu-tree {
+            .menu-list {
+                --menu-indent: 1.5rem;
                 padding: 0.25rem;
             }
 
-            .menu-row-main {
-                grid-template-columns: auto minmax(0, 1fr) auto;
-                grid-template-areas:
-                    "handle text actions"
-                    ". flags flags";
-                padding-right: 0.25rem;
+            .menu-row[data-depth="1"]::before {
+                left: -0.75rem;
+                width: 0.625rem;
             }
 
-            .menu-handle {
-                grid-area: handle;
+            .menu-panel-head {
+                padding-inline: 1rem;
             }
 
-            .menu-row-text {
-                grid-area: text;
-            }
-
-            .menu-row-flags {
-                grid-area: flags;
-                padding-bottom: 0.125rem;
-            }
-
-            .menu-row-main .row-actions {
-                grid-area: actions;
-            }
-
-            .menu-children {
-                margin-left: 1rem;
-                padding-left: 0.5rem;
-            }
-
-            .menu-row-url {
-                display: none;
+            .menu-row.is-parent-off:not(.is-off) .menu-name::after {
+                content: "Hidden";
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .menu-row.is-moved > .menu-row-main {
+            .menu-row {
+                transition: none;
+            }
+
+            .menu-row.is-moved {
                 animation: none;
             }
         }
@@ -322,235 +357,42 @@
 @endsection
 
 @section('content')
-    <div class="d-flex justify-content-between flex-wrap align-items-center gap-3 py-4">
+    <div class="d-flex justify-content-between flex-wrap align-items-end gap-2 py-4">
         <div>
             <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
                 <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
                     <li class="breadcrumb-item">
                         <a href="{{ route('dashboard') }}" aria-label="Dashboard"><i class="bi bi-house-door"></i></a>
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">Menu builder</li>
+                    <li class="breadcrumb-item active" aria-current="page">Menus</li>
                 </ol>
             </nav>
-            <h2 class="h4 mb-1">Menu builder</h2>
-            <p class="mb-0 text-muted small">Choose the links in the website’s top menu and footer.</p>
+            <h2 class="h4 mb-1">Menus</h2>
+            <p class="mb-0 text-muted">Each list shows the links in the same order as the website. Changes are saved straight away.</p>
         </div>
-        <a href="#add-menu-item" class="btn btn-sm btn-gray-800 d-inline-flex align-items-center d-xl-none">
-            <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add item
-        </a>
+        <span class="menu-status" data-menu-status role="status" aria-live="polite"></span>
     </div>
 
-    <div class="menu-layout">
-        <section class="menu-card" aria-labelledby="menu-tree-title">
-            <div class="menu-card-head">
-                <div>
-                    <h3 id="menu-tree-title">Website menu</h3>
-                    <p>Drag <i class="bi bi-grip-vertical" aria-hidden="true"></i> to reorder. Drop an item on the dotted line under another to make it a sub-item.</p>
-                </div>
-                <span class="menu-status" data-menu-status data-state="idle" role="status" aria-live="polite"></span>
-            </div>
+    <div class="menu-builder" data-menu-builder data-reorder-url="{{ route('menus.reorder') }}" data-csrf="{{ csrf_token() }}">
+        @include('backend.menus.panel', [
+            'location' => \App\Enums\MenuLocation::HEADER,
+            'links' => $topMenu,
+            'hint' => 'The first link is on the right of the bar. Drag a link up or down to reorder it, or to the right to put it under the one above.',
+            'fixed' => 'The “צור קשר” button always comes last.',
+        ])
 
-            @if ($menus->isEmpty())
-                <div class="menu-empty">
-                    <i class="bi bi-list-nested" aria-hidden="true"></i>
-                    No menu items yet. Add the first one with the form.
-                </div>
-            @endif
-
-            <ul class="menu-tree" data-menu-tree data-reorder-url="{{ route('menus.reorder') }}">@foreach ($menus as $menu)@include('backend.menus.menu-item', ['menu' => $menu, 'depth' => 0])@endforeach</ul>
-        </section>
-
-        <section class="menu-card menu-add" id="add-menu-item" aria-labelledby="menu-add-title">
-            <div class="menu-card-head">
-                <div>
-                    <h3 id="menu-add-title">Add a menu item</h3>
-                    <p>It goes at the end. Drag it into place after.</p>
-                </div>
-            </div>
-            <div class="menu-card-body">
-                <form action="{{ route('menus.store') }}" method="POST">
-                    @csrf
-                    @include('backend.menus.form', ['menu' => null])
-                    <button type="submit" class="btn btn-gray-800 w-100">
-                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add to menu
-                    </button>
-                </form>
-            </div>
-        </section>
+        @include('backend.menus.panel', [
+            'location' => \App\Enums\MenuLocation::FOOTER,
+            'links' => $footer,
+            'hint' => 'The links under “מפת אתר” at the bottom of every page. Drag a link up or down to reorder it.',
+            'fixed' => 'The “הגדרות עוגיות” link always comes last.',
+        ])
     </div>
+
+    @include('backend.menus.dialog')
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-    <script>
-        (function () {
-            var tree = document.querySelector('[data-menu-tree]');
-            var status = document.querySelector('[data-menu-status]');
-            var notyf = window.Notyf ? new Notyf({ duration: 6000, dismissible: true, position: { x: 'right', y: 'bottom' } }) : null;
-            var queue = Promise.resolve();
-            var statusTimer;
-
-            if (!tree || !window.Sortable) {
-                return;
-            }
-
-            function rowsIn(list) {
-                return Array.prototype.filter.call(list.children, function (element) {
-                    return element.classList.contains('menu-row');
-                });
-            }
-
-            function childList(row) {
-                return row.querySelector(':scope > .menu-children');
-            }
-
-            function hasChildren(row) {
-                var list = childList(row);
-
-                return !!list && rowsIn(list).length > 0;
-            }
-
-            function makeSortable(list) {
-                Sortable.create(list, {
-                    group: 'menu',
-                    handle: '.menu-handle',
-                    draggable: '.menu-row',
-                    animation: 180,
-                    easing: 'cubic-bezier(.2, .8, .2, 1)',
-                    forceFallback: true,
-                    fallbackOnBody: true,
-                    swapThreshold: 0.65,
-                    invertSwap: true,
-                    emptyInsertThreshold: 8,
-                    ghostClass: 'menu-ghost',
-                    dragClass: 'menu-drag',
-                    onStart: function (event) {
-                        tree.classList.add('is-dragging');
-                        tree.classList.toggle('is-dragging-parent', hasChildren(event.item));
-                    },
-                    onMove: function (event) {
-                        return event.to === tree || !hasChildren(event.dragged);
-                    },
-                    onEnd: function (event) {
-                        tree.classList.remove('is-dragging', 'is-dragging-parent');
-
-                        if (event.from !== event.to || event.oldIndex !== event.newIndex) {
-                            settle(event.item);
-                        }
-                    },
-                });
-            }
-
-            /** Top-level items keep a list for sub-items; sub-items never hold one. */
-            function normalize() {
-                rowsIn(tree).forEach(function (row) {
-                    if (!childList(row)) {
-                        var list = document.createElement('ul');
-                        list.className = 'menu-children';
-                        row.appendChild(list);
-                        makeSortable(list);
-                    }
-                });
-
-                tree.querySelectorAll('.menu-children .menu-row > .menu-children').forEach(function (list) {
-                    list.remove();
-                });
-            }
-
-            function settle(row) {
-                normalize();
-                row.classList.remove('is-moved');
-                void row.offsetWidth;
-                row.classList.add('is-moved');
-                save();
-            }
-
-            function setStatus(state, text) {
-                clearTimeout(statusTimer);
-                status.dataset.state = state;
-                status.innerHTML = text;
-
-                if (state === 'saved') {
-                    statusTimer = setTimeout(function () { status.dataset.state = 'idle'; }, 2500);
-                }
-            }
-
-            function serialize() {
-                var items = [];
-
-                rowsIn(tree).forEach(function (row, index) {
-                    items.push({ id: Number(row.dataset.id), parent_id: null, order: index + 1 });
-
-                    rowsIn(childList(row)).forEach(function (child, childIndex) {
-                        items.push({ id: Number(child.dataset.id), parent_id: Number(row.dataset.id), order: childIndex + 1 });
-                    });
-                });
-
-                return items;
-            }
-
-            function save() {
-                var items = serialize();
-                setStatus('saving', '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Saving…');
-
-                queue = queue.then(function () {
-                    return fetch(tree.dataset.reorderUrl, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': @json(csrf_token()),
-                        },
-                        body: JSON.stringify({ items: items }),
-                    }).then(function (response) {
-                        return response.json().catch(function () { return {}; }).then(function (body) {
-                            if (!response.ok) {
-                                throw new Error(body.message || 'The new order could not be saved.');
-                            }
-
-                            setStatus('saved', '<i class="bi bi-check2-circle" aria-hidden="true"></i> Saved');
-                        });
-                    }).catch(function (error) {
-                        setStatus('error', '<i class="bi bi-exclamation-circle" aria-hidden="true"></i> Not saved');
-
-                        if (notyf) {
-                            notyf.error(error.message + ' The page will reload with the last saved order.');
-                        }
-
-                        setTimeout(function () { window.location.reload(); }, 2500);
-                    });
-                });
-            }
-
-            function move(row, direction) {
-                var previous = row.previousElementSibling;
-                var next = row.nextElementSibling;
-
-                if (direction === 'up' && previous) {
-                    previous.before(row);
-                } else if (direction === 'down' && next) {
-                    next.after(row);
-                } else if (direction === 'nest' && previous && !hasChildren(row)) {
-                    childList(previous).appendChild(row);
-                } else if (direction === 'unnest') {
-                    row.parentElement.closest('.menu-row').after(row);
-                } else {
-                    return;
-                }
-
-                settle(row);
-                row.querySelector('.row-actions-toggle').focus();
-            }
-
-            tree.addEventListener('click', function (event) {
-                var button = event.target.closest('[data-menu-move]');
-
-                if (button) {
-                    move(button.closest('.menu-row'), button.dataset.menuMove);
-                }
-            });
-
-            [tree].concat(Array.prototype.slice.call(tree.querySelectorAll('.menu-children'))).forEach(makeSortable);
-        })();
-    </script>
+    <script src="{{ asset('backend/vendor/sortablejs/Sortable.min.js') }}"></script>
+    <script src="{{ asset('backend/js/menu-builder.js').'?v='.filemtime(public_path('backend/js/menu-builder.js')) }}"></script>
 @endpush

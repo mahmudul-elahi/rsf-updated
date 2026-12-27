@@ -51,7 +51,7 @@ class FrontendComposer
                 return collect();
             }
 
-            return Menu::active()->where('show_in_footer', true)->orderBy('order')->get();
+            return Menu::active()->where('show_in_footer', true)->orderBy('order')->orderBy('id')->get();
         });
 
         $eventProjects = $view->getData()['eventProjects'] ?? $view->getFactory()->shared('eventProjects');

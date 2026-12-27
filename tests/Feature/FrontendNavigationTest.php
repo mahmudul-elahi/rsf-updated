@@ -25,21 +25,16 @@ test('a parent item opens its submenu, which starts with its own page', function
         ->assertSeeInOrder(['data-bs-toggle="menu"', 'אודות', 'class="menu"', 'href="/pages/about"', 'href="/pages/faq"'], escape: false);
 });
 
-test('admin can hide a menu item from the top menu', function (): void {
+test('admin can hide a menu item from the top menu and show it again', function (): void {
     $menu = Menu::create(['name' => 'פרטיות', 'url' => '/pages/privacy', 'type' => 'custom']);
+    Menu::create(['name' => 'שאלות', 'url' => '/pages/faq', 'type' => 'custom']);
+    $this->actingAs(admin());
 
-    $this->actingAs(admin())
-        ->put(route('menus.update', $menu), [
-            'name' => 'פרטיות',
-            'url' => '/pages/privacy',
-            'type' => 'custom',
-            'is_active' => '1',
-            'show_in_header' => '0',
-            'show_in_footer' => '1',
-        ])
-        ->assertRedirect(route('menus.index'));
+    $this->putJson(route('menus.visibility', $menu), ['is_active' => false])->assertOk();
+    $this->get(route('contact.index'))->assertDontSee('/pages/privacy')->assertSee('/pages/faq');
 
-    $this->assertDatabaseHas('menus', ['id' => $menu->id, 'show_in_header' => false, 'show_in_footer' => true]);
+    $this->putJson(route('menus.visibility', $menu), ['is_active' => true])->assertOk();
+    $this->get(route('contact.index'))->assertSee('/pages/privacy');
 });
 
 test('navigation migration renames items and moves legal pages to the footer', function (): void {

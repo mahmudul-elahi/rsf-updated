@@ -139,7 +139,7 @@
             <li class="nav-item {{ request()->routeIs('menus.*') ? 'active' : '' }}">
                 <a href="{{ route('menus.index') }}" class="nav-link d-flex align-items-center" @if (request()->routeIs('menus.*')) aria-current="page" @endif>
                     <span class="sidebar-icon"><i class="bi bi-list-nested"></i></span>
-                    <span class="sidebar-text">Menu builder</span>
+                    <span class="sidebar-text">Menus</span>
                 </a>
             </li>
             <li class="nav-item {{ request()->routeIs('settings.*') ? 'active' : '' }}">
