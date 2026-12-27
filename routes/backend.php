@@ -31,6 +31,7 @@ Route::prefix('admin')->middleware(['role:'.UserRole::ADMIN->value, 'auth'])->gr
 
     Route::get('homepage', [HomepageController::class, 'edit'])->name('homepage.edit');
     Route::put('homepage', [HomepageController::class, 'update'])->name('homepage.update');
+    Route::put('clients/visibility', [ClientController::class, 'updateVisibility'])->name('clients.visibility');
     Route::resource('clients', ClientController::class)->except(['create', 'show', 'edit']);
     Route::resource('team-members', TeamMemberController::class)->except('show');
     Route::resource('blogs', BlogController::class)->except('show');

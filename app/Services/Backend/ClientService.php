@@ -3,6 +3,8 @@
 namespace App\Services\Backend;
 
 use App\Models\Client;
+use App\Models\Setting;
+use App\View\SiteSettings;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
@@ -19,6 +21,22 @@ class ClientService
     public function all(): Collection
     {
         return Client::ordered()->get();
+    }
+
+    public function areLogosVisible(): bool
+    {
+        return SiteSettings::showsClientLogos();
+    }
+
+    /**
+     * Shows or hides every client and partner logo on the website, without changing the clients themselves.
+     */
+    public function setLogosVisible(bool $isVisible): void
+    {
+        Setting::updateOrCreate(
+            ['key' => SiteSettings::CLIENT_LOGOS_SETTING],
+            ['value' => $isVisible ? '1' : '0'],
+        );
     }
 
     /**

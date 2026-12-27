@@ -31,6 +31,27 @@
     @endif
 
     <div class="card card-body border-0 shadow mb-4">
+        <form action="{{ route('clients.visibility') }}" method="POST">
+            @csrf
+            @method('PUT')
+            <input type="hidden" name="is_visible" value="0">
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" role="switch" name="is_visible" id="logos-visible" value="1"
+                    aria-describedby="logos-visible-hint" onchange="this.form.requestSubmit()" @checked($areLogosVisible)>
+                <label class="form-check-label fw-bold" for="logos-visible">Show client logos on the website</label>
+                <small class="d-block text-muted" id="logos-visible-hint">
+                    @if ($areLogosVisible)
+                        On: visitors see the logos on the homepage and the About page.
+                    @else
+                        Off: the logos are hidden from visitors. You can still add and edit clients below.
+                    @endif
+                </small>
+            </div>
+            <noscript><button type="submit" class="btn btn-primary btn-sm mt-3">Save</button></noscript>
+        </form>
+    </div>
+
+    <div class="card card-body border-0 shadow mb-4">
         <h3 class="h6 mb-3">Add a client</h3>
         <form action="{{ route('clients.store') }}" method="POST" enctype="multipart/form-data">
             @csrf

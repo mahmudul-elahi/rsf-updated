@@ -347,7 +347,7 @@
                 <div class="mb-3">
                     <label for="clients_title" class="form-label">Client logos title</label>
                     <input type="text" name="clients_title" id="clients_title" dir="rtl" class="form-control" value="{{ old('clients_title', $content['clients_title']) }}">
-                    <small class="form-text text-muted">Logos are managed in <a href="{{ route('clients.index') }}">Client logos</a>. The strip is hidden until a logo is added.</small>
+                    <small class="form-text text-muted">Logos are managed in <a href="{{ route('clients.index') }}">Client logos</a>. The strip is hidden until logos are added and turned on there.</small>
                 </div>
                 <div>
                     <label for="summary" class="form-label">Company summary</label>

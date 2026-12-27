@@ -14,6 +14,9 @@ class SiteSettings
 {
     public const CACHE_KEY = 'frontend_settings';
 
+    /** The setting behind the on/off switch under Admin > Client logos. */
+    public const CLIENT_LOGOS_SETTING = 'show_client_logos';
+
     private const string DEFAULT_SITE_NAME = 'RSF Israel AV';
 
     /**
@@ -41,6 +44,14 @@ class SiteSettings
     public static function forget(): void
     {
         Cache::memo()->forget(self::CACHE_KEY);
+    }
+
+    /**
+     * Off until someone turns it on, so logos are never shown before the clients gave permission.
+     */
+    public static function showsClientLogos(): bool
+    {
+        return (self::all()[self::CLIENT_LOGOS_SETTING] ?? null) === '1';
     }
 
     /**

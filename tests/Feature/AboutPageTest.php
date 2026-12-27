@@ -6,7 +6,9 @@ use App\Models\Client;
 use App\Models\Menu;
 use App\Models\Page;
 use App\Models\Project;
+use App\Models\Setting;
 use App\Models\TeamMember;
+use App\View\SiteSettings;
 
 function aboutPage(): Page
 {
@@ -21,6 +23,7 @@ it('shows the sections of the About page in order and ends with a contact link',
     TeamMember::factory()->author()->create(['name' => 'בעלים', 'sort_order' => 1, 'slug' => 'owner']);
     TeamMember::factory()->hidden()->create(['name' => 'מוסתר']);
     Project::factory()->create(['title' => 'פרויקט נבחר', 'is_featured' => true]);
+    Setting::create(['key' => SiteSettings::CLIENT_LOGOS_SETTING, 'value' => '1']);
     Client::factory()->create(['name' => 'לקוח']);
     Client::factory()->create(['name' => 'שותף', 'type' => ClientType::PARTNER]);
 

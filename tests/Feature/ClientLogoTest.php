@@ -1,11 +1,51 @@
 <?php
 
+use App\Enums\ClientType;
+use App\Enums\PageSchemaType;
 use App\Models\Client;
+use App\Models\Page;
+use App\Models\Setting;
+use App\Models\User;
+use App\View\SiteSettings;
 use Database\Seeders\ClientSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
-beforeEach(fn () => Storage::fake('public'));
+beforeEach(function (): void {
+    Storage::fake('public');
+    Setting::create(['key' => SiteSettings::CLIENT_LOGOS_SETTING, 'value' => '1']);
+});
+
+it('keeps the logos hidden until they are turned on', function (): void {
+    Setting::where('key', SiteSettings::CLIENT_LOGOS_SETTING)->sole()->delete();
+    Client::factory()->create(['name' => 'מוזיאון בדיקה']);
+
+    $this->get(route('home'))->assertOk()->assertDontSee('client-logos', false)->assertDontSee('מוזיאון בדיקה');
+    $this->actingAs(admin())->get(route('clients.index'))->assertOk()->assertSee('Off: the logos are hidden');
+});
+
+it('hides and shows the logos on the homepage and the About page from the admin', function (): void {
+    Client::factory()->create(['name' => 'מוזיאון בדיקה']);
+    Client::factory()->create(['name' => 'שותף בדיקה', 'type' => ClientType::PARTNER]);
+    Page::factory()->create(['schema_type' => PageSchemaType::ABOUT]);
+    $this->actingAs(admin());
+
+    $this->put(route('clients.visibility'), ['is_visible' => '0'])->assertSessionHasNoErrors()->assertSessionHas('success');
+    $this->get(route('home'))->assertOk()->assertDontSee('מוזיאון בדיקה');
+    $this->get(route('about'))->assertOk()->assertDontSee('מוזיאון בדיקה')->assertDontSee('שותף בדיקה');
+
+    $this->put(route('clients.visibility'), ['is_visible' => '1'])->assertSessionHasNoErrors();
+    $this->get(route('home'))->assertSee('alt="מוזיאון בדיקה"', false);
+    $this->get(route('about'))->assertSee('alt="מוזיאון בדיקה"', false)->assertSee('alt="שותף בדיקה"', false);
+    expect(Client::count())->toBe(2);
+});
+
+it('lets only admins turn the logos on or off', function (): void {
+    $this->put(route('clients.visibility'), ['is_visible' => '0']);
+    $this->actingAs(User::factory()->create())->put(route('clients.visibility'), ['is_visible' => '0'])->assertForbidden();
+
+    expect(SiteSettings::showsClientLogos())->toBeTrue();
+});
 
 it('hides the logo strip until a client is added', function (): void {
     $this->get(route('home'))->assertOk()->assertDontSee('client-logos', false);

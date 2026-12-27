@@ -1,6 +1,6 @@
 @props(['title', 'clients'])
 
-@if ($clients->isNotEmpty())
+@if (\App\View\SiteSettings::showsClientLogos() && $clients->isNotEmpty())
     <section class="client-logos" dir="rtl">
         <div class="container">
             <h2>{{ $title }}</h2>
