@@ -52,26 +52,28 @@
     outline-offset: 2px;
 }
 
+/* A sheet along the bottom of the screen, so the page above it stays in view */
 .a11y-panel {
     position: fixed;
-    right: 24px;
-    bottom: 96px;
+    inset-inline: 0;
+    bottom: 0;
     z-index: 1060;
-    width: 400px;
-    max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 120px);
-    max-height: calc(100dvh - 120px);
+    max-width: 1240px;
+    max-height: min(100vh, max(50vh, 300px));
+    max-height: min(100dvh, max(50dvh, 300px));
+    margin-inline: auto;
     padding: 0 var(--a11y-gap) var(--a11y-gap);
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-block: 80px 16px;
     scrollbar-width: none;
     border: 1px solid var(--a11y-line);
-    border-radius: 16px;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
     background: var(--a11y-surface);
     color: var(--a11y-ink);
     text-align: start;
-    box-shadow: 0 16px 48px rgba(15, 30, 55, 0.28);
+    box-shadow: 0 -8px 40px rgba(15, 30, 55, 0.28);
 }
 
 .a11y-head,
@@ -221,12 +223,34 @@
         height: 48px;
         font-size: 26px;
     }
+}
 
+/* With room to spare, each group of choices is one row and the text size sits next to its title */
+@media (min-width: 992px) {
     .a11y-panel {
-        right: 12px;
-        bottom: 72px;
-        max-height: calc(100vh - 96px);
-        max-height: calc(100dvh - 96px);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        max-height: min(100vh, max(50vh, 400px));
+        max-height: min(100dvh, max(50dvh, 400px));
+    }
+
+    .a11y-panel > :not(#a11y-options, .a11y-size) {
+        grid-column: 1 / -1;
+    }
+
+    .a11y-panel .a11y-grid {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+
+    .a11y-panel .a11y-size {
+        width: 300px;
+        margin: 10px 0 8px;
+        padding: 4px;
+    }
+
+    .a11y-foot {
+        margin-top: 12px;
     }
 }
 

@@ -28,6 +28,16 @@ it('replaces the removed clients with the new one in the same place', function (
     expect(public_path((string) Client::where('name', RSF_NEW_CLIENT)->value('logo')))->toBeFile();
 });
 
+it('gives Rosh Hanikra its new logo and keeps its details', function (): void {
+    $client = Client::factory()->create(['name' => 'ראש הנקרה', 'logo' => 'storage/clients/old.webp', 'website' => 'https://example.com', 'sort_order' => 4]);
+
+    (require database_path('migrations/2026_12_27_112454_use_new_rosh_hanikra_logo.php'))->up();
+
+    expect($client->refresh())->website->toBe('https://example.com')->sort_order->toBe(4)
+        ->and(public_path((string) $client->logo))->toBeFile()->toEndWith('rosh-hanikra-tourism.webp')
+        ->and(Client::count())->toBe(1);
+});
+
 it('publishes the author page without replacing texts written in the admin', function (): void {
     $author = TeamMember::factory()->author()->hidden()->create(['slug' => 'אודי-לנדאו', 'role' => null, 'summary' => 'טקסט שנכתב בניהול']);
 

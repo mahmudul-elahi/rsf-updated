@@ -2855,22 +2855,16 @@ input[dir="ltr"] {
 }
 
 /* The number of columns comes from the page, so the logos always fill two rows.
-   When the screen is too narrow for them, the rows scroll sideways instead of wrapping. */
+   The columns shrink with the screen, and every logo scales down to stay whole. */
 .client-logos ul {
     display: grid;
-    grid-template-columns: repeat(var(--logo-columns), minmax(108px, 180px));
+    grid-template-columns: repeat(var(--logo-columns), minmax(0, 180px));
     align-items: center;
     justify-items: center;
-    justify-content: safe center;
-    gap: 36px 40px;
+    justify-content: center;
+    gap: 36px clamp(20px, 3vw, 40px);
     margin: 0;
     padding: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.client-logos ul::-webkit-scrollbar {
-    display: none;
 }
 
 .client-logos img {
@@ -3103,8 +3097,17 @@ input[dir="ltr"] {
         margin-bottom: 40px;
     }
 
+    /* Two rows would make the logos too small to read on a phone, so they go three across */
     .client-logos ul {
-        gap: 28px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px 20px;
+    }
+
+    .client-logos li {
+        display: flex;
+        justify-content: center;
+        width: calc((100% - 40px) / 3);
     }
 
     .client-logos img {
