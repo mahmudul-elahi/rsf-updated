@@ -79,7 +79,7 @@ new class extends Component
             @forelse ($this->blogs as $blog)
                 <div class="md:col-6 lg:col-4" wire:key="blog-{{ $blog->id }}">
                     <div class="blog-card">
-                        <img src="{{ asset($blog->image) }}" {{ ImageSize::attributes($blog->image) }} alt="{{ $blog->heading }}" class="blog-card-image" loading="lazy">
+                        <img src="{{ asset($blog->image) }}" {{ ImageSize::attributes($blog->image) }} alt="{{ $blog->heading }}" class="blog-card-image" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                         <div class="blog-card-body">
                             <h3 class="blog-card-title">{{ $blog->heading }}</h3>
                             <p class="blog-card-excerpt">{{ Excerpt::fromHtml($blog->description, 120) }}</p>

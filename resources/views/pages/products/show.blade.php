@@ -92,7 +92,7 @@ new class extends Component
 
             <div class="media-content">
                 <div class="product-details-image">
-                    <img src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" title="{{ $product->heading }}">
+                    <img fetchpriority="high" src="{{ asset($product->image) }}" {{ ImageSize::attributes($product->image) }} alt="{{ $product->heading }}" title="{{ $product->heading }}">
                 </div>
 
                 <x-frontend.rich-content class="product-details-content" :html="$sections['intro']" />

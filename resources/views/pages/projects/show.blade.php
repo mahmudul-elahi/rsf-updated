@@ -69,7 +69,7 @@ new class extends Component
 
             <div class="media-content">
                 <div class="project-details-image">
-                    <img src="{{ asset($project->image) }}" {{ ImageSize::attributes($project->image) }} alt="{{ $project->title }}" title="{{ $project->title }}">
+                    <img fetchpriority="high" src="{{ asset($project->image) }}" {{ ImageSize::attributes($project->image) }} alt="{{ $project->title }}" title="{{ $project->title }}">
                 </div>
 
                 <x-frontend.rich-content class="project-details-content" :html="$project->description" />

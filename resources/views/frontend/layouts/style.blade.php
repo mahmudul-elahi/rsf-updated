@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="{{ asset('frontend/lib/bootstrap/css/bootstrap.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/bootstrap-icons/bootstrap-icons.min.css') }}" />
 <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}" />
+<link rel="stylesheet" href="{{ asset('frontend/icon/site-icons/site-icons.css').'?v='.filemtime(public_path('frontend/icon/site-icons/site-icons.css')) }}">
 <link rel="stylesheet" href="{{ asset('frontend/lib/lenis/lenis.css') }}">
 <link rel="stylesheet" href="{{ asset('frontend/lib/swiper/swiper-bundle.min.css') }}">
 <link rel="stylesheet" href="{{ asset('frontend/css/style.css').'?v='.filemtime(public_path('frontend/css/style.css')) }}" />
