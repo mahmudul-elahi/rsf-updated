@@ -38,6 +38,7 @@ class ProjectService
         }
 
         $project = Project::create($data);
+        $this->freeHomePosition($project);
         $this->syncKeywordTags->handle($project, $data['meta_keyword'] ?? null);
 
         return $project;
@@ -53,6 +54,7 @@ class ProjectService
         }
 
         $project->update($data);
+        $this->freeHomePosition($project);
         $this->syncKeywordTags->handle($project, $data['meta_keyword'] ?? null);
     }
 
@@ -60,5 +62,15 @@ class ProjectService
     {
         $project->syncTags([]);
         $project->delete();
+    }
+
+    /**
+     * A place on the homepage holds one project, so the project that had it before gives it up.
+     */
+    private function freeHomePosition(Project $project): void
+    {
+        if ($project->home_position !== null) {
+            Project::whereKeyNot($project->id)->where('home_position', $project->home_position)->update(['home_position' => null]);
+        }
     }
 }

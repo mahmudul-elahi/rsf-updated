@@ -74,10 +74,23 @@ new class extends Component
     {
         return StoreContactSubmission::rules();
     }
+
+    /**
+     * This form asks for the visitor's site; the other forms use the same field for a company.
+     *
+     * @return array<string, string>
+     */
+    protected function validationAttributes(): array
+    {
+        return ['company_name' => 'שם האתר'];
+    }
 };
 ?>
 
 @php($fields = array_keys($this->rules()))
+@php($inputs = array_diff($fields, ['details']))
+{{-- The fields sit in pairs; one left over takes the whole row --}}
+@php($fullWidthField = count($inputs) % 2 === 1 ? end($inputs) : null)
 @php($privacyEmail = (\App\View\SiteSettings::all()['contact_email'] ?? null) ?: 'udi@rsf-israel.com')
 
 <div class="contact-form-section" dir="rtl">
@@ -105,12 +118,12 @@ new class extends Component
         <div class="row">
             @foreach ([
                 ['full_name', 'שם מלא', 'למשל: ישראל ישראלי', 'text'],
-                ['company_name', 'שם החברה', "למשל: טכנולוגיות בע''מ", 'text'],
-                ['email', 'אימייל', 'name@example.com', 'email'],
                 ['phone', 'טלפון', '050-0000000', 'tel'],
+                ['company_name', 'שם האתר', 'למשל: מוזיאון העיר', 'text'],
+                ['email', 'אימייל', 'name@example.com', 'email'],
             ] as [$field, $label, $placeholder, $type])
                 @continue(! in_array($field, $fields, true))
-                <div class="{{ $field === 'phone' && ! in_array('company_name', $fields, true) ? 'md:col-12' : 'md:col-6' }}" wire:key="contact-field-{{ $field }}">
+                <div class="{{ $field === $fullWidthField ? 'md:col-12' : 'md:col-6' }}" wire:key="contact-field-{{ $field }}">
                     <div class="mb-5">
                         <label for="{{ $formId }}_{{ $field }}" class="form-label">{{ $label }}</label>
                         <input type="{{ $type }}" @if (in_array($type, ['email', 'tel'], true)) dir="ltr" @endif class="form-control @error($field) is-invalid @enderror"

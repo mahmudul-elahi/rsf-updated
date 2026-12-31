@@ -160,39 +160,6 @@ body.translate-landing {
     border-bottom: 1px solid var(--hairline);
 }
 
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-family);
-    font-size: 16px;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 22px;
-}
-
-.dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--amber);
-    animation: pulse 1.8s ease-in-out infinite;
-}
-
-@keyframes pulse {
-    0%,
-    100% {
-        opacity: 1;
-        box-shadow: 0 0 0 0 rgba(46, 139, 201, 0.5);
-    }
-
-    50% {
-        opacity: 0.6;
-        box-shadow: 0 0 0 6px rgba(46, 139, 201, 0);
-    }
-}
-
 .hero h1 {
     font-size: clamp(34px, 4.2vw, 60px);
     line-height: 1.12;
@@ -966,68 +933,6 @@ body.translate-landing {
     border: 0 !important;
 }
 
-/* Cookie banner: this page has no Bootstrap, so the banner gets its own layout here */
 [x-cloak] {
     display: none !important;
-}
-
-.translate-landing #cookieConsent {
-    position: fixed;
-    inset-inline: 0;
-    bottom: 0;
-    padding: 16px;
-    font-family: var(--font-family);
-}
-
-.translate-landing #cookieConsent .card {
-    max-width: 420px;
-    padding: 24px;
-    border-radius: 20px;
-    background: var(--paper);
-    color: var(--text);
-    box-shadow: 0 12px 40px rgba(22, 71, 120, 0.25);
-}
-
-.translate-landing #cookieConsent .cookie-title {
-    margin: 0 0 8px;
-    color: var(--ink);
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.translate-landing #cookieConsent p {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-.translate-landing #cookieConsent a {
-    color: var(--button);
-}
-
-.translate-landing #cookieConsent .d-flex {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.translate-landing #cookieConsent button {
-    flex: 1;
-    min-height: 48px;
-    border: 2px solid var(--button);
-    border-radius: 12px;
-    font-family: var(--font-family);
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.translate-landing #cookieConsent .button-primary {
-    background: var(--button);
-    color: #fff;
-}
-
-.translate-landing #cookieConsent .button-outline-primary {
-    background: transparent;
-    color: var(--button);
 }

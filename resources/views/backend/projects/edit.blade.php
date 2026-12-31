@@ -110,6 +110,8 @@
                 <label class="form-check-label" for="is_featured">Show under selected projects on the About page</label>
             </div>
 
+            @include('backend.projects.home-position', ['position' => $project->home_position])
+
             <div class="admin-sticky-actions">
                 <button type="submit" class="btn btn-primary">
                     <svg class="icon icon-xs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"

@@ -24,7 +24,7 @@ new class extends Component
             'homepage' => HomepageContent::from($settings),
             'heroImage' => HomepageContent::heroImage($settings),
             'products' => Product::latest()->take(3)->get(),
-            'projects' => Project::orderByDesc('is_featured')->latest()->take(3)->get(),
+            'projects' => Project::forHomepage()->get(),
             'rentalPage' => $linkedPages->get('השכרת-מערכות'),
             'visitorPage' => $linkedPages->get('חוויית-מבקר'),
             'clients' => Client::ordered()->where('type', ClientType::CLIENT)->get(),

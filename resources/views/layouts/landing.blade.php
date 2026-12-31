@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="{{ asset('frontend/icon/fontawesome-free-7.2.0-web/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/translate-landing.css').'?v='.filemtime(public_path('frontend/css/translate-landing.css')) }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/accessibility.css').'?v='.filemtime(public_path('frontend/css/accessibility.css')) }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/cookie-consent.css').'?v='.filemtime(public_path('frontend/css/cookie-consent.css')) }}">
     <script src="{{ asset('frontend/js/accessibility.js').'?v='.filemtime(public_path('frontend/js/accessibility.js')) }}"></script>
     @livewireStyles
 </head>

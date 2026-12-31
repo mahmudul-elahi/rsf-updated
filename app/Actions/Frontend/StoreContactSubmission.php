@@ -25,9 +25,9 @@ class StoreContactSubmission
 
         return collect([
             'full_name' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:255', Rule::regex('/^[0-9+ -]+$/')],
             'company_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:255', Rule::regex('/^[0-9+ -]+$/')],
             'details' => ['required', 'string', 'max:5000'],
         ])
             ->reject(fn (array $rules, string $field): bool => in_array($field, HomepageContent::OPTIONAL_CONTACT_FIELDS, true)
@@ -36,7 +36,7 @@ class StoreContactSubmission
     }
 
     /**
-     * @param  array{full_name: string, email: string, company_name?: string, phone?: string, details?: string}  $data
+     * @param  array{full_name: string, phone?: string, company_name?: string, email?: string, details?: string}  $data
      */
     public function handle(array $data): Email
     {

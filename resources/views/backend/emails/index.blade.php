@@ -57,7 +57,7 @@
                     </div>
                     <div class="col-12 col-lg-7 d-flex align-items-center mt-3 mt-lg-0 ps-0">
                         <span
-                            class="{{ $email->is_read ? 'fw-light' : 'fw-bolder' }} ps-lg-5">{{ Str::limit($email->details, 100, '...') }}</span>
+                            class="{{ $email->is_read ? 'fw-light' : 'fw-bolder' }} ps-lg-5">{{ $email->excerpt() }}</span>
                     </div>
                 </div>
             </div>

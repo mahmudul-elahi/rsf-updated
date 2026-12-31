@@ -1,5 +1,6 @@
 <?php
 
+use App\Mail\ContactSubmissionNotification;
 use App\Models\Email;
 use App\Models\Setting;
 use App\View\HomepageContent;
@@ -16,7 +17,7 @@ function showContactFields(array $fields): void
 }
 
 it('leaves out the company name when it is switched off', function (): void {
-    showContactFields(['phone', 'details']);
+    showContactFields(['phone', 'email', 'details']);
 
     Livewire::test('frontend.contact-form')
         ->assertDontSee('wire:model="company_name"', false)
@@ -25,14 +26,36 @@ it('leaves out the company name when it is switched off', function (): void {
         ->assertHasNoErrors('company_name');
 });
 
-it('asks for all five fields by default', function (): void {
+it('asks only for the name, phone and site name by default', function (): void {
     Livewire::test('frontend.contact-form')
+        ->assertSeeInOrder(['שם מלא', 'טלפון', 'שם האתר'])
+        ->assertDontSee('wire:model="email"', false)
+        ->assertDontSee('wire:model="details"', false)
         ->call('requestPrivacyConfirmation')
-        ->assertHasErrors(['full_name', 'company_name', 'email', 'phone', 'details']);
+        ->assertHasErrors(['full_name', 'phone', 'company_name'])
+        ->assertHasNoErrors(['email', 'details']);
+});
+
+it('saves a message without an email address and emails the team the phone number to call', function (): void {
+    config(['mail.to_address' => 'team@example.com']);
+
+    Livewire::test('frontend.contact-form')
+        ->set(['full_name' => 'ישראל', 'phone' => '050-1234567', 'company_name' => 'מוזיאון העיר'])
+        ->call('requestPrivacyConfirmation')
+        ->assertHasNoErrors()
+        ->call('send')
+        ->assertSee('הודעתך נשלחה בהצלחה!');
+
+    expect(Email::sole())->email->toBeNull()->phone->toBe('050-1234567')->company_name->toBe('מוזיאון העיר');
+    Mail::assertSent(ContactSubmissionNotification::class, function (ContactSubmissionNotification $mail): bool {
+        $mail->assertSeeInHtml('מוזיאון העיר')->assertSeeInHtml('please call');
+
+        return $mail->hasTo('team@example.com') && $mail->envelope()->replyTo === [];
+    });
 });
 
 it('hides switched off fields and accepts the form without them', function (): void {
-    showContactFields(['phone']);
+    showContactFields(['phone', 'email']);
 
     Livewire::test('frontend.contact-form')
         ->assertSee('wire:model="phone"', false)
@@ -47,7 +70,7 @@ it('hides switched off fields and accepts the form without them', function (): v
 });
 
 it('accepts only a name and an email when the other fields are off', function (): void {
-    showContactFields([]);
+    showContactFields(['email']);
 
     Livewire::test('frontend.contact-form')
         ->call('requestPrivacyConfirmation')
@@ -67,6 +90,8 @@ it('does not send before the privacy terms are confirmed', function (): void {
 });
 
 it('refuses a message that is too long', function (int $length, bool $isAccepted): void {
+    showContactFields(['phone', 'company_name', 'email', 'details']);
+
     $form = Livewire::test('frontend.contact-form')
         ->set(['full_name' => 'ישראל', 'company_name' => 'חברה', 'email' => 'visitor@example.com', 'phone' => '050-0000000', 'details' => str_repeat('א', $length)])
         ->call('requestPrivacyConfirmation');

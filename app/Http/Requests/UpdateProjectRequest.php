@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Project;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -20,6 +21,7 @@ class UpdateProjectRequest extends FormRequest
             'description' => ['required', 'string'],
             'client_website' => ['nullable', 'url', 'max:255'],
             'is_featured' => ['sometimes', 'boolean'],
+            'home_position' => ['nullable', 'integer', 'between:1,'.Project::HOME_COUNT],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
             'meta_keyword' => ['nullable', 'string'],

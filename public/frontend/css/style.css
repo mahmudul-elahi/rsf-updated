@@ -1462,46 +1462,6 @@ section.details {
     inset-inline-start: 0;
 }
 
-#cookieConsent {
-    transition: all 0.5s ease-in-out;
-}
-
-@media (max-width: 576px) {
-    #cookieConsent .container {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
-
-    #cookieConsent .card {
-        margin-bottom: 10px;
-    }
-}
-
-#cookieConsent button {
-    transition: opacity 0.3s ease-in-out;
-}
-
-#cookieConsent .cookie-title {
-    margin-bottom: 8px;
-    color: var(--Primary-main);
-    font-weight: 600;
-    line-height: 130%;
-    text-align: center;
-    font-size: var(--fs-h3);
-}
-
-#cookieConsent p {
-    color: var(--Primary-main);
-    font-weight: 500;
-    line-height: 150%;
-    text-align: center;
-    font-size: var(--fs-small);
-}
-
-.card-glow {
-    box-shadow: 0px 10px 60px 0px rgba(134, 194, 254, 0.4) !important;
-}
-
 /* ******************************
     Model-Section-End
 ********************************/
@@ -1533,7 +1493,6 @@ body,
 .system-rantal,
 .product-details-page,
 .contact-popup-modal,
-#cookieConsent .card,
 .product-search input,
 .contact-form-section input,
 .contact-form-section textarea,
@@ -1777,16 +1736,6 @@ body,
 }
 
 /* --- Cookie Consent --- */
-[data-bs-theme="dark"] #cookieConsent .card {
-    background: #161b22 !important;
-    border-color: #30363d !important;
-}
-
-[data-bs-theme="dark"] #cookieConsent .cookie-title,
-[data-bs-theme="dark"] #cookieConsent p {
-    color: #90caf9 !important;
-}
-
 /* --- Blog Section --- */
 [data-bs-theme="dark"] .blog-section {
     background: #0f1117 !important;
@@ -3862,6 +3811,11 @@ input[dir="ltr"] {
 }
 
 /* Clients that have no logo yet are shown by name */
+/* A tall, narrow logo would be too small to read at the height of the wide ones */
+.client-logos img.is-tall {
+    height: 104px;
+}
+
 .client-logos .client-name {
     display: block;
     max-width: 220px;
@@ -4475,17 +4429,6 @@ main:focus {
 .product-search {
     width: 340px;
     max-width: 100%;
-}
-
-/* The cookie notice sits above the WhatsApp and accessibility buttons instead of covering them */
-#cookieConsent {
-    bottom: 72px;
-}
-
-@media (max-width: 767.98px) {
-    #cookieConsent {
-        bottom: 56px;
-    }
 }
 
 /* Text on a photo or a blue background stays white in dark mode */

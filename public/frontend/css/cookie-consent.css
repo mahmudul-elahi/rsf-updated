@@ -1,0 +1,112 @@
+/* ******************************
+    Cookie Bar
+********************************/
+.cookie-bar {
+    --cookie-ink: #164778;
+    --cookie-surface: #fff;
+    --cookie-line: #d5dfea;
+    --cookie-button: #205fa4;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1050;
+    padding: 10px 24px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--cookie-line);
+    background: var(--cookie-surface);
+    color: var(--cookie-ink);
+    font-family: "Heebo", sans-serif;
+    box-shadow: 0 -4px 16px rgba(15, 30, 55, 0.12);
+}
+
+[data-bs-theme="dark"] .cookie-bar {
+    --cookie-ink: #c9e2fb;
+    --cookie-surface: #161b22;
+    --cookie-line: #3a4452;
+}
+
+.cookie-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 28px;
+    max-width: 1240px;
+    margin-inline: auto;
+}
+
+.cookie-bar p {
+    margin: 0;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: start;
+}
+
+.cookie-bar a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.cookie-bar-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.cookie-bar button {
+    min-height: 40px;
+    padding: 6px 18px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.cookie-bar .cookie-bar-accept {
+    border-color: var(--cookie-button);
+    background: var(--cookie-button);
+    color: #fff;
+}
+
+.cookie-bar button:hover {
+    text-decoration: underline;
+}
+
+.cookie-bar :is(button, a):focus-visible {
+    outline: 3px solid #7cc4ff;
+    outline-offset: 2px;
+}
+
+/* Room for the bar while it is open */
+body {
+    padding-bottom: var(--cookie-bar-height, 0);
+}
+
+:is(.whatsapp-float, .whatsapp-prompt, .a11y-menu .a11y-button) {
+    translate: 0 calc(-1 * var(--cookie-bar-height, 0px));
+}
+
+@media (max-width: 767.98px) {
+    .cookie-bar {
+        padding-inline: 12px;
+    }
+
+    .cookie-bar-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cookie-bar p {
+        font-size: 14px;
+    }
+
+    .cookie-bar button {
+        flex: 1;
+        min-height: 44px;
+        padding-inline: 8px;
+    }
+}

@@ -15,9 +15,10 @@ test('public form errors are shown in Hebrew', function (): void {
 
     Livewire::test('frontend.contact-form')
         ->call('requestPrivacyConfirmation')
-        ->assertHasErrors(['full_name', 'email'])
+        ->assertHasErrors(['full_name', 'phone'])
         ->assertSee('יש למלא את השדה שם מלא.')
-        ->assertSee('יש למלא את השדה אימייל.');
+        ->assertSee('יש למלא את השדה טלפון.')
+        ->assertSee('יש למלא את השדה שם האתר.');
 });
 
 test('missing pages return a Hebrew 404 page', function (): void {

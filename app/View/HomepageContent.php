@@ -24,8 +24,11 @@ class HomepageContent
     /** The banner fills the screen's width, so its photo is kept larger than other uploads. */
     public const HERO_IMAGE_MAX_SIDE = 1920;
 
-    /** Contact form fields that can be switched off; name and email are always needed to reply. */
-    public const OPTIONAL_CONTACT_FIELDS = ['company_name', 'phone', 'details'];
+    /** Contact form fields that can be switched off; the name is always asked. */
+    public const OPTIONAL_CONTACT_FIELDS = ['phone', 'company_name', 'email', 'details'];
+
+    /** At least one of these stays on, so there is a way to reply. */
+    public const REPLY_CONTACT_FIELDS = ['phone', 'email'];
 
     private const array DRAFT = [
         'hero_title' => 'כל מבקר שומע, מבין ומתחבר לסיפור שלכם',
@@ -58,7 +61,7 @@ class HomepageContent
         'contact_title' => 'ספרו לנו על האתר שלכם',
         'contact_intro' => 'השאירו פרטים ונחזור אליכם לשיחת ייעוץ ללא עלות, כדי להבין את הצרכים שלכם ולהמליץ על הפתרון המתאים.',
         'contact_submit' => 'שלחו ונחזור אליכם',
-        'contact_fields' => self::OPTIONAL_CONTACT_FIELDS,
+        'contact_fields' => ['phone', 'company_name'],
     ];
 
     /**

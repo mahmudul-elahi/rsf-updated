@@ -12,7 +12,7 @@
                             <a href="{{ $client->website }}" target="_blank" rel="noopener noreferrer">
                         @endif
                         @if ($client->logo)
-                            <img src="{{ asset($client->logo) }}" {{ \App\View\ImageSize::attributes($client->logo) }} alt="{{ $client->name }}" loading="lazy">
+                            <img src="{{ asset($client->logo) }}" {{ \App\View\ImageSize::attributes($client->logo) }} alt="{{ $client->name }}" loading="lazy" @class(['is-tall' => \App\View\ImageSize::isTall($client->logo)])>
                         @else
                             <span class="client-name" dir="auto">{{ $client->name }}</span>
                         @endif

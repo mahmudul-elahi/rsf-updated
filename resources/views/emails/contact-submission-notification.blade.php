@@ -48,7 +48,7 @@
                                     style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px 18px;">
                                     <div
                                         style="font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; margin-bottom: 8px;">
-                                        Company</div>
+                                        Site or Company</div>
                                     <div style="font-size: 18px; line-height: 1.4; font-weight: 700; color: #0f172a;">
                                         {{ $email->company_name ?: '—' }}</div>
                                 </div>
@@ -62,7 +62,7 @@
                                         style="font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; margin-bottom: 8px;">
                                         Email Address</div>
                                     <div style="font-size: 16px; line-height: 1.6; font-weight: 700; color: #0f172a;">
-                                        {{ $email->email }}</div>
+                                        {{ $email->email ?: '—' }}</div>
                                 </div>
                             </td>
                             <td style="width: 50%; padding-left: 7px; vertical-align: top;">
@@ -93,8 +93,13 @@
                 <div style="padding: 0 32px 28px;">
                     <div
                         style="border-top: 1px solid #e2e8f0; padding-top: 18px; font-size: 13px; line-height: 1.7; color: #64748b;">
-                        Replying to this email should go directly to <strong
-                            style="color: #0f172a;">{{ $email->email }}</strong>.
+                        @if ($email->email)
+                            Replying to this email should go directly to <strong
+                                style="color: #0f172a;">{{ $email->email }}</strong>.
+                        @else
+                            The visitor left no email address, so please call <strong
+                                style="color: #0f172a;">{{ $email->phone }}</strong>.
+                        @endif
                     </div>
                 </div>
             </div>

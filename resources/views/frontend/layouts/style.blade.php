@@ -9,4 +9,5 @@
 <link rel="stylesheet" href="{{ asset('frontend/css/style.css').'?v='.filemtime(public_path('frontend/css/style.css')) }}" />
 <link rel="stylesheet" href="{{ asset('frontend/css/responsive.css').'?v='.filemtime(public_path('frontend/css/responsive.css')) }}">
 <link rel="stylesheet" href="{{ asset('frontend/css/accessibility.css').'?v='.filemtime(public_path('frontend/css/accessibility.css')) }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/cookie-consent.css').'?v='.filemtime(public_path('frontend/css/cookie-consent.css')) }}">
 <script src="{{ asset('frontend/js/accessibility.js').'?v='.filemtime(public_path('frontend/js/accessibility.js')) }}"></script>

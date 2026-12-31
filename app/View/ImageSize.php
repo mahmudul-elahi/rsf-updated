@@ -40,6 +40,15 @@ class ImageSize
         }, $html) ?? $html;
     }
 
+    /**
+     * Whether an image stored on this site is much taller than it is wide.
+     */
+    public static function isTall(?string $source): bool
+    {
+        return preg_match('/width="(\d+)" height="(\d+)"/', self::attributes($source)->toHtml(), $size) === 1
+            && (int) $size[2] > 1.5 * (int) $size[1];
+    }
+
     private static function localPath(string $source): ?string
     {
         $host = parse_url($source, PHP_URL_HOST);

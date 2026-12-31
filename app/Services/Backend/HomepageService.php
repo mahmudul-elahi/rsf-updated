@@ -64,8 +64,6 @@ class HomepageService
             ));
         }
 
-        $content['contact_fields'] ??= [];
-
         Setting::updateOrCreate(
             ['key' => HomepageContent::SETTING_KEY],
             ['value' => json_encode($content, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)],

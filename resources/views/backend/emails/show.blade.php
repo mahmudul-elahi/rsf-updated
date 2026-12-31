@@ -36,47 +36,56 @@
         <div class="col-lg-5">
             <div class="card border-0 shadow h-100">
                 <div class="card-header bg-white border-0 pt-4 pb-0">
-                    <h3 class="h5 mb-1">Send Reply</h3>
-                    <p class="text-muted small mb-0">Reply directly to this sender from the dashboard.</p>
+                    <h3 class="h5 mb-1">Reply</h3>
+                    @if ($email->email)
+                        <p class="text-muted small mb-0">Reply directly to this sender from the dashboard.</p>
+                    @endif
                 </div>
 
                 <div class="card-body">
-                    <form action="{{ route('emails.reply', $email) }}" method="POST">
-                        @csrf
+                    @if ($email->email)
+                        <form action="{{ route('emails.reply', $email) }}" method="POST">
+                            @csrf
 
-                        <div class="mb-3">
-                            <label for="reply_to" class="form-label">To</label>
-                            <input type="email" name="recipient_email" id="reply_to"
-                                class="form-control @error('recipient_email') is-invalid @enderror"
-                                value="{{ old('recipient_email', $email->email) }}" required>
-                            @error('recipient_email')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+                            <div class="mb-3">
+                                <label for="reply_to" class="form-label">To</label>
+                                <input type="email" name="recipient_email" id="reply_to"
+                                    class="form-control @error('recipient_email') is-invalid @enderror"
+                                    value="{{ old('recipient_email', $email->email) }}" required>
+                                @error('recipient_email')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
 
-                        <div class="mb-3">
-                            <label for="subject" class="form-label">Subject</label>
-                            <input type="text" name="subject" id="subject"
-                                class="form-control @error('subject') is-invalid @enderror"
-                                value="{{ old('subject', 'Re: Your contact inquiry') }}" required>
-                            @error('subject')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" name="subject" id="subject"
+                                    class="form-control @error('subject') is-invalid @enderror"
+                                    value="{{ old('subject', 'Re: Your contact inquiry') }}" required>
+                                @error('subject')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
 
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Message</label>
-                            <textarea name="message" id="message" rows="10" class="form-control @error('message') is-invalid @enderror"
-                                required>{{ old('message') }}</textarea>
-                            @error('message')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea name="message" id="message" rows="10" class="form-control @error('message') is-invalid @enderror"
+                                    required>{{ old('message') }}</textarea>
+                                @error('message')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
 
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-send me-2"></i> Send Reply
-                        </button>
-                    </form>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-send me-2"></i> Send Reply
+                            </button>
+                        </form>
+                    @else
+                        <p class="mb-3">{{ $email->full_name }} left a phone number and no email address.</p>
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $email->phone ?? '') }}" class="btn btn-primary">
+                            <i class="bi bi-telephone me-2" aria-hidden="true"></i> Call <bdi dir="ltr">{{ $email->phone }}</bdi>
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -98,14 +107,14 @@
                         </div>
                         <div class="col-md-6">
                             <div class="border rounded p-3 h-100">
-                                <div class="text-muted small mb-1">Company</div>
+                                <div class="text-muted small mb-1">Site or company</div>
                                 <div class="fw-semibold">{{ $email->company_name ?: '—' }}</div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="border rounded p-3 h-100">
                                 <div class="text-muted small mb-1">Email</div>
-                                <div class="fw-semibold">{{ $email->email }}</div>
+                                <div class="fw-semibold">{{ $email->email ?: '—' }}</div>
                             </div>
                         </div>
                         <div class="col-md-6">

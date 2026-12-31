@@ -78,9 +78,9 @@ it('rejects incomplete rows and unknown contact fields', function (): void {
         ->put(route('homepage.update'), homepageInput([
             'statistics' => [['value' => '5', 'label' => null]],
             'faq' => [['question' => 'שאלה?', 'answer' => null]],
-            'contact_fields' => ['email'],
+            'contact_fields' => ['phone', 'address'],
         ]))
-        ->assertSessionHasErrors(['statistics.0.label', 'faq.0.answer', 'contact_fields.0']);
+        ->assertSessionHasErrors(['statistics.0.label', 'faq.0.answer', 'contact_fields.1']);
 
     expect(Setting::where('key', HomepageContent::SETTING_KEY)->exists())->toBeFalse();
 });
@@ -183,6 +183,39 @@ it('shows three projects with full titles and puts the featured ones first', fun
     expect(substr_count($html, 'class="home-project swiper-slide"'))->toBe(3)
         ->and($html)->not->toContain('class="event-item"');
 });
+
+it('puts the projects given a place on the homepage before all others', function (): void {
+    Project::factory()->create(['title' => 'פתח תקווה', 'home_position' => 2]);
+    Project::factory()->create(['title' => 'קיסריה', 'home_position' => 1, 'created_at' => now()->subYear()]);
+    Project::factory()->create(['title' => 'פרויקט נבחר', 'is_featured' => true]);
+    Project::factory()->create(['title' => 'פרויקט רגיל']);
+
+    $this->get(route('home'))->assertSeeInOrder(['home-projects', 'קיסריה', 'פתח תקווה', 'פרויקט נבחר'], false)->assertDontSee('פרויקט רגיל');
+});
+
+it('gives a place on the homepage to one project at a time from the admin', function (): void {
+    $first = Project::factory()->create(['home_position' => 1]);
+    $second = Project::factory()->create(['home_position' => 2]);
+    $input = ['title' => $second->title, 'description' => 'תיאור'];
+    $this->actingAs(admin());
+
+    $this->put(route('projects.update', $second), [...$input, 'home_position' => '4'])->assertSessionHasErrors('home_position');
+    $this->put(route('projects.update', $second), [...$input, 'home_position' => '1'])->assertSessionHasNoErrors();
+    expect($first->refresh()->home_position)->toBeNull()->and($second->refresh()->home_position)->toBe(1);
+
+    $this->get(route('projects.edit', $second))->assertOk()->assertSee('<option value="1" selected', false);
+    $this->put(route('projects.update', $second), [...$input, 'home_position' => ''])->assertSessionHasNoErrors();
+    expect($second->refresh()->home_position)->toBeNull();
+});
+
+it('keeps a way to reply in the contact form', function (?array $fields): void {
+    $this->actingAs(admin())
+        ->put(route('homepage.update'), homepageInput(['contact_fields' => $fields]))
+        ->assertSessionHasErrors(['contact_fields' => 'Keep the phone or the email in the contact form, so you can reply.']);
+})->with([
+    'no fields' => [null],
+    'only the site name' => [['company_name']],
+]);
 
 it('links to the visitor experience page only when it exists', function (): void {
     $this->get(route('home'))->assertDontSee('item-visitors', false);

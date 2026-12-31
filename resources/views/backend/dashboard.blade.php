@@ -81,7 +81,7 @@
                             <span class="text-truncate" style="width: 200px">
                                 <span @class(['fw-bold' => ! $message->is_read])>{{ $message->full_name }}</span>
                             </span>
-                            <span class="text-muted small text-truncate flex-grow-1 d-none d-md-block">{{ Str::limit($message->details, 100) }}</span>
+                            <span class="text-muted small text-truncate flex-grow-1 d-none d-md-block">{{ $message->excerpt() }}</span>
                             <span class="text-muted small text-nowrap ms-auto">{{ $message->created_at->diffForHumans() }}</span>
                         </a>
                     @endforeach

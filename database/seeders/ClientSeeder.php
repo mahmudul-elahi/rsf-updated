@@ -8,18 +8,15 @@ use Illuminate\Database\Seeder;
 
 class ClientSeeder extends Seeder
 {
-    /** Sites named on the project pages. */
+    /** Clients that approved showing their logo. */
     private const array CLIENTS = [
-        'מרכז המבקרים של בנק ישראל',
         'המוזיאון הישראלי במרכז יצחק רבין',
-        'גן לאומי מצדה',
         'ראש הנקרה',
         'החברה לפיתוח קיסריה אדמונד בנימין דה רוטשילד',
         'בית עגנון',
         'מוזיאון נחום גוטמן לאמנות',
-        'מוזיאון אסירי המחתרות בעכו',
         'המרכז להנצחת חיילי אנז"ק בבאר שבע',
-        'קריית המוזיאונים פתח תקווה',
+        'יד חיים ויצמן',
     ];
 
     /** Technology partners named on the project pages. */

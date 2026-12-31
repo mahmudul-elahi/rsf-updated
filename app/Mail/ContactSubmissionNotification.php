@@ -19,9 +19,7 @@ class ContactSubmissionNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            replyTo: [
-                new Address($this->email->email, $this->email->full_name),
-            ],
+            replyTo: $this->email->email ? [new Address($this->email->email, $this->email->full_name)] : [],
             subject: 'New Contact Form Submission',
         );
     }

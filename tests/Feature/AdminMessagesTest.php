@@ -92,6 +92,16 @@ test('the trash is only for the admin', function (): void {
     $this->get(route('emails.trash'))->assertRedirect(route('login'));
 });
 
+test('a message without an email address offers a call instead of a reply form', function (): void {
+    $email = Email::factory()->create(['email' => null, 'details' => '', 'company_name' => 'מוזיאון העיר', 'phone' => '050-1234567']);
+
+    $this->actingAs(admin())->get(route('emails.show', $email))
+        ->assertOk()
+        ->assertSee('href="tel:0501234567"', escape: false)
+        ->assertDontSee('name="recipient_email"', escape: false);
+    $this->get(route('emails.index'))->assertSee('מוזיאון העיר, 050-1234567');
+});
+
 test('a reply is emailed to the visitor', function (): void {
     Mail::fake();
     $email = Email::factory()->create();

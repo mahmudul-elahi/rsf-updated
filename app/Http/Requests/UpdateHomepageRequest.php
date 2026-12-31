@@ -3,12 +3,15 @@
 namespace App\Http\Requests;
 
 use App\View\HomepageContent;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateHomepageRequest extends FormRequest
 {
+    private const string NO_REPLY_FIELD = 'Keep the phone or the email in the contact form, so you can reply.';
+
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */
@@ -37,8 +40,22 @@ class UpdateHomepageRequest extends FormRequest
             'faq' => ['nullable', 'array', 'max:'.HomepageContent::FAQ_MAX],
             'faq.*.question' => ['nullable', 'required_with:faq.*.answer', 'string', 'max:255'],
             'faq.*.answer' => ['nullable', 'required_with:faq.*.question', 'string', 'max:2000'],
-            'contact_fields' => ['nullable', 'array'],
+            'contact_fields' => ['required', 'array', function (string $attribute, mixed $value, Closure $fail): void {
+                if (is_array($value) && array_intersect(HomepageContent::REPLY_CONTACT_FIELDS, $value) === []) {
+                    $fail(self::NO_REPLY_FIELD);
+                }
+            }],
             'contact_fields.*' => [Rule::in(HomepageContent::OPTIONAL_CONTACT_FIELDS)],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'contact_fields.required' => self::NO_REPLY_FIELD,
         ];
     }
 }

@@ -424,7 +424,7 @@
                 <fieldset>
                     <legend class="form-label fs-6">Fields to show</legend>
                     <div class="hp-switches">
-                        @foreach (['company_name' => 'Company', 'phone' => 'Phone', 'details' => 'Message'] as $field => $label)
+                        @foreach (['phone' => 'Phone', 'company_name' => 'Site name', 'email' => 'Email', 'details' => 'Message'] as $field => $label)
                             <div class="form-check form-switch m-0">
                                 <input class="form-check-input" type="checkbox" role="switch" name="contact_fields[]" value="{{ $field }}" id="contact_field_{{ $field }}"
                                     @checked(in_array($field, $errors->any() ? old('contact_fields', []) : $content['contact_fields'], true))>
@@ -432,7 +432,10 @@
                             </div>
                         @endforeach
                     </div>
-                    <small class="form-text text-muted d-block mt-2">Name and email are always shown.</small>
+                    @error('contact_fields')
+                        <div class="text-danger small mt-2" role="alert">{{ $message }}</div>
+                    @enderror
+                    <small class="form-text text-muted d-block mt-2">The name is always shown. Keep the phone or the email on, so you can reply.</small>
                 </fieldset>
             </div>
         </section>
