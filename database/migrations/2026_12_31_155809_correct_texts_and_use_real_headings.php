@@ -3,6 +3,7 @@
 use App\Models\Menu;
 use App\View\SiteSettings;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
@@ -363,6 +364,8 @@ return new class extends Migration
 
         Menu::forgetFrontendCache();
         SiteSettings::forget();
+        Cache::forget('frontend_pages');
+        Cache::forget('frontend_event_projects');
     }
 
     private function correctTexts(): void

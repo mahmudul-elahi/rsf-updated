@@ -4,6 +4,7 @@ use App\Models\Accessibility;
 use App\Models\Blog;
 use App\Models\Page;
 use App\Models\Product;
+use App\Models\Project;
 use App\Models\TeamMember;
 
 const HEADPHONES_ARTICLE = 'אוזניות-חד-פעמיות-לעסקים-לארגונים-ולאירועים';
@@ -137,6 +138,15 @@ it('removes hard spaces and empty lines without marking the text as updated', fu
     expect($page->refresh())
         ->content->toBe('<p>בניין נגיש</p><p>שורה</p>')
         ->updated_at->toDateString()->toBe('2026-01-01');
+});
+
+it('shows a corrected title at once where the site keeps projects in its cache', function (): void {
+    Project::factory()->create(['title' => 'מוזאון היכל שלמה לאמנות יהודית']);
+    $this->get(route('blogs.all'))->assertSee('מוזאון היכל שלמה');
+
+    runTextCorrectionsMigration();
+
+    $this->get(route('blogs.all'))->assertSee('מוזיאון היכל שלמה')->assertDontSee('מוזאון היכל שלמה');
 });
 
 it('suggests existing articles instead of the deleted one', function (): void {
