@@ -18,9 +18,9 @@
     RewriteCond %{THE_REQUEST} \s/public/([^\s?]*) [NC]
     RewriteRule ^ /%1 [R=301,L]
 
-    # Redirect Trailing Slashes If Not A Folder...
+    # Redirect Trailing Slashes If Not A Folder... The root .htaccess puts /public in front, which visitors never see
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteCond %{REQUEST_URI} ^(?:/public)?(/.+)/$
     RewriteRule ^ %1 [L,R=301]
 
     # Send Requests To Front Controller...
