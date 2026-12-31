@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -78,7 +79,21 @@ class AppServiceProvider extends ServiceProvider
         Project::saved(fn () => Cache::forget('frontend_event_projects'));
         Project::deleted(fn () => Cache::forget('frontend_event_projects'));
 
+        $this->configureBuiltAssets();
         $this->notifySearchEnginesOfChanges();
+    }
+
+    /**
+     * How the public pages load the styles and the script that Vite built.
+     */
+    private function configureBuiltAssets(): void
+    {
+        // The built files keep their names, so their address carries a version and browsers fetch a new one at once
+        Vite::createAssetPathsUsing(fn (string $path, ?bool $secure = null): string => asset($path, $secure).'?v='.filemtime(public_path($path)));
+
+        // The main photo of a page comes before the script
+        Vite::useScriptTagAttributes(['fetchpriority' => 'low']);
+        Vite::usePreloadTagAttributes(false);
     }
 
     /**

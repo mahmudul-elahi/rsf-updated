@@ -629,7 +629,7 @@ body {
 ********************************/
 .hero .bg {
     position: relative;
-    background: url(../img/hero-bg.webp) no-repeat center/cover;
+    background: url(/frontend/img/hero-bg.webp) no-repeat center/cover;
     min-height: calc(100vh - 120px);
     height: 720px;
     display: flex;
@@ -802,17 +802,17 @@ body {
 
 .nav-iteam-list .item-1 {
     height: 568px;
-    background-image: url(../img/nav-1.webp);
+    background-image: url(/frontend/img/nav-1.webp);
 }
 
 .nav-iteam-list .item-2 {
     height: 270px;
-    background-image: url(../img/nav-2.webp);
+    background-image: url(/frontend/img/nav-2.webp);
 }
 
 .nav-iteam-list .item-3 {
     height: 270px;
-    background-image: url(../img/nav-3.webp);
+    background-image: url(/frontend/img/nav-3.webp);
 }
 
 .nav-iteam-list .item:hover .button-rounded {
@@ -877,7 +877,7 @@ body {
 .products-item {
     padding: 72px 64px;
     border-radius: 16px;
-    background: url(../img/footer-bg.webp) center / cover no-repeat;
+    background: url(/frontend/img/footer-bg.webp) center / cover no-repeat;
     margin-bottom: 60px;
     transition:
         box-shadow 0.3s ease,
@@ -1071,7 +1071,7 @@ body {
 
 .details {
     padding-block: 90px;
-    background: url(../img/footer-bg.webp) no-repeat center/cover;
+    background: url(/frontend/img/footer-bg.webp) no-repeat center/cover;
 }
 
 /* The footer's top spacing: 24px on phones and 48px from tablets up, ahead of the other footer padding rules */
@@ -1173,15 +1173,15 @@ footer.details {
 }
 
 .accessibility .item-1 {
-    background-image: url(../img/access1.webp);
+    background-image: url(/frontend/img/access1.webp);
 }
 
 .accessibility .item-2 {
-    background-image: url(../img/access2.webp);
+    background-image: url(/frontend/img/access2.webp);
 }
 
 .accessibility .item-3 {
-    background-image: url(../img/access3.webp);
+    background-image: url(/frontend/img/access3.webp);
 }
 
 /* ******************************
@@ -1312,7 +1312,7 @@ footer.details {
 
 .product-details-page .product-details-image {
     border-radius: 8px;
-    background: url(../img/footer-bg.webp) no-repeat center/cover;
+    background: url(/frontend/img/footer-bg.webp) no-repeat center/cover;
     border: 1.5px solid #cecdd2;
     height: 420px;
     padding: 40px;
@@ -3965,7 +3965,7 @@ input[dir="ltr"] {
 .accessibility-card-image-placeholder {
     width: 100%;
     aspect-ratio: 16/9;
-    background: url(../img/access1.webp) center/cover no-repeat;
+    background: url(/frontend/img/access1.webp) center/cover no-repeat;
 }
 
 .accessibility-card-body {
@@ -4194,7 +4194,7 @@ main:focus {
 }
 
 .nav-iteam-list .item-visitors {
-    background-image: url(../img/access2.webp);
+    background-image: url(/frontend/img/access2.webp);
 }
 
 .contact-invite h2 {

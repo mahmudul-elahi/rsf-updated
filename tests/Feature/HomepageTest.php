@@ -6,6 +6,7 @@ use App\Models\Project;
 use App\Models\Setting;
 use App\View\HomepageContent;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -231,9 +232,25 @@ it('keeps the projects beside the contact form on other pages', function (): voi
     $this->get(route('blogs.all'))->assertSeeInOrder(['class="event-item"', 'סיור קולי בקריית המוזיאונים פתח תקווה', 'eventContactForm'], false);
 });
 
-it('gives Bootstrap a version, so returning visitors never see the site with the old copy in their browser', function (): void {
+it('gives the styles and the script a version, so returning visitors never see the site with the old copies in their browser', function (): void {
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('bootstrap.min.css?v=', escape: false)
-        ->assertSee('bootstrap.bundle.min.js?v=', escape: false);
+        ->assertSee('/build/app.css?v=', escape: false)
+        ->assertSee('/build/app.js?v=', escape: false);
+});
+
+/**
+ * Some shared hosts block the PHP function Livewire needs to send its script itself, and the contact form would then stop working.
+ */
+it('carries livewire inside the built script instead of sending it through PHP', function (): void {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('window.livewireScriptConfig = ', escape: false)
+        ->assertDontSee('data-update-uri', escape: false);
+});
+
+it('has a build of the current styles, scripts and livewire version', function (): void {
+    foreach (File::json(public_path('build/sources.json')) as $file => $fingerprint) {
+        expect(sha1_file(base_path($file)))->toBe($fingerprint, "{$file} changed after the last build. Run: vendor/bin/sail npm run build");
+    }
 });

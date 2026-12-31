@@ -33,6 +33,7 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @include('frontend.includes.saved-accessibility')
     @include('frontend.layouts.analytics')
     <title>{{ \App\View\PageTitle::for($pageTitle, $siteName) }}</title>
     @include('frontend.layouts.style')
@@ -59,8 +60,6 @@
     <meta name="robots" content="{{ $robots }}">
     <meta name="author" content="{{ $siteName }}">
     <meta name="theme-color" content="#164778">
-
-    @include('frontend.layouts.script')
 </head>
 
 <body>
@@ -81,7 +80,7 @@
     <x-frontend.whatsapp-button :number="$settings['whatsapp_number'] ?? null" />
     <x-frontend.accessibility-menu />
 
-    @livewireScripts
+    @livewireScriptConfig
     @include('frontend.includes.json-ld', ['nodes' => [
         \App\View\StructuredData::organization($settings),
         \App\View\StructuredData::website(),

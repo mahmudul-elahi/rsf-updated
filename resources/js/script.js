@@ -1,4 +1,8 @@
-(() => {
+import Lenis from 'lenis';
+import Swiper from 'swiper';
+import { A11y, Keyboard, Pagination } from 'swiper/modules';
+
+export default function startSite() {
     const applyTheme = (theme) => document.documentElement.setAttribute('data-bs-theme', theme);
 
     const savedTheme = () => {
@@ -73,11 +77,12 @@
     const startProjectSlider = () => {
         const slider = document.querySelector('.home-projects-list.swiper');
 
-        if (! slider || slider.swiper || typeof Swiper === 'undefined') {
+        if (! slider || slider.swiper) {
             return;
         }
 
         new Swiper(slider, {
+            modules: [A11y, Keyboard, Pagination],
             slidesPerView: 1.15,
             spaceBetween: 16,
             loop: true,
@@ -144,4 +149,4 @@
     // A scroll that is still gliding would otherwise carry on and move the next page
     document.addEventListener('livewire:navigating', () => lenis.stop());
     document.addEventListener('livewire:navigated', () => lenis.start());
-})();
+}

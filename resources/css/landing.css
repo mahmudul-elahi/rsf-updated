@@ -1,0 +1,9 @@
+/*
+ * All styles of the /translate page, which has its own design. Built into public/build/landing.css.
+ */
+@import './heebo.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import './site-icons.css';
+@import './translate-landing.css';
+@import './accessibility.css';
+@import './cookie-consent.css';

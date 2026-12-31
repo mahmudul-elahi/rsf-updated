@@ -1,0 +1,17 @@
+/*
+ * All styles of the public pages, built into public/build/app.css with: vendor/bin/sail npm run build
+ * The order matters: a later file wins over an earlier one.
+ */
+@import './heebo.css';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import './site-icons.css';
+@import 'lenis/dist/lenis.css';
+@import 'swiper/css';
+@import 'swiper/css/a11y';
+@import 'swiper/css/pagination';
+@import './style.css';
+@import './responsive.css';
+@import './accessibility.css';
+@import './cookie-consent.css';

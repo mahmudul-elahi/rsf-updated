@@ -9,7 +9,7 @@
     font-style: normal;
     font-weight: 900;
     font-display: block;
-    src: url("fa-solid.woff2") format("woff2");
+    src: url("../fonts/site-icons/fa-solid.woff2") format("woff2");
     unicode-range: U+2B, U+E53C, U+F00C, U+F00D, U+F031, U+F035, U+F042, U+F065, U+F068, U+F078,
         U+F095, U+F0C1, U+F0E0, U+F0E7, U+F140, U+F185, U+F186, U+F193, U+F245, U+F256,
         U+F28B, U+F29A, U+F2A8, U+F518, U+F53F, U+F5C7, U+F5DC, U+F7A4;
@@ -20,7 +20,7 @@
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url("fa-brands.woff2") format("woff2");
+    src: url("../fonts/site-icons/fa-brands.woff2") format("woff2");
     unicode-range: U+E61B, U+F0E1, U+F16D, U+F232, U+F39E;
 }
 
@@ -28,7 +28,7 @@
     font-family: bootstrap-icons;
     font-style: normal;
     font-display: block;
-    src: url("bootstrap-icons.woff2") format("woff2");
+    src: url("../fonts/site-icons/bootstrap-icons.woff2") format("woff2");
     unicode-range: U+F12C, U+F26A, U+F270, U+F282, U+F32F, U+F332, U+F414, U+F422, U+F423, U+F472,
         U+F52A, U+F5C1, U+F618, U+F659, U+F6B9;
 }

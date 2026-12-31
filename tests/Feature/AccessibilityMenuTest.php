@@ -1,16 +1,21 @@
 <?php
 
-it('offers the accessibility menu on regular and landing pages', function (string $route): void {
+it('offers the accessibility menu on regular and landing pages', function (string $route, string $stylesheet): void {
     $this->get(route($route))
         ->assertOk()
         ->assertSee('aria-label="תפריט נגישות"', escape: false)
-        ->assertSee('frontend/js/accessibility.js')
-        ->assertSee('frontend/css/accessibility.css')
+        ->assertSee('/build/app.js?v=', escape: false)
+        ->assertSee("/build/{$stylesheet}?v=", escape: false)
         ->assertSee(route('pages.show_detail', 'הצהרת-נגישות'));
-})->with(['home', 'contact.index', 'headsets.index', 'translate.index']);
+})->with([
+    ['home', 'app.css'],
+    ['contact.index', 'app.css'],
+    ['headsets.index', 'app.css'],
+    ['translate.index', 'landing.css'],
+]);
 
 it('gives every profile and option in the menu a matching setting in the script', function (): void {
-    $script = file_get_contents(public_path('frontend/js/accessibility.js'));
+    $script = file_get_contents(resource_path('js/accessibility.js'));
     $menu = $this->get(route('home'))->getContent();
 
     preg_match_all("/choose\('(\w+)'\)/", $menu, $profiles);

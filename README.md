@@ -2,7 +2,7 @@
 
 The Hebrew (right-to-left) website for RSF Israel AV, with an admin area for editing every page, product, project, article and setting.
 
-Built with Laravel 13 and Livewire 4. The public pages use Bootstrap, and the admin uses the Volt Bootstrap theme. Every stylesheet and script is a plain file in `public/`, so there is no Node or npm build step.
+Built with Laravel 13 and Livewire 4. The public pages use Bootstrap, and the admin uses the Volt Bootstrap theme. Vite builds the styles and scripts of the public pages into `public/build`. The admin uses the plain files in `public/backend`, which need no build.
 
 ## Run it locally
 
@@ -23,6 +23,18 @@ Run the tests with:
 ```bash
 vendor/bin/sail artisan test --compact
 ```
+
+## Change styles and scripts
+
+The styles of the public pages are in `resources/css` and the scripts in `resources/js`. `app.css` and `app.js` bring everything together: Bootstrap, the icons, the slider, Livewire and our own files. The `/translate` page has its own design, so it loads `landing.css` instead of `app.css`.
+
+```bash
+vendor/bin/sail npm install      # once, and after package.json changes
+vendor/bin/sail npm run dev      # while you work: every change shows in the browser at once
+vendor/bin/sail npm run build    # when you are done: writes public/build
+```
+
+Commit `public/build` together with your changes. The server only needs the built files, so it does not need Node. Build again after `composer update` too, because Livewire's script is part of `app.js`. A test fails when a build was forgotten.
 
 ## Deploy to the shared hosting
 
