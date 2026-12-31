@@ -167,7 +167,7 @@ new class extends Component
             </div>
             <div class="dialog-body text-start">
                 <p>אנו ב-RSF Israel AV מכבדים את פרטיותך ופועלים בהתאם לחוק הגנת הפרטיות. הפרטים ישמשו למענה על פנייתך, ליצירת קשר ולמתן שירות.</p>
-                <p>בלחיצה על "אישור והמשך" אני מאשר/ת את מדיניות הפרטיות ואת עיבוד המידע שמסרתי. ניתן לבקש לעיין, לתקן או למחוק את המידע באמצעות פנייה לכתובת <x-frontend.email-link :address="$privacyEmail" />.</p>
+                <p>בלחיצה על "אישור והמשך" אני מאשר/ת את מדיניות הפרטיות ואת עיבוד המידע שמסרתי. ניתן לבקש לעיין, לתקן או למחוק את המידע באמצעות פנייה לכתובת <x-frontend.email-link :address="$privacyEmail" /></p>
             </div>
             <div class="dialog-footer pb-0 pt-5">
                 <div class="row w-100">
