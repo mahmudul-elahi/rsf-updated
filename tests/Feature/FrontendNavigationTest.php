@@ -12,7 +12,7 @@ test('items hidden from the top menu still appear in the footer', function (): v
     expect(str($content)->between('<nav class="navbar', '</nav>')->toString())
         ->toContain('/pages/faq')
         ->not->toContain('/pages/privacy')
-        ->and(str($content)->after('<section class="details')->toString())
+        ->and(str($content)->after('<footer class="details')->toString())
         ->toContain('/pages/privacy');
 });
 

@@ -1075,12 +1075,12 @@ body {
 }
 
 /* The footer's top spacing: 24px on phones and 48px from tablets up, ahead of the other footer padding rules */
-section.details {
+footer.details {
     padding-top: 24px;
 }
 
 @media (min-width: 768px) {
-    section.details {
+    footer.details {
         padding-top: 48px;
     }
 }
@@ -1517,12 +1517,7 @@ body,
 }
 
 [data-bs-theme="dark"] .breadcrumb li,
-[data-bs-theme="dark"] /* Bootstrap 6 draws the divider as a right-pointing chevron; a Hebrew trail runs to the left */
-.breadcrumb-divider:empty:dir(rtl)::before {
-    transform: scaleX(-1);
-}
-
-.breadcrumb li a {
+[data-bs-theme="dark"] .breadcrumb li a {
     color: #8b949e !important;
 }
 
@@ -4071,12 +4066,19 @@ main:focus {
 
 .home-projects-list .swiper-pagination {
     position: static;
-    margin-top: 20px;
+    margin-top: 13px;
     --swiper-pagination-color: var(--Primary-main);
     --swiper-pagination-bullet-size: 10px;
     --swiper-pagination-bullet-inactive-color: #65758b;
     --swiper-pagination-bullet-inactive-opacity: 0.5;
-    --swiper-pagination-bullet-horizontal-gap: 5px;
+    --swiper-pagination-bullet-horizontal-gap: 0;
+}
+
+/* The dot stays 10px, but the area to tap is 24px */
+.home-projects-list .swiper-pagination-bullet {
+    box-sizing: content-box;
+    padding: 7px;
+    background-clip: content-box;
 }
 
 .home-project {

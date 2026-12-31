@@ -157,7 +157,7 @@ test('the footer is listed in the order visitors see', function (): void {
         ->assertOk()
         ->assertSeeInOrder(['data-menu-list="header"', '>home</bdi>', 'data-menu-list="footer"', '>faq</bdi>', '>privacy</bdi>'], escape: false);
 
-    $footer = str($this->get(route('contact.index'))->getContent())->after('<section class="details')->toString();
+    $footer = str($this->get(route('contact.index'))->getContent())->after('<footer class="details')->toString();
     expect(strpos($footer, '/faq'))->toBeLessThan(strpos($footer, '/privacy'));
 });
 

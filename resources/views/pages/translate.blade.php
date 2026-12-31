@@ -286,7 +286,7 @@ new #[Layout('layouts::landing')] class extends Component
 
             <a href="{{ url('/') }}" wire:navigate>{{ $homeHost }}</a>
         </div>
-        <div class="foot-powered" style="text-align:center; margin-top:1rem; font-size:.8rem; opacity:.7;">
+        <div class="foot-powered" style="text-align:center; margin-top:1rem; font-size:.8rem;">
             Powered by Nubart
         </div>
     </footer>

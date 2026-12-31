@@ -1,4 +1,4 @@
-   <section class="details" dir="rtl">
+   <footer class="details" dir="rtl">
        <div class="container">
            <div class="row g-12 align-items-start">
                <div class="lg:col-5">
@@ -121,7 +121,7 @@
                </div>
            </div>
        </div>
-   </section>
+   </footer>
 
 
 

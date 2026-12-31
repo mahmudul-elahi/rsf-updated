@@ -90,7 +90,9 @@
                 prevSlideMessage: 'הפרויקט הקודם',
                 nextSlideMessage: 'הפרויקט הבא',
                 paginationBulletMessage: 'מעבר לפרויקט {{index}}',
-                slideLabelMessage: 'פרויקט {{index}} מתוך {{slidesLength}}',
+                // The cards are links, so screen readers read their own text, with the name of the project
+                slideRole: null,
+                slideLabelMessage: null,
             },
             breakpoints: {
                 768: { slidesPerView: 2, spaceBetween: 24 },

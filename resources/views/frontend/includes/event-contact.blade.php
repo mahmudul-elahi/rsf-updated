@@ -2,7 +2,7 @@
     $homepage = \App\View\HomepageContent::from($settings);
 @endphp
 
-<section class="event-contact" dir="rtl">
+<section class="event-contact" dir="rtl" aria-label="יצירת קשר">
     <div class="container">
         <div class="row">
             @if ($showProjects)
