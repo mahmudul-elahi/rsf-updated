@@ -230,3 +230,10 @@ it('keeps the projects beside the contact form on other pages', function (): voi
 
     $this->get(route('blogs.all'))->assertSeeInOrder(['class="event-item"', 'סיור קולי בקריית המוזיאונים פתח תקווה', 'eventContactForm'], false);
 });
+
+it('gives Bootstrap a version, so returning visitors never see the site with the old copy in their browser', function (): void {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('bootstrap.min.css?v=', escape: false)
+        ->assertSee('bootstrap.bundle.min.js?v=', escape: false);
+});
