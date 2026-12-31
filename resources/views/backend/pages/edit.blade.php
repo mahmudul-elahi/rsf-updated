@@ -52,7 +52,7 @@
 
             @include('backend.includes.questions', [
                 'items' => $page->faq,
-                'hint' => 'Questions with the same topic are shown together. Topics follow the order of the rows.',
+                'hint' => 'Optional. Shown below the text. On a “Questions and answers” page, questions with the same topic are shown together, in the order of the rows.',
                 'extendable' => true,
             ])
 
@@ -102,7 +102,7 @@
                         <option value="{{ $type->value }}" @selected(old('schema_type', $page->schema_type->value) === $type->value)>{{ $type->label() }}</option>
                     @endforeach
                 </select>
-                <small class="form-text text-muted">Choose “Questions and answers” to add question rows below the content.</small>
+                <small class="form-text text-muted">Choose “Questions and answers” for a page that is only about questions. They are divided by topic there.</small>
                 @error('schema_type')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror

@@ -240,5 +240,9 @@ new class extends Component
         @foreach ($this->questionGroups as $group => $items)
             <x-frontend.faq id="topic-{{ $loop->iteration }}" class="faq-group" :title="$group" :items="$items->all()" :schema="false" />
         @endforeach
+
+        @if ($page->schema_type !== PageSchemaType::FAQ)
+            <x-frontend.faq title="שאלות נפוצות" :items="$page->faq ?? []" />
+        @endif
     @endif
 </div>

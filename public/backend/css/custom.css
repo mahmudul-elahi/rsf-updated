@@ -819,6 +819,15 @@ label.form-label {
     font-size: 0.9375rem;
 }
 
+/* Question rows without topics: only the row buttons are left on their first line */
+.admin-questions-plain [data-question-group] {
+    display: none;
+}
+
+.admin-questions-plain [data-question-row] > .d-flex {
+    justify-content: flex-end;
+}
+
 /* Save bar that stays in view on long forms */
 .admin-sticky-actions {
     position: sticky;

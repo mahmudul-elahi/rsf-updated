@@ -6,26 +6,33 @@ use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
 /**
- * Width and height attributes for images stored on this site, so browsers can reserve their space
- * before they load.
+ * The size of images stored on this site, so browsers can reserve their space before they load.
  */
 class ImageSize
 {
-    /** @var array<string, string> */
-    private static array $attributes = [];
+    /** @var array<string, array{int, int}|null> */
+    private static array $sizes = [];
 
     /**
-     * Empty for images on other sites, missing files, and formats without a pixel size.
+     * Width and height in pixels, or null for images on other sites, missing files, and formats without a pixel size.
+     *
+     * @return array{int, int}|null
      */
-    public static function attributes(?string $source): HtmlString
+    public static function of(?string $source): ?array
     {
         $path = self::localPath((string) $source);
 
-        if ($path === null) {
-            return new HtmlString('');
-        }
+        return $path === null ? null : self::$sizes[$path] ??= self::read($path);
+    }
 
-        return new HtmlString(self::$attributes[$path] ??= self::read($path));
+    /**
+     * The size as HTML attributes, empty when it is not known.
+     */
+    public static function attributes(?string $source): HtmlString
+    {
+        $size = self::of($source);
+
+        return new HtmlString($size === null ? '' : "width=\"{$size[0]}\" height=\"{$size[1]}\"");
     }
 
     /**
@@ -45,8 +52,9 @@ class ImageSize
      */
     public static function isTall(?string $source): bool
     {
-        return preg_match('/width="(\d+)" height="(\d+)"/', self::attributes($source)->toHtml(), $size) === 1
-            && (int) $size[2] > 1.5 * (int) $size[1];
+        $size = self::of($source);
+
+        return $size !== null && $size[1] > 1.5 * $size[0];
     }
 
     private static function localPath(string $source): ?string
@@ -63,10 +71,13 @@ class ImageSize
         return is_file($path) ? $path : null;
     }
 
-    private static function read(string $path): string
+    /**
+     * @return array{int, int}|null
+     */
+    private static function read(string $path): ?array
     {
         $size = @getimagesize($path);
 
-        return $size && $size[0] > 0 && $size[1] > 0 ? "width=\"{$size[0]}\" height=\"{$size[1]}\"" : '';
+        return $size && $size[0] > 0 && $size[1] > 0 ? [$size[0], $size[1]] : null;
     }
 }

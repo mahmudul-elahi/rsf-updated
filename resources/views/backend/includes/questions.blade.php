@@ -72,7 +72,11 @@
                 });
 
                 const type = document.getElementById('schema_type');
-                const toggle = () => questions.hidden = type.value !== '{{ \App\Enums\PageSchemaType::FAQ->value }}';
+                // The About page shows no questions, and only a page of questions divides them by topic.
+                const toggle = () => {
+                    questions.hidden = type.value === '{{ \App\Enums\PageSchemaType::ABOUT->value }}';
+                    questions.classList.toggle('admin-questions-plain', type.value !== '{{ \App\Enums\PageSchemaType::FAQ->value }}');
+                };
                 type.addEventListener('change', toggle);
                 toggle();
             })();

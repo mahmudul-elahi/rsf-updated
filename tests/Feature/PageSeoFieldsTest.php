@@ -122,3 +122,13 @@ it('falls back to the default social image', function (): void {
     $this->get(route('contact.index'))
         ->assertSee('property="og:image" content="'.asset('frontend/img/social-default.jpg').'"', false);
 });
+
+it('prints the size of the social image only when it is known', function (): void {
+    $this->get(route('contact.index'))
+        ->assertSee('property="og:image:width" content="1200"', false)
+        ->assertSee('property="og:image:height" content="630"', false);
+
+    $page = Page::factory()->create(['image' => 'storage/pages/missing.jpg']);
+
+    $this->get(route('pages.show_detail', $page))->assertOk()->assertDontSee('og:image:width', false);
+});

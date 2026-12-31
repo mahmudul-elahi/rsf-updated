@@ -5,6 +5,7 @@
     $defaultImage = $settings['og_image'] ?? null;
     $defaultImage = filled($defaultImage) ? \Illuminate\Support\Str::start($defaultImage, 'storage/') : 'frontend/img/social-default.jpg';
     $socialImage = asset(($seoImage ?? null) ?: $defaultImage);
+    $socialImageSize = \App\View\ImageSize::of($socialImage);
     // Each page of a long list is its own address for search engines; searches point to the full list
     $listPage = request()->routeIs('*.all', 'accessibility.index') ? (int) request()->query('page', '1') : 1;
     $canonicalUrl = url()->current().($listPage > 1 ? '?page='.$listPage : '');
@@ -16,6 +17,11 @@
 <meta property="og:description" content="{{ $socialDescription }}">
 <meta property="og:url" content="{{ $canonicalUrl }}">
 <meta property="og:image" content="{{ $socialImage }}">
+@if ($socialImageSize)
+<meta property="og:image:width" content="{{ $socialImageSize[0] }}">
+<meta property="og:image:height" content="{{ $socialImageSize[1] }}">
+@endif
+<meta property="og:image:alt" content="{{ $socialTitle }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $socialTitle }}">
 <meta name="twitter:description" content="{{ $socialDescription }}">

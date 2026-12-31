@@ -88,6 +88,25 @@ it('shows questions at the end of an article only when it has them', function ()
     $this->get(route('blogs.edit', $blog))->assertOk()->assertSee('value="שאלה על המאמר?"', false);
 });
 
+it('shows questions at the end of a service page only when it has them', function (): void {
+    $page = Page::factory()->create(['schema_type' => PageSchemaType::SERVICE]);
+
+    $this->get(route('pages.show_detail', $page))->assertOk()->assertDontSee('faq-section', false)->assertDontSee('FAQPage', false);
+
+    $this->actingAs(admin())->put(route('pages.update', $page), questionsPageInput([
+        'title' => $page->title,
+        'content' => '<p>גוף הדף</p>',
+        'schema_type' => PageSchemaType::SERVICE->value,
+        'faq' => [['group' => null, 'question' => 'שאלה על השירות?', 'answer' => 'תשובה.']],
+    ]))->assertSessionHasNoErrors();
+
+    $html = $this->get(route('pages.show_detail', $page))
+        ->assertOk()
+        ->assertSeeInOrder(['גוף הדף', '<h2>שאלות נפוצות</h2>', 'שאלה על השירות?'], false)
+        ->getContent();
+    expect(substr_count($html, '"@type":"FAQPage"'))->toBe(1);
+});
+
 it('moves simple question content to rows and leaves other content alone', function (): void {
     $html = '<h3>כמה עולה פרויקט כזה?</h3><p>תלוי.</p><h3>שאלה חדשה?</h3><p>א&nbsp;</p><p>ב</p><h3>מה זה אודיו גייד?</h3><p>מדריך &quot;קולי&quot;.</p>';
     $linked = '<h3>שאלה?</h3><p>ראו <a href="/contact">כאן</a></p>';
