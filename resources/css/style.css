@@ -2798,17 +2798,25 @@ input[dir="ltr"] {
     text-align: center;
 }
 
-/* The number of columns comes from the page, so the logos always fill two rows.
+/* The number of columns comes from the page, so the logos always fill two rows, and a shorter last row is centered.
    The columns shrink with the screen, and every logo scales down to stay whole. */
 .client-logos ul {
-    display: grid;
-    grid-template-columns: repeat(var(--logo-columns), minmax(0, 180px));
+    --logo-gap: clamp(20px, 3vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-items: center;
     justify-content: center;
-    gap: 36px clamp(20px, 3vw, 40px);
-    margin: 0;
+    gap: 36px var(--logo-gap);
+    max-width: calc(var(--logo-columns) * (180px + var(--logo-gap)) - var(--logo-gap));
+    margin: 0 auto;
     padding: 0;
+}
+
+.client-logos li {
+    display: flex;
+    justify-content: center;
+    /* A hair narrower than the column, so rounding never pushes the last logo to the next row */
+    width: calc((100% + var(--logo-gap)) / var(--logo-columns) - var(--logo-gap) - 0.1px);
 }
 
 .client-logos img {
@@ -3043,14 +3051,11 @@ input[dir="ltr"] {
 
     /* Two rows would make the logos too small to read on a phone, so they go three across */
     .client-logos ul {
-        display: flex;
-        flex-wrap: wrap;
         gap: 28px 20px;
+        max-width: none;
     }
 
     .client-logos li {
-        display: flex;
-        justify-content: center;
         width: calc((100% - 40px) / 3);
     }
 
