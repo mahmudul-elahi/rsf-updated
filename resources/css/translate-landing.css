@@ -433,7 +433,7 @@ body.translate-landing {
 
 .aud-card ul {
     margin-top: 14px;
-    padding-right: 18px;
+    padding-inline-start: 18px;
     color: #444444;
     font-size: 18px;
 }
@@ -463,8 +463,8 @@ body.translate-landing {
 }
 
 .step {
-    padding-right: 18px;
-    border-right: 2px solid rgba(46, 139, 201, 0.4);
+    padding-inline-start: 18px;
+    border-inline-start: 2px solid rgba(46, 139, 201, 0.4);
 }
 
 .step .step-n {

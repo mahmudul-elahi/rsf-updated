@@ -5,10 +5,13 @@
     'description',
     'keywords',
     'schema' => [],
+    'lang' => 'he',
+    'dir' => 'rtl',
+    'locale' => 'he_IL',
 ])
 
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="{{ $lang }}" dir="{{ $dir }}">
 
 <head>
     @include('frontend.layouts.analytics')
@@ -23,7 +26,7 @@
         'seoTitle' => $socialTitle,
         'seoDescription' => $description,
     ])
-    <meta property="og:locale" content="he_IL">
+    <meta property="og:locale" content="{{ $locale }}">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta name="keywords" content="{{ $keywords }}">
     <meta name="robots" content="index, follow">

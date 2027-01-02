@@ -11,6 +11,11 @@
     $canonicalUrl = url()->current().($listPage > 1 ? '?page='.$listPage : '');
 @endphp
 <link rel="canonical" href="{{ $canonicalUrl }}">
+@if (request()->routeIs('home', 'english.index'))
+<link rel="alternate" hreflang="he" href="{{ route('home') }}">
+<link rel="alternate" hreflang="en" href="{{ route('english.index') }}">
+<link rel="alternate" hreflang="x-default" href="{{ route('english.index') }}">
+@endif
 <meta name="description" content="{{ $socialDescription }}">
 <meta property="og:type" content="{{ $seoType ?? 'website' }}">
 <meta property="og:title" content="{{ $socialTitle }}">

@@ -31,6 +31,7 @@ class SitemapService
 
         $sitemap = Sitemap::create()
             ->add($this->url(route('home'), 1.0, $settingsChangedAt, $productsChangedAt, $projectsChangedAt))
+            ->add($this->url(route('english.index'), 0.9))
             ->add($this->url(route('products.all'), 0.9, $productsChangedAt))
             ->add($this->url(route('projects.all'), 0.9, $projectsChangedAt))
             ->add($this->url(route('blogs.all'), 0.9, $articlesChangedAt))

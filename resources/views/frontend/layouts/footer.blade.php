@@ -113,6 +113,7 @@
                                </li>
                            @endforeach
                        @endforelse
+                       <li><a href="{{ route('english.index') }}" lang="en" hreflang="en">English</a></li>
                        <li>
                            <button type="button" class="bg-transparent border-0 p-0 footer-cookie-settings" x-data
                                x-on:click="$dispatch('open-cookie-settings')">הגדרות עוגיות</button>

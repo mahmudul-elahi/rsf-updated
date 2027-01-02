@@ -38,6 +38,7 @@ class LlmsTxt
         return collect([
             '# '.$organization['name'],
             '> '.($organization['description'] ?? ''),
+            StructuredData::ENGLISH_DESCRIPTION,
             self::facts($organization, $settings),
             ...collect($sections)
                 ->filter(fn (array $links): bool => $links !== [])
@@ -56,7 +57,8 @@ class LlmsTxt
             'Founded' => $organization['foundingDate'] ?? null,
             'Location' => filled($settings['contact_address'] ?? null) ? $settings['contact_address'].', Israel' : 'Israel',
             'Serves' => 'Museums, heritage and tourism sites, visitor centers, conferences and events across Israel',
-            'Website language' => 'Hebrew',
+            'Website language' => 'Hebrew, with an English overview',
+            'English page' => route('english.index'),
             'Phone' => $organization['telephone'] ?? null,
             'Email' => $organization['email'] ?? null,
             'WhatsApp' => $settings['whatsapp_number'] ?? null,

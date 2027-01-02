@@ -21,6 +21,18 @@ class StructuredData
     private const string FOUNDING_YEAR = '2008';
 
     /**
+     * Other spellings people search for.
+     *
+     * @var array<int, string>
+     */
+    private const array ALTERNATE_NAMES = ['RSF Israel', 'RSF-Israel', 'אר.אס.אף ישראל'];
+
+    /**
+     * Tells the company apart from other organisations called RSF, for search engines and AI assistants.
+     */
+    public const string ENGLISH_DESCRIPTION = 'RSF Israel AV is an Israeli company that supplies audio guides, multimedia guides, visitor apps and AI simultaneous translation to museums, visitor centers, heritage sites and events.';
+
+    /**
      * What the company works on, so search engines and AI assistants can match it to questions.
      *
      * @var array<int, string>
@@ -29,6 +41,7 @@ class StructuredData
         'מדריך קולי', 'אודיו גייד', 'Audio guide', 'מערכות הדרכה קולית', 'הדרכה בסמארטפון',
         'תרגום סימולטני', 'AI simultaneous translation', 'אוזניות', 'הפקת תוכן רב-לשוני',
         'נגישות במוזיאונים', 'חוויית מבקר', 'Museums', 'Visitor centers', 'Heritage sites',
+        'Museum audio guides', 'Multimedia guides', 'Tour guide systems', 'Visitor experience', 'Audio guide rental',
     ];
 
     /**
@@ -44,10 +57,12 @@ class StructuredData
             '@type' => 'Organization',
             '@id' => self::organizationId(),
             'name' => SiteSettings::siteName(),
+            'alternateName' => self::ALTERNATE_NAMES,
             'legalName' => self::COMPANY_LEGAL_NAME,
             'url' => url('/'),
             'logo' => filled($settings['site_logo'] ?? null) ? asset($settings['site_logo']) : null,
             'description' => Excerpt::fromHtml($settings['site_description'] ?? '', 300),
+            'disambiguatingDescription' => self::ENGLISH_DESCRIPTION,
             'foundingDate' => self::FOUNDING_YEAR,
             'email' => $email,
             'telephone' => filled($phone) ? self::internationalPhone($phone) : null,
@@ -80,7 +95,8 @@ class StructuredData
             '@id' => self::websiteId(),
             'url' => url('/'),
             'name' => SiteSettings::siteName(),
-            'inLanguage' => 'he',
+            'alternateName' => self::ALTERNATE_NAMES,
+            'inLanguage' => ['he', 'en'],
             'publisher' => ['@id' => self::organizationId()],
         ]);
     }

@@ -12,6 +12,7 @@ Route::get('llms.txt', LlmsTxtController::class)->name('llms');
 Route::get('{indexNowKey}.txt', IndexNowKeyController::class)->where('indexNowKey', '[A-Za-z0-9-]{8,128}')->name('indexnow.key');
 
 Route::livewire('/', 'pages::home')->name('home');
+Route::livewire('en', 'pages::english')->name('english.index');
 Route::livewire('accessibility', 'pages::accessibility.index')->name('accessibility.index');
 Route::livewire('accessibility/{accessibility:slug}', 'pages::accessibility.show')->name('accessibility.show_detail');
 Route::livewire('about', 'pages::pages.show')->name('about');
