@@ -7,6 +7,7 @@
 <script src="{{ asset('backend/vendor/dropify/dist/js/dropify.min.js') }}"></script>
 <script src="{{ asset('backend/vendor/ckeditor5/ckeditor5.umd.js') }}"></script>
 <script src="{{ asset('backend/js/volt.js') }}"></script>
+<script src="{{ asset('backend/js/keyword-field.js').'?v='.filemtime(public_path('backend/js/keyword-field.js')) }}"></script>
 <script>
     // Uploaded photos are saved as WebP, which Dropify does not preview unless told it is an image
     $('.dropify').dropify({ imgFileExtensions: ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'svg'] });

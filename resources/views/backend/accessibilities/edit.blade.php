@@ -74,15 +74,7 @@
                 @enderror
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Meta Keyword</label>
-                <input type="text" name="meta_keyword"
-                    class="form-control @error('meta_keyword') is-invalid @enderror"
-                    value="{{ old('meta_keyword', $accessibility->tags->pluck('name')->implode(', ')) }}">
-                @error('meta_keyword')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
+            <x-admin.keyword-field :value="$accessibility->tags->pluck('name')->implode(', ')" />
 
             <div class="mb-3">
                 <label class="form-label">Meta Description</label>

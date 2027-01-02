@@ -781,6 +781,98 @@ label.form-label {
     cursor: pointer;
 }
 
+/* Keywords as tags, see components/admin/keyword-field.blade.php */
+.keyword-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    padding: 7px 10px;
+    cursor: text;
+}
+
+.keyword-box:focus-within {
+    border-color: var(--admin-signal);
+    box-shadow: var(--admin-focus);
+}
+
+.keyword-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding-inline: 10px 3px;
+    border: 1px solid var(--admin-line);
+    border-radius: var(--admin-radius-chip);
+    background: var(--admin-paper);
+    color: var(--admin-text);
+    font-size: 0.875rem;
+    line-height: 28px;
+}
+
+.keyword-tag bdi {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.keyword-tag button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--admin-muted);
+    font-size: 1.1rem;
+}
+
+.keyword-tag button:hover {
+    background: var(--admin-line);
+    color: var(--admin-danger);
+}
+
+.keyword-input {
+    flex: 1 1 180px;
+    min-width: 0;
+    height: 30px;
+    padding: 0 4px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--admin-text);
+}
+
+.keyword-box .keyword-input:focus-visible {
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.keyword-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 24px;
+    color: var(--admin-muted);
+    font-size: 0.8125rem;
+}
+
+.keyword-clear {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--admin-signal);
+}
+
+.keyword-clear:hover {
+    color: var(--admin-danger);
+    text-decoration: underline;
+}
+
 /* Rich text editor */
 .ck.ck-toolbar {
     border-color: var(--admin-line) !important;

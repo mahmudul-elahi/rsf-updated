@@ -64,16 +64,7 @@
                 @enderror
             </div>
 
-            <div class="mb-3">
-                <label for="meta_keyword" class="form-label">Focus Keyword</label>
-                <input type="text" name="meta_keyword" id="meta_keyword"
-                    class="form-control @error('meta_keyword') is-invalid @enderror"
-                    value="{{ old('meta_keyword') }}">
-                <small class="form-text text-muted">The search phrase this page should be found for. Separate several with commas.</small>
-                @error('meta_keyword')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
+            <x-admin.keyword-field label="Focus Keywords">The search phrases this page should be found for.</x-admin.keyword-field>
 
             <div class="mb-3">
                 <label for="meta_description" class="form-label">Meta Description</label>

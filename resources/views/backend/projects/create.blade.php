@@ -81,14 +81,7 @@
                 @enderror
             </div>
 
-            <div class="mb-3">
-                <label for="meta_keyword" class="form-label">Meta Keyword</label>
-                <input name="meta_keyword" id="meta_keyword"
-                    class="form-control @error('meta_keyword') is-invalid @enderror" />
-                @error('meta_keyword')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
+            <x-admin.keyword-field />
 
             <div class="mb-3">
                 <label for="meta_description" class="form-label">Meta Description</label>

@@ -153,11 +153,7 @@
                             value="{{ $settings['seo_title'] ?? '' }}">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Meta Keywords</label>
-                        <input type="text" name="seo_keywords" class="form-control"
-                            value="{{ $settings['seo_keywords'] ?? '' }}">
-                    </div>
+                    <x-admin.keyword-field name="seo_keywords" :value="$settings['seo_keywords'] ?? ''" max="255" />
 
                     <div class="mb-3">
                         <label class="form-label">Meta Description</label>

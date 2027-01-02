@@ -85,15 +85,7 @@
                 @enderror
             </div>
 
-            <div class="mb-3">
-                <label for="meta_keyword" class="form-label">Meta Keyword</label>
-                <input type="text" name="meta_keyword" id="meta_keyword"
-                    class="form-control @error('meta_keyword') is-invalid @enderror"
-                    value="{{ old('meta_keyword', $project->tags->pluck('name')->implode(', ')) }}">
-                @error('meta_keyword')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
+            <x-admin.keyword-field :value="$project->tags->pluck('name')->implode(', ')" />
 
             <div class="mb-3">
                 <label for="meta_description" class="form-label">Meta Description</label>
